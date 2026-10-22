@@ -274,13 +274,6 @@ export function AcsahPanel() {
               </button>
             )}
           </div>
-          <p className="mt-2 text-center text-[0.6875rem] text-faint">
-            Acsah answers from this site and can make mistakes. For anything important, use{" "}
-            <Link href="/contact" onClick={hide} className="link">
-              Contact
-            </Link>
-            .
-          </p>
         </form>
         </div>
       </div>
