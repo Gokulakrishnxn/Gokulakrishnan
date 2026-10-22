@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { GitHubIcon, GKLogo } from "@/components/icons";
-import { openCommandMenu } from "@/components/command-menu";
+import { AskAcsahButton } from "@/components/acsah/ask-acsah";
 import { playSound } from "@/lib/sound";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -45,19 +45,7 @@ export function Nav() {
           </Link>
         ))}
 
-        <button
-          type="button"
-          onClick={openCommandMenu}
-          data-no-tap
-          aria-label="Search (⌘K)"
-          className="inline-flex h-8 min-w-8 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-2 text-[0.8125rem] text-muted-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 hover:border-foreground/15 hover:text-foreground sm:ml-1.5 sm:pr-1.5 sm:pl-2.5"
-        >
-          <Search className="size-3.5" strokeWidth={2} aria-hidden />
-          <span className="hidden sm:inline">Search</span>
-          <kbd className="hidden h-5 items-center gap-0.5 rounded-[5px] border border-border bg-background px-1.5 font-mono text-[0.6875rem] leading-none sm:inline-flex">
-            <span className="text-[0.75rem]">⌘</span>K
-          </kbd>
-        </button>
+        <AskAcsahButton />
 
         <a
           href={site.links.github}

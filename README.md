@@ -12,7 +12,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 - **Resume**: the résumé as a page, with View PDF and Download PDF buttons. It prints cleanly.
 - **Analytics**: click the 👁 count in the footer. Live Umami stats with metric cards, a traffic chart, top pages, referrers, countries, browsers and devices, plus "What I'm working on": each project's progress and a 90-day GitHub commit strip.
 - **Contact**: a short project-brief form. If no inbox is set up, it opens the visitor's mail app instead.
-- **⌘K menu**: search pages, posts and projects, copy the email address, or switch the theme.
+- **Ask Acsah**: Gokul's AI assistant (Google Gemini). Open it from the nav or with ⌘K / Ctrl+K. She answers questions about his work from the site's own content, streams replies, and has a Siri-style glow and a live voice orb.
 - **Small details**:
   - The GK logo animates in a loop in the nav and the browser-tab icon, and the tab title types itself in.
   - A bunny beside the clock in the footer sleeps at night in Cuddalore and blinks during the day.
@@ -28,9 +28,10 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 | Framework | `next` 16 (App Router, Cache Components), `react` 19, `typescript` |
 | Styling | `tailwindcss` v4, `tw-animate-css`, `next-themes`, `next/font` (Inter, Newsreader). Type uses San Francisco on Apple devices. |
 | Content | `@next/mdx`, `@mdx-js/loader`, `@mdx-js/react`, `rehype-slug`, `github-slugger` |
-| Components | `shadcn` CLI and `cn`, rare-ui `rail-toc` and `emoji-reaction`, uiarc `line-chart`, `donut-chart` and `metric-card`, Obsidian UI `status-bars`, `cmdk` |
+| Components | `shadcn` CLI and `cn`, rare-ui `rail-toc` and `emoji-reaction`, uiarc `line-chart`, `donut-chart` and `metric-card`, Obsidian UI `status-bars`, beui `voice-orb` |
 | Motion and sound | `motion`, [transitions.dev](https://transitions.dev) CSS snippets, `cuelume` |
 | Icons and logos | `lucide-react`, `simple-icons`, `react-apple-emojis`, hand-drawn SVG marks in `components/icons.tsx` |
+| AI | `@google/genai` (Gemini) for Acsah |
 | Data | `@upstash/redis`, [Umami](https://umami.is) analytics, the GitHub contributions API, Resend for contact emails (optional) |
 
 ## Getting started
@@ -60,6 +61,7 @@ All of them are optional. Without them the site still works: counts show 0, and 
 | --- | --- |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Post reactions, page views when Umami isn't set, and saving contact messages |
 | `UMAMI_API_KEY` | Per-page view counts and the analytics page, read from Umami (Umami → Settings → API keys) |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Acsah, the AI assistant. `GEMINI_MODEL` is optional |
 | `GITHUB_TOKEN` | Commit strips for private repos on the analytics page |
 | `RESEND_API_KEY` | Emailing contact messages |
 | `CONTACT_FROM`, `CONTACT_TO` | Sender and recipient for those emails. `CONTACT_TO` defaults to the site email. |
@@ -79,6 +81,7 @@ Most changes are a single file in `content/` or `lib/site.ts`.
 | Experience timeline | `content/experience.ts` |
 | Publications, honors, certifications | `content/achievements.ts` |
 | Projects in progress (analytics page) | `content/now.ts` |
+| Acsah's instructions and voice | `lib/acsah.ts` (her knowledge is built from the content files automatically) |
 | Projects (Works) | `content/projects.ts`, with banners in `public/works/` |
 | Résumé | `content/resume.ts` and `public/resume.pdf` |
 | Machine-readable profile | `public/llm.txt` |
