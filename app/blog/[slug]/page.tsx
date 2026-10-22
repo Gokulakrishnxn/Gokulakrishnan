@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { CopyLink } from "@/components/copy-link";
 import { PostReactions } from "@/components/post-reactions";
 import { ReadingProgress } from "@/components/reading-progress";
+import { SideRail } from "@/components/side-rail";
 import { PostToc } from "@/components/post-toc";
 import { getPost, posts } from "@/content/posts";
 import { getHeadings, getReadingMinutes } from "@/lib/headings";
@@ -53,11 +54,9 @@ async function Post({ params }: { params: PageProps<"/blog/[slug]">["params"] })
     <div className="relative">
       <ReadingProgress />
 
-      <aside className="absolute top-0 right-[calc(100%+3.5rem)] hidden h-full w-52 xl:block">
-        <div className="sticky top-24">
-          <PostToc items={headings} />
-        </div>
-      </aside>
+      <SideRail>
+        <PostToc items={headings} />
+      </SideRail>
 
       <article>
         <header className="t-reveal">

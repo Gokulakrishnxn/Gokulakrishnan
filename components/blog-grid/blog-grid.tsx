@@ -179,7 +179,7 @@ export function BlogGrid({
     </>;
     const className = isFeatured ? styles.featured : styles.card;
     const fades = returning !== null && (reduced || post.id !== returning);
-    return <motion.a key={post.id} className={className} href={href ?? `#${post.id}`} data-post={post.id} onClick={event => open(post, event)} {...enterFade(fades)}>{inner}</motion.a>;
+    return <motion.a key={post.id} className={className} href={href ?? `#${post.id}`} id={`post-${post.id}`} data-post={post.id} onClick={event => open(post, event)} {...enterFade(fades)}>{inner}</motion.a>;
   };
 
   /** Fades a piece of the index or reader in on its own, so the shared image is never dimmed by a fading parent mid morph. */
