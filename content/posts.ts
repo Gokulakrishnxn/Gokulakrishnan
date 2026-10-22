@@ -9,6 +9,15 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "designing-this-portfolio",
+    category: "Design",
+    cover: "/blog/designing-this-portfolio.svg",
+    title: "How I designed this portfolio",
+    date: "2026-10-22",
+    summary:
+      "The references, the rules, the small details, and every library this site runs on.",
+  },
+  {
     slug: "design-websites-ai",
     category: "Design",
     cover: "/blog/design-websites-ai.svg",

@@ -15,6 +15,7 @@
 - [Quarix](https://www.quarix.one): Design and development studio.
 
 ## Writing
+- [How I designed this portfolio](https://gokulakrishnan.dev/blog/designing-this-portfolio)
 - [How I design websites using AI](https://gokulakrishnan.dev/blog/design-websites-ai)
 - [Finlio](https://gokulakrishnan.dev/blog/finlio)
 - [ARIA](https://gokulakrishnan.dev/blog/aria)
