@@ -1,6 +1,7 @@
 export type Experience = {
-  role: string;
   org: string;
+  role: string;
+  logo: string;
   href?: string;
   when: string;
   lines: string[];
@@ -8,8 +9,9 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: "AI Engineer",
-    org: "Bnry Labs, The Binary Holdings",
+    org: "The Binary Holdings",
+    role: "AI Engineer, Bnry Labs",
+    logo: "/logos/binary.png",
     when: "Present",
     lines: [
       "Work on ARIA, a research assistant that answers with sources.",
@@ -17,18 +19,21 @@ export const experience: Experience[] = [
     ],
   },
   {
-    role: "Founder",
     org: "Quarix",
+    role: "Founder",
+    logo: "/logos/quarix.png",
     href: "https://www.quarix.one",
     when: "Ongoing",
     lines: [
-      "A design and development studio building websites, AI agents and mobile apps for businesses.",
+      "A design and AI engineering studio building websites, AI agents and mobile apps for businesses.",
       "Started as freelance work, 50+ clients so far.",
     ],
   },
   {
-    role: "B.Tech, CSE (AI & Data Science)",
     org: "Hindustan Institute of Technology and Science",
+    role: "B.Tech, CSE (AI & Data Science)",
+    logo: "/logos/hits.png",
+    href: "https://www.hindustanuniv.ac.in",
     when: "Student",
     lines: [
       "Member of Blue Screen Programming Club.",
