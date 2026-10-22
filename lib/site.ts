@@ -10,6 +10,7 @@ export const site = {
   links: {
     github: "https://github.com/Gokulakrishnxn",
     x: "https://x.com/Gokulakrishnxn",
+    linkedin: "https://linkedin.com/in/gokulakrishnxn/",
     quarix: "https://www.quarix.one",
     finlio: "https://www.finlio.app",
   },

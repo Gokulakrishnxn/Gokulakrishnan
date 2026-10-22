@@ -31,8 +31,12 @@ export default function PrivacyPage() {
           your browser. Emoji images are loaded from Emojipedia&apos;s CDN.
         </p>
         <p>
-          Your theme choice is saved in your browser&apos;s local storage and never leaves
-          your device.
+          If you use the contact form, what you write is stored so I can reply, and is never
+          shared or used for anything else.
+        </p>
+        <p>
+          Your theme and sound choices are saved in your browser&apos;s local storage and never
+          leave your device.
         </p>
         <p>
           Questions? Email{" "}

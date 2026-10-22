@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
+import { ContactForm } from "@/components/contact-form";
 import { Section } from "@/components/section";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "How to reach me.",
+  description: "Occasionally available for freelance: websites, AI agents, mobile apps and SaaS.",
 };
 
 const channels = [
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
   { label: "X", value: `@${site.handle}`, href: site.links.x },
-  { label: "GitHub", value: site.handle, href: site.links.github },
+  { label: "LinkedIn", value: "in/gokulakrishnxn", href: site.links.linkedin },
   { label: "Quarix", value: "quarix.one", href: site.links.quarix },
 ];
 
@@ -19,31 +21,42 @@ export default function ContactPage() {
     <>
       <Section>
         <h1>Contact</h1>
-        <p className="mt-1 text-muted-foreground">
-          I&apos;m occasionally available for freelance work.
+        <p className="mt-1 inline-flex items-center gap-2 text-muted-foreground">
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#30a14e] opacity-60 motion-reduce:animate-none" />
+            <span className="relative inline-flex size-2 rounded-full bg-[#30a14e]" />
+          </span>
+          Occasionally available for freelance
         </p>
       </Section>
 
-      <Section delay={50} className="mt-10 space-y-4">
+      <Section delay={50} className="mt-8">
         <p>
-          If you have something interesting in mind, a product, a website or an AI agent
-          for your business, I&apos;d love to hear about it. Email is the fastest way to
-          reach me. I usually reply within a day or two.
+          I take on a small number of freelance projects — websites, AI agents, mobile apps,
+          and SaaS, usually through Quarix. If you have something interesting in mind, I&apos;d
+          love to hear about it.
         </p>
       </Section>
 
-      <Section delay={100} className="mt-10">
+      <Section delay={100} className="mt-12">
+        <ContactForm />
+      </Section>
+
+      <Section title="Other ways to reach me" delay={150}>
         <ul>
           {channels.map((channel) => (
             <li key={channel.label} className="border-b border-border last:border-b-0">
               <a
                 href={channel.href}
                 {...(channel.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="group flex items-baseline justify-between gap-4 py-3 text-sm"
+                className="group flex items-center justify-between gap-4 py-3 text-sm"
               >
                 <span className="text-muted-foreground">{channel.label}</span>
-                <span className="transition-opacity duration-150 group-hover:opacity-60">
-                  {channel.value}
+                <span className="flex min-w-0 items-center gap-1.5">
+                  <span className="truncate transition-opacity duration-150 group-hover:opacity-60">
+                    {channel.value}
+                  </span>
+                  <ArrowUpRight className="size-3.5 shrink-0 text-faint transition-transform duration-200 ease-[var(--ease-snappy)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </a>
             </li>
