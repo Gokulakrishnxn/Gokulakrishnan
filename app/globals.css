@@ -347,7 +347,7 @@
     filter var(--duration-quick) ease-out;
 }
 .work-card:hover .work-card-cta,
-.work-card:focus-visible .work-card-cta {
+.work-card:focus-within .work-card-cta {
   opacity: 1;
   transform: translateY(0);
   filter: blur(0);

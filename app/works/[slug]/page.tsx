@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ProjectBanner } from "@/components/project-banner";
+import { ProjectLinks } from "@/components/project-links";
 import { ProjectMark } from "@/components/project-mark";
 import { getPost } from "@/content/posts";
 import { getProject, projects } from "@/content/projects";
@@ -86,44 +87,12 @@ async function Project({ params }: { params: PageProps<"/works/[slug]">["params"
         ))}
       </section>
 
-      <section className="t-reveal mt-12" style={reveal(200)}>
-        <h2 className="mb-3 border-b border-border pb-2 text-sm text-muted-foreground">
-          Highlights
-        </h2>
-        <ol className="grid gap-3 sm:grid-cols-3">
-          {project.highlights.map((item, i) => (
-            <li key={item.title} className="rounded-xl border border-border bg-surface p-4">
-              <span className="font-mono text-xs text-faint">0{i + 1}</span>
-              <h3 className="mt-2 text-sm">{item.title}</h3>
-              <p className="mt-1 text-[0.8125rem] leading-relaxed text-muted-foreground">
-                {item.body}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <div className="t-reveal mt-10 flex flex-wrap gap-2" style={reveal(240)}>
-        {project.links.map((link, i) => (
-          <a
-            key={link.href}
-            href={link.href}
-            target="_blank"
-            rel="noreferrer"
-            className={
-              i === 0
-                ? "inline-flex h-9 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm text-background transition-opacity duration-150 hover:opacity-85"
-                : "inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-sm transition-colors duration-150 hover:bg-muted"
-            }
-          >
-            {link.label}
-            <ArrowUpRight className="size-3.5" />
-          </a>
-        ))}
+      <div className="t-reveal mt-10 flex flex-wrap items-center gap-2" style={reveal(200)}>
+        <ProjectLinks project={project} />
         {post && (
           <Link
             href={`/blog/${post.slug}`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-sm transition-colors duration-150 hover:bg-muted"
+            className="ml-1 inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-sm transition-colors duration-150 hover:bg-muted"
           >
             Read the story
             <ArrowRight className="size-3.5" />
