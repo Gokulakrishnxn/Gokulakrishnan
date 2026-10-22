@@ -6,6 +6,7 @@ import { useTheme } from "next-themes";
 import { Command } from "cmdk";
 import {
   ArrowUpRight,
+  BarChart3,
   BookOpen,
   Copy,
   FileText,
@@ -133,6 +134,9 @@ export function CommandMenu() {
               </Item>
               <Item icon={BookOpen} onSelect={() => run(() => router.push("/blog"))}>
                 Blog
+              </Item>
+              <Item icon={BarChart3} onSelect={() => run(() => router.push("/analytics"))}>
+                Analytics
               </Item>
               <Item icon={FileText} onSelect={() => run(() => router.push("/resume"))}>
                 Resume

@@ -10,6 +10,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 - **Works**: banner cards for each project, with GitHub and website icons, plus a detail page with its role, status, stack and links.
 - **Blog**: MDX posts with a filterable grid, a reading-progress bar and a paper-plane table of contents. The table of contents is a sidebar on desktop and a floating pill on phones. Posts also have emoji reactions with counts and a copy-link button.
 - **Resume**: the résumé as a page, with View PDF and Download PDF buttons. It prints cleanly.
+- **Analytics**: click the 👁 count in the footer. Live Umami stats with metric cards, a traffic chart, top pages, referrers, countries, browsers and devices, plus "What I'm working on": each project's progress and a 90-day GitHub commit strip.
 - **Contact**: a short project-brief form. If no inbox is set up, it opens the visitor's mail app instead.
 - **⌘K menu**: search pages, posts and projects, copy the email address, or switch the theme.
 - **Small details**:
@@ -27,7 +28,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 | Framework | `next` 16 (App Router, Cache Components), `react` 19, `typescript` |
 | Styling | `tailwindcss` v4, `tw-animate-css`, `next-themes`, `next/font` (Inter, Newsreader). Type uses San Francisco on Apple devices. |
 | Content | `@next/mdx`, `@mdx-js/loader`, `@mdx-js/react`, `rehype-slug`, `github-slugger` |
-| Components | `shadcn` CLI and `cn`, rare-ui `rail-toc` and `emoji-reaction`, `cmdk` |
+| Components | `shadcn` CLI and `cn`, rare-ui `rail-toc` and `emoji-reaction`, uiarc `line-chart`, `donut-chart` and `metric-card`, Obsidian UI `status-bars`, `cmdk` |
 | Motion and sound | `motion`, [transitions.dev](https://transitions.dev) CSS snippets, `cuelume` |
 | Icons and logos | `lucide-react`, `simple-icons`, `react-apple-emojis`, hand-drawn SVG marks in `components/icons.tsx` |
 | Data | `@upstash/redis`, [Umami](https://umami.is) analytics, the GitHub contributions API, Resend for contact emails (optional) |
@@ -58,7 +59,8 @@ All of them are optional. Without them the site still works: counts show 0, and 
 | Variable | Used for |
 | --- | --- |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Post reactions, page views when Umami isn't set, and saving contact messages |
-| `UMAMI_API_KEY` | Per-page view counts read from Umami (Umami → Settings → API keys) |
+| `UMAMI_API_KEY` | Per-page view counts and the analytics page, read from Umami (Umami → Settings → API keys) |
+| `GITHUB_TOKEN` | Commit strips for private repos on the analytics page |
 | `RESEND_API_KEY` | Emailing contact messages |
 | `CONTACT_FROM`, `CONTACT_TO` | Sender and recipient for those emails. `CONTACT_TO` defaults to the site email. |
 
@@ -75,6 +77,7 @@ Most changes are a single file in `content/` or `lib/site.ts`.
 | Tech stack | `content/stack.ts` |
 | Experience timeline | `content/experience.ts` |
 | Publications, honors, certifications | `content/achievements.ts` |
+| Projects in progress (analytics page) | `content/now.ts` |
 | Projects (Works) | `content/projects.ts`, with banners in `public/works/` |
 | Résumé | `content/resume.ts` and `public/resume.pdf` |
 | Machine-readable profile | `public/llm.txt` |
