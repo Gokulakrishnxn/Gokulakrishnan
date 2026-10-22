@@ -1,0 +1,60 @@
+import { cn } from "@/lib/utils";
+
+export type AchievementItem = {
+  key: string;
+  /** small icon shown inline, right before the title */
+  icon: React.ReactNode;
+  title: React.ReactNode;
+  meta?: React.ReactNode;
+  detail?: React.ReactNode;
+  tags?: string[];
+  date?: string;
+  href?: string;
+};
+
+// Shared row layout for Publications, Honors & Leadership and Certifications
+export function AchievementList({ items }: { items: AchievementItem[] }) {
+  return (
+    <ol className="divide-y divide-border">
+      {items.map((item) => {
+        const Title = item.href ? "a" : "span";
+        return (
+          <li key={item.key} className="group py-4 first:pt-1 last:pb-1">
+            <div className="flex items-start justify-between gap-4">
+              <p className="min-w-0 text-sm leading-snug font-medium text-balance">
+                <span
+                  aria-hidden
+                  className="mr-1.5 inline-flex size-[1em] translate-y-[0.14em] align-baseline transition-transform duration-300 ease-[var(--ease-snappy)] group-hover:-rotate-8 group-hover:scale-115 [&>svg]:size-full"
+                >
+                  {item.icon}
+                </span>
+                <Title
+                  {...(item.href ? { href: item.href, target: "_blank", rel: "noreferrer", className: "link" } : {})}
+                >
+                  {item.title}
+                </Title>
+              </p>
+              {item.date && (
+                <span className="shrink-0 pt-px font-mono text-xs text-muted-foreground tabular-nums">
+                  {item.date}
+                </span>
+              )}
+            </div>
+            {item.meta && <p className="mt-1 text-[0.8125rem] text-muted-foreground">{item.meta}</p>}
+            {item.detail && (
+              <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-muted-foreground">{item.detail}</p>
+            )}
+            {item.tags && item.tags.length > 0 && (
+              <p className={cn("mt-1.5 font-mono text-[0.6875rem] text-faint")}>{item.tags.join(" · ")}</p>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+// Blue highlighter stroke behind a phrase, drawn in from left to right
+export function Marker({ children }: { children: React.ReactNode }) {
+  return <mark className="marker">{children}</mark>;
+}
