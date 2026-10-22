@@ -20,6 +20,7 @@ import {
 import { GitHubIcon, XIcon } from "@/components/icons";
 import { posts } from "@/content/posts";
 import { projects } from "@/content/projects";
+import { decodeEmail } from "@/lib/email";
 import { site } from "@/lib/site";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -184,7 +185,7 @@ export function CommandMenu() {
                 icon={Copy}
                 onSelect={() =>
                   run(() => {
-                    navigator.clipboard?.writeText(site.email);
+                    navigator.clipboard?.writeText(decodeEmail());
                     playSound("success", { emphasis: "subtle" });
                   })
                 }

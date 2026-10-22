@@ -2,7 +2,6 @@
 export const resume = {
   name: "Gokulakrishnan",
   location: "Chennai, India",
-  email: "Gokulakrishnxn@gmail.com",
   phone: "+91 7418232796",
   links: [
     { label: "github.com/Gokulakrishnxn", href: "https://github.com/Gokulakrishnxn" },

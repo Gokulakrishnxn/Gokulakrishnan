@@ -77,7 +77,7 @@ export function AnalyticsDashboard() {
       <div className="rounded-2xl border border-dashed border-border px-5 py-10 text-center">
         <p className="text-sm">Analytics aren&apos;t connected yet.</p>
         <p className="mt-1 text-[0.8125rem] text-muted-foreground">
-          Add <code className="font-mono text-xs">UMAMI_API_KEY</code> in Vercel to show live numbers here.
+          Live numbers will show here once they&apos;re switched on.
         </p>
       </div>
     );

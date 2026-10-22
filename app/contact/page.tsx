@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { Section } from "@/components/section";
+import { EmailAddress } from "@/components/email-address";
+import { EmailLink } from "@/components/email-link";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,7 +12,6 @@ export const metadata: Metadata = {
 };
 
 const channels = [
-  { label: "Email", value: site.email, href: `mailto:${site.email}` },
   { label: "X", value: `@${site.handle}`, href: site.links.x },
   { label: "LinkedIn", value: "in/gokulakrishnxn", href: site.links.linkedin },
   { label: "Quarix", value: "quarix.one", href: site.links.quarix },
@@ -44,6 +45,15 @@ export default function ContactPage() {
 
       <Section title="Other ways to reach me" delay={150}>
         <ul>
+          <li className="border-b border-border">
+            <EmailLink className="group flex items-center justify-between gap-4 py-3 text-sm">
+              <span className="text-muted-foreground">Email</span>
+              <span className="flex min-w-0 items-center gap-1.5">
+                <EmailAddress />
+                <ArrowUpRight className="size-3.5 shrink-0 text-faint transition-transform duration-200 ease-[var(--ease-snappy)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </EmailLink>
+          </li>
           {channels.map((channel) => (
             <li key={channel.label} className="border-b border-border last:border-b-0">
               <a

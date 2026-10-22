@@ -112,9 +112,9 @@ export default function Home() {
           </PreviewLink>
           , or reach me via{" "}
           <PreviewLink
-            href={`mailto:${site.email}`}
+            href="/contact"
             icon={<Mail strokeWidth={2} />}
-            preview={{ kind: "profile", image: "/gokul.jpg", title: site.name, subtitle: site.email, note: "Usually replies within a day or two." }}
+            preview={{ kind: "profile", image: "/gokul.jpg", title: site.name, subtitle: "Say hello", note: "Usually replies within a day or two." }}
           >
             email
           </PreviewLink>

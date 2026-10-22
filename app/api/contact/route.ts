@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { redis } from "@/lib/redis";
-import { site } from "@/lib/site";
+import { decodeEmail } from "@/lib/email";
 
 const NEEDS = ["Website", "AI agent or automation", "Mobile app", "SaaS or web app", "Something else"];
 const WHENS = ["As soon as possible", "In 1–3 months", "Flexible"];
@@ -75,7 +75,7 @@ export async function POST(req: Request) {
       headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.CONTACT_FROM ?? "Portfolio <onboarding@resend.dev>",
-        to: process.env.CONTACT_TO ?? site.email,
+        to: process.env.CONTACT_TO ?? decodeEmail(),
         reply_to: entry.email,
         subject: `New project: ${entry.need} from ${entry.name}`,
         text,

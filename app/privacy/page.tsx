@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/section";
-import { site } from "@/lib/site";
+import { EmailLink } from "@/components/email-link";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -44,9 +44,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           Questions? Email{" "}
-          <a href={`mailto:${site.email}`} className="link">
-            {site.email}
-          </a>
+          <EmailLink className="link" />
           .
         </p>
       </Section>

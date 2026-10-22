@@ -5,7 +5,6 @@ export const site = {
   description:
     "AI Engineer at Bnry Labs and founder of Quarix. I build AI products, websites and apps, and write about how they work.",
   updated: "2026-10-22",
-  email: "Gokulakrishnxn@gmail.com",
   umamiWebsiteId: "ca7e61b1-8b57-484a-b743-8c50ce1aa611",
   location: { city: "Cuddalore", country: "India", timeZone: "Asia/Kolkata" },
   links: {

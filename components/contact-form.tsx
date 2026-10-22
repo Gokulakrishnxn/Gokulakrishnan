@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { playSound } from "@/lib/sound";
-import { site } from "@/lib/site";
+import { decodeEmail } from "@/lib/email";
 import { cn } from "@/lib/utils";
 
 const NEEDS = ["Website", "AI agent or automation", "Mobile app", "SaaS or web app", "Something else"];
@@ -43,7 +43,7 @@ export function ContactForm() {
           "",
           data.details,
         ].join("\n");
-        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Project: ${data.need}`)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${decodeEmail()}?subject=${encodeURIComponent(`Project: ${data.need}`)}&body=${encodeURIComponent(body)}`;
         setStatus("idle");
         return;
       }

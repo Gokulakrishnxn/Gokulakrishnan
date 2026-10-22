@@ -73,6 +73,7 @@ Most changes are a single file in `content/` or `lib/site.ts`.
 | What | Where |
 | --- | --- |
 | Name, links, location, "Updated" date, Umami ID | `lib/site.ts` |
+| Email address (stored encoded so scrapers can't read it) | `lib/email.ts` |
 | About text | `app/page.tsx` |
 | Tech stack | `content/stack.ts` |
 | Experience timeline | `content/experience.ts` |

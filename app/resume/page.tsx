@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Download, FileText } from "lucide-react";
 import { Section } from "@/components/section";
+import { EmailLink } from "@/components/email-link";
 import { resume } from "@/content/resume";
 
 export const metadata: Metadata = {
@@ -44,9 +45,7 @@ export default function ResumePage() {
             <p className="mt-2 flex flex-wrap justify-center gap-x-2 text-[0.8125rem] text-muted-foreground">
               <span>{resume.location}</span>
               <Sep />
-              <a href={`mailto:${resume.email}`} className="link text-muted-foreground hover:text-foreground">
-                {resume.email}
-              </a>
+              <EmailLink className="link text-muted-foreground hover:text-foreground" />
               <Sep />
               <a href={`tel:${resume.phone.replace(/\s/g, "")}`} className="link text-muted-foreground hover:text-foreground">
                 {resume.phone}
