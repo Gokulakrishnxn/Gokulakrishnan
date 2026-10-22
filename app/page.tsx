@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { Mail } from "lucide-react";
 import { HindustanLogo } from "@/components/hindustan-logo";
-import { BnryLogo, FinlioLogo, GitHubIcon, KivoLogo, QuarixLogo, XIcon } from "@/components/icons";
+import { BnryLogo, FinlioLogo, GitHubIcon, KivoLogo, QuarixLogo, VerifiedBadge, XIcon } from "@/components/icons";
 import Link from "next/link";
 import { ExperienceList } from "@/components/experience-list";
+import { HonorsGrid } from "@/components/honors-grid";
+import { PublicationsList } from "@/components/publications-list";
 import { ContributionGraph } from "@/components/contribution-graph";
 import { PreviewLink } from "@/components/preview-link";
 import { Section } from "@/components/section";
@@ -24,7 +26,12 @@ export default function Home() {
             priority
           />
           <div className="leading-tight">
-            <h1 className="text-[0.875rem] font-medium tracking-[-0.01em]">{site.name}</h1>
+            <h1 className="flex items-center gap-1 text-[0.875rem] font-medium tracking-[-0.01em]">
+              {site.name}
+              <span title="Verified" className="verified inline-flex">
+                <VerifiedBadge className="size-[15px]" />
+              </span>
+            </h1>
             <p className="mt-0.5 text-muted-foreground">
               Updated {formatLongDate(site.updated)}
             </p>
@@ -137,6 +144,14 @@ export default function Home() {
 
       <Section title="Experience" delay={200}>
         <ExperienceList />
+      </Section>
+
+      <Section title="Publications" delay={250}>
+        <PublicationsList />
+      </Section>
+
+      <Section title="Honors & Leadership" delay={300}>
+        <HonorsGrid />
       </Section>
     </>
   );

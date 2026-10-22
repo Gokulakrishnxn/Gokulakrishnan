@@ -548,6 +548,22 @@
   }
 }
 
+/* Verified tick: pops in once, then a small spin on hover */
+.verified {
+  animation: verified-in 600ms var(--ease-snappy) 250ms backwards;
+  transition: transform 450ms var(--ease-snappy);
+}
+.verified:hover {
+  transform: rotate(-12deg) scale(1.15);
+}
+@keyframes verified-in {
+  from { transform: scale(0.3) rotate(-30deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verified { animation: none; transition: none; }
+}
+
 /* Print the résumé as a clean page */
 @media print {
   header:not(.resume header),
