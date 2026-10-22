@@ -5,9 +5,6 @@ import { GitHubContributions } from "@/components/github-contributions";
 import { PreviewLink } from "@/components/preview-link";
 import { Section } from "@/components/section";
 import { StackList } from "@/components/stack-list";
-import { YearList } from "@/components/year-list";
-import { posts } from "@/content/posts";
-import { projects } from "@/content/projects";
 import { formatLongDate, site } from "@/lib/site";
 
 export default function Home() {
@@ -95,7 +92,7 @@ export default function Home() {
         </p>
       </Section>
 
-      <Section title="GitHub" delay={100}>
+      <Section delay={100}>
         <GitHubContributions />
       </Section>
 
@@ -119,30 +116,6 @@ export default function Home() {
 
       <Section title="Experience" delay={200}>
         <ExperienceList />
-      </Section>
-
-      <Section title="Works" delay={250}>
-        <YearList
-          items={projects.map((project) => ({
-            key: project.slug,
-            title: project.name,
-            meta: project.tagline,
-            href: `/works#${project.slug}`,
-            date: `${project.year}-01-01`,
-            right: project.tags[0],
-          }))}
-        />
-      </Section>
-
-      <Section title="Writing" delay={300}>
-        <YearList
-          items={posts.map((post) => ({
-            key: post.slug,
-            title: post.title,
-            href: `/blog/${post.slug}`,
-            date: post.date,
-          }))}
-        />
       </Section>
     </>
   );
