@@ -1,7 +1,7 @@
 export type Experience = {
   org: string;
   role: string;
-  logo: string;
+  mark: "bnry" | "quarix" | "hits";
   href?: string;
   start: string;
   end: string;
@@ -12,7 +12,7 @@ export const experience: Experience[] = [
   {
     org: "The Binary Holdings",
     role: "AI Engineer, Bnry Labs",
-    logo: "/logos/binary.png",
+    mark: "bnry",
     start: "2026",
     end: "Present",
     lines: [
@@ -23,7 +23,7 @@ export const experience: Experience[] = [
   {
     org: "Quarix",
     role: "Founder",
-    logo: "/logos/quarix.png",
+    mark: "quarix",
     href: "https://www.quarix.one",
     start: "2023",
     end: "Present",
@@ -35,7 +35,7 @@ export const experience: Experience[] = [
   {
     org: "Hindustan Institute of Technology and Science",
     role: "B.Tech, CSE (AI & Data Science)",
-    logo: "/logos/hits.png",
+    mark: "hits",
     href: "https://www.hindustanuniv.ac.in",
     start: "2022",
     end: "2026",

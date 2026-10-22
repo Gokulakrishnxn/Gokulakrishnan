@@ -26,3 +26,52 @@ export function GKLogo(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+// Single-colour marks for inline links; they take the text colour
+
+export function QuarixLogo(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="10 10 90 90" fill="currentColor" aria-hidden {...props}>
+      <path d="M50 88A38 38 0 1 1 88 50H66a16 16 0 1 0-16 16Z" />
+      <path d="M98 60a38 38 0 0 1-38 38V76a16 16 0 0 0 16-16Z" />
+    </svg>
+  );
+}
+
+export function KivoLogo(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="2 2 28 30" fill="currentColor" aria-hidden {...props}>
+      <path
+        fillRule="evenodd"
+        d="M10 3H22Q29 3 29 10V20Q29 27 22 27H13L5 31V25Q3 23 3 20V10Q3 3 10 3Z M10 11.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-3 0v-5a1.5 1.5 0 0 1 1.5-1.5Z M16 7.5a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-3 0V9a1.5 1.5 0 0 1 1.5-1.5Z M22 10a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-3 0v-8A1.5 1.5 0 0 1 22 10Z"
+      />
+    </svg>
+  );
+}
+
+// simplified from the Finlio app icon (a paper plane in motion)
+export function FinlioLogo(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M3 5.5 21.5 12 3 18.5l4.2-6.5Z" />
+    </svg>
+  );
+}
+
+// simplified from the BNRY "B" mark
+export function BnryLogo(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      <path d="M6 4h8a4 4 0 0 1 1.8 7.6M6 4l6.5 5.5M18 15.5a4.5 4.5 0 0 1-4.5 4.5H6l9.8-8.4" />
+    </svg>
+  );
+}

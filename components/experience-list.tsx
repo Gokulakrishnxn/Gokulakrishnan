@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
-import Image from "next/image";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, GraduationCap } from "lucide-react";
+import { BnryLogo, QuarixLogo } from "@/components/icons";
 import { experience } from "@/content/experience";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -27,8 +27,8 @@ export function ExperienceList() {
               {!last && (
                 <span aria-hidden className="absolute top-[2.75rem] bottom-0 w-px bg-border" />
               )}
-              <span className="relative mt-3 flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white">
-                <Image src={item.logo} alt="" width={32} height={32} className="size-full object-contain" />
+              <span className="relative mt-3 flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-foreground">
+                <Mark name={item.mark} />
               </span>
               {current && (
                 <span
@@ -103,4 +103,10 @@ export function ExperienceList() {
       })}
     </ol>
   );
+}
+
+function Mark({ name }: { name: "bnry" | "quarix" | "hits" }) {
+  if (name === "bnry") return <BnryLogo className="size-4" />;
+  if (name === "quarix") return <QuarixLogo className="size-[0.9rem]" />;
+  return <GraduationCap className="size-4" strokeWidth={1.8} />;
 }

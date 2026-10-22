@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Mail } from "lucide-react";
-import { GitHubIcon, XIcon } from "@/components/icons";
+import { GraduationCap, Mail } from "lucide-react";
+import { BnryLogo, FinlioLogo, GitHubIcon, KivoLogo, QuarixLogo, XIcon } from "@/components/icons";
 import Link from "next/link";
 import { ExperienceList } from "@/components/experience-list";
 import { ContributionGraph } from "@/components/contribution-graph";
@@ -23,8 +23,8 @@ export default function Home() {
             priority
           />
           <div className="leading-tight">
-            <h1 className="text-[0.9375rem]">{site.name}</h1>
-            <p className="mt-1 text-[0.9375rem] text-muted-foreground">
+            <h1 className="text-[0.875rem] font-medium tracking-[-0.01em]">{site.name}</h1>
+            <p className="mt-0.5 text-muted-foreground">
               Updated {formatLongDate(site.updated)}
             </p>
           </div>
@@ -37,7 +37,7 @@ export default function Home() {
           I currently work at Bnry Labs as an AI Engineer, building{" "}
           <PreviewLink
             href="/blog/aria"
-            icon="/logos/binary.png"
+            icon={<BnryLogo />}
             preview={{ kind: "banner", image: "/blog/aria.svg", title: "ARIA", note: "A research assistant that answers with sources." }}
           >
             ARIA
@@ -48,7 +48,7 @@ export default function Home() {
           I also run{" "}
           <PreviewLink
             href={site.links.quarix}
-            icon="/logos/quarix.png"
+            icon={<QuarixLogo />}
             preview={{ kind: "banner", image: "/works/quarix.png", title: "Quarix", note: "Design and AI engineering studio." }}
           >
             Quarix
@@ -57,7 +57,7 @@ export default function Home() {
           I&apos;m building{" "}
           <PreviewLink
             href={site.links.finlio}
-            icon="/logos/finlio.png"
+            icon={<FinlioLogo />}
             preview={{ kind: "banner", image: "/works/finlio.png", title: "Finlio", note: "Know why your money moved." }}
           >
             Finlio
@@ -65,7 +65,7 @@ export default function Home() {
           , a personal finance teammate, and{" "}
           <PreviewLink
             href="/works/kivo"
-            icon="/logos/kivo.svg"
+            icon={<KivoLogo />}
             preview={{ kind: "banner", image: "/works/kivo.svg", title: "Kivo", note: "On-device dictation for macOS." }}
           >
             Kivo
@@ -76,7 +76,7 @@ export default function Home() {
           I studied Computer Science at{" "}
           <PreviewLink
             href="https://www.hindustanuniv.ac.in"
-            icon="/logos/hits.png"
+            icon={<GraduationCap strokeWidth={2} />}
             preview={{ kind: "profile", image: "/logos/hits.png", title: "Hindustan Institute of Technology and Science", subtitle: "Chennai, India", note: "B.Tech CSE, AI & Data Science" }}
           >
             Hindustan Institute of Technology and Science
