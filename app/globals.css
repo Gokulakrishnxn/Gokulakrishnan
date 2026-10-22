@@ -702,6 +702,21 @@
   }
 }
 
+/* Acsah's orb breathes and floats gently; faster while she answers */
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1.5px) scale(1.06); }
+}
+.orb-float {
+  animation: orb-float 3.2s ease-in-out infinite;
+}
+.orb-float.is-busy {
+  animation-duration: 1.1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb-float { animation: none; }
+}
+
 /* Acsah — Siri-style glow: a flowing colour edge and a soft halo that wake up while she answers */
 @property --siri-angle {
   syntax: "<angle>";

@@ -28,7 +28,7 @@ export function AskAcsahButton() {
       aria-label="Ask Acsah, Gokul's assistant (⌘K)"
       className="siri-chip group inline-flex h-8 items-center gap-2 rounded-full border border-border bg-surface pr-2 pl-1 text-[0.8125rem] text-muted-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 hover:border-foreground/15 hover:text-foreground max-sm:size-8 max-sm:justify-center max-sm:p-0 sm:ml-1.5"
     >
-      <VoiceOrb className="size-6 transition-transform duration-300 ease-[var(--ease-snappy)] group-hover:scale-110" activity={0.15} speed={0.8} />
+      <VoiceOrb className="orb-float size-6 transition-transform duration-300 ease-[var(--ease-snappy)] group-hover:scale-110" activity={0.35} speed={1.3} />
       <span className="hidden sm:inline">Ask Acsah</span>
       <kbd className="hidden h-5 items-center gap-0.5 rounded-[5px] border border-border bg-background px-1.5 font-mono text-[0.6875rem] leading-none sm:inline-flex">
         <span className="text-[0.75rem]">⌘</span>K
@@ -51,7 +51,7 @@ export function AcsahPanel() {
   const abort = useRef<AbortController | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
-  const activity = useMotionValue(0.12);
+  const activity = useMotionValue(0.3);
 
   const show = useCallback(() => {
     if (phaseRef.current === "open" || phaseRef.current === "opening") return;
@@ -100,7 +100,7 @@ export function AcsahPanel() {
 
   // the orb livens up while Acsah is answering
   useEffect(() => {
-    activity.set(busy ? 0.55 : 0.12);
+    activity.set(busy ? 0.8 : 0.3);
   }, [busy, activity]);
 
   const send = useCallback(
@@ -180,21 +180,8 @@ export function AcsahPanel() {
       >
         <div className="relative flex max-h-[85dvh] flex-col overflow-hidden rounded-[inherit] bg-surface sm:max-h-[min(78vh,40rem)]">
         <header className="flex items-center gap-3 px-4 pt-4 pb-2">
-          <VoiceOrb className="size-8" activity={activity} speed={busy ? 1.6 : 0.8} aria-label="Acsah" />
+          <VoiceOrb className={cn("orb-float size-8", busy && "is-busy")} activity={activity} speed={busy ? 2 : 1.2} aria-label="Acsah" />
           <p className="min-w-0 flex-1 text-sm font-medium">Acsah</p>
-          {messages.length > 0 && !busy && (
-            <button
-              type="button"
-              onClick={() => {
-                setMessages([]);
-                setError(null);
-                field.current?.focus();
-              }}
-              className="rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
-              New chat
-            </button>
-          )}
           <button
             type="button"
             onClick={hide}
@@ -208,7 +195,7 @@ export function AcsahPanel() {
         <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5">
           {messages.length === 0 ? (
             <div className="flex flex-col items-center py-6 text-center">
-              <VoiceOrb className="size-28" activity={activity} speed={0.8} />
+              <VoiceOrb className="orb-float size-28" activity={activity} speed={1.2} />
               <p className="mt-5 text-[0.9375rem] text-muted-foreground">Ask me anything about Gokulakrishnan</p>
             </div>
           ) : (
