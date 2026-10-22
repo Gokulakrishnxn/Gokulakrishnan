@@ -6,7 +6,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 
 ## Features
 
-- **Home**: an About section with inline logos and hover previews, a GitHub contribution graph (7d / 30d / 90d / 1y), the tech stack, an expandable Experience timeline, Publications, and Honors & Leadership. A Certifications section appears once it has entries.
+- **Home**: an About section with inline logos and hover previews, a GitHub contribution graph (7d / 30d / 90d / 1y), the tech stack, an expandable Experience timeline, and Publications. A Certifications section appears once it has entries.
 - **Works**: banner cards for each project, with GitHub and website icons, plus a detail page with its role, status, stack and links.
 - **Blog**: MDX posts with a filterable grid, a reading-progress bar and a paper-plane table of contents. The table of contents is a sidebar on desktop and a floating pill on phones. Posts also have emoji reactions with counts and a copy-link button.
 - **Resume**: the résumé as a page, with View PDF and Download PDF buttons. It prints cleanly.

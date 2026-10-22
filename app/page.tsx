@@ -5,7 +5,6 @@ import { BnryLogo, FinlioLogo, GitHubIcon, KivoLogo, QuarixLogo, VerifiedBadge, 
 import Link from "next/link";
 import { ExperienceList } from "@/components/experience-list";
 import { CertificationsList } from "@/components/certifications-list";
-import { HonorsList } from "@/components/honors-list";
 import { PublicationsList } from "@/components/publications-list";
 import { certifications } from "@/content/achievements";
 import { ContributionGraph } from "@/components/contribution-graph";
@@ -150,10 +149,6 @@ export default function Home() {
 
       <Section title="Publications" delay={250}>
         <PublicationsList />
-      </Section>
-
-      <Section title="Honors & Leadership" delay={300}>
-        <HonorsList />
       </Section>
 
       {certifications.length > 0 && (

@@ -14,7 +14,7 @@ export type AchievementItem = {
   extra?: React.ReactNode;
 };
 
-// Shared row layout for Publications, Honors & Leadership and Certifications
+// Shared row layout for Publications and Certifications
 export function AchievementList({ items }: { items: AchievementItem[] }) {
   return (
     <ol className="divide-y divide-border">
