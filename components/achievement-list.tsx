@@ -35,11 +35,15 @@ export function AchievementList({ items }: { items: AchievementItem[] }) {
                 </Title>
               </p>
               {item.date && (
-                <span className="shrink-0 pt-px font-mono text-xs text-muted-foreground tabular-nums">
+                <span className="hidden shrink-0 pt-px font-mono text-xs text-muted-foreground tabular-nums sm:inline">
                   {item.date}
                 </span>
               )}
             </div>
+            {/* on phones the date moves under the title so the title gets the full width */}
+            {item.date && (
+              <p className="mt-0.5 font-mono text-xs text-muted-foreground tabular-nums sm:hidden">{item.date}</p>
+            )}
             {item.meta && <p className="mt-1 text-[0.8125rem] text-muted-foreground">{item.meta}</p>}
             {item.detail && (
               <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-muted-foreground">{item.detail}</p>

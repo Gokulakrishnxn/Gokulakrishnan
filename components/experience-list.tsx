@@ -53,9 +53,13 @@ export function ExperienceList() {
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm">{item.org}</span>
                   <span className="block text-sm text-muted-foreground">{item.role}</span>
+                  {/* on phones the dates sit under the role so the name gets the full width */}
+                  <span className="mt-0.5 block font-mono text-xs text-muted-foreground tabular-nums sm:hidden">
+                    {item.start} – {item.end}
+                  </span>
                 </span>
                 <span className="flex shrink-0 items-center gap-2 pt-0.5">
-                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                  <span className="hidden font-mono text-xs text-muted-foreground tabular-nums sm:inline">
                     {item.start} – {item.end}
                   </span>
                   <ChevronDown
