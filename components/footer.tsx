@@ -8,7 +8,6 @@ import { site } from "@/lib/site";
 
 const links = [
   { href: "/contact", label: "Contact" },
-  { href: "/resume", label: "Resume" },
   { href: "/privacy", label: "Privacy" },
   { href: "/llm.txt", label: "llm.txt" },
 ];
