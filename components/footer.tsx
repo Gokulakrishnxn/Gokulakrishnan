@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { LocalTime } from "@/components/local-time";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { ViewCount } from "@/components/view-count";
+import { site } from "@/lib/site";
+
+const links = [
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/llm.txt", label: "llm.txt" },
+];
+
+export function Footer() {
+  return (
+    <footer className="mt-24 border-t border-border pt-6 text-[0.8125rem] text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <p>
+          <LocalTime timeZone={site.location.timeZone} /> in {site.location.city},{" "}
+          {site.location.country}
+        </p>
+        <div className="flex items-center gap-4">
+          <ViewCount />
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="transition-colors duration-150 hover:text-foreground"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <ThemeToggle />
+        </div>
+      </div>
+    </footer>
+  );
+}
