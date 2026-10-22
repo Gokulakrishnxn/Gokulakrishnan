@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Eye } from "lucide-react";
 import { AnimatedNumber } from "@/components/animated-number";
 import { cn } from "@/lib/utils";
 
 // Views for the page you're on, with an eye icon. Counts once per page per browser session.
-export function PageViews({ className, href }: { className?: string; href?: string }) {
+export function PageViews({ className }: { className?: string }) {
   const pathname = usePathname();
   const [views, setViews] = useState<{ path: string; count: number } | null>(null);
 
@@ -44,37 +43,17 @@ export function PageViews({ className, href }: { className?: string; href?: stri
 
   const count = views && views.path === pathname ? views.count : null;
 
-  const content = (
-    <>
+  const title = count === null ? "Page views" : `${count.toLocaleString("en-US")} views of this page`;
+
+  return (
+    <span title={title} className={cn("inline-flex items-center gap-1.5 text-muted-foreground tabular-nums", className)}>
       <Eye className="size-3.5" aria-hidden />
       {count === null ? (
         <span aria-hidden className="inline-block h-[0.7em] w-5 animate-pulse rounded-sm bg-muted" />
       ) : (
         <AnimatedNumber value={count} />
       )}
-      <span className="sr-only">views{href ? ", open analytics" : ""}</span>
-    </>
-  );
-  const title = count === null ? "Page views" : `${count.toLocaleString("en-US")} views of this page`;
-
-  if (href) {
-    return (
-      <Link
-        href={href}
-        title={`${title} · View analytics`}
-        className={cn(
-          "inline-flex min-h-8 items-center gap-1.5 rounded-md text-muted-foreground tabular-nums transition-colors duration-150 hover:text-foreground",
-          className,
-        )}
-      >
-        {content}
-      </Link>
-    );
-  }
-
-  return (
-    <span title={title} className={cn("inline-flex items-center gap-1.5 text-muted-foreground tabular-nums", className)}>
-      {content}
+      <span className="sr-only">views</span>
     </span>
   );
 }

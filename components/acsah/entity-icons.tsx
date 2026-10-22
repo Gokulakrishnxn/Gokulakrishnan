@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BarChart3, BookOpen, FileText, Layers, Mail } from "lucide-react";
+import { BookOpen, FileText, Layers, Mail } from "lucide-react";
 import { HindustanLogo } from "@/components/hindustan-logo";
 import { BnryLogo, FinlioLogo, GitHubIcon, KivoLogo, OpenAILogo, QuarixLogo, XIcon } from "@/components/icons";
 import { IeeeMark } from "@/components/publications-list";
@@ -64,7 +64,6 @@ export function iconForLink(href: string, label: string): { key: string; icon: R
   if (href.startsWith("/blog")) return route("route-blog", <BookOpen />);
   if (href.startsWith("/resume")) return route("route-resume", <FileText />);
   if (href.startsWith("/contact") || href.startsWith("mailto:")) return route("route-contact", <Mail />);
-  if (href.startsWith("/analytics")) return route("route-analytics", <BarChart3 />);
   if (/github\.com/.test(href)) return BY_KEY.get("github");
   if (/(^|\/\/)(www\.)?(x|twitter)\.com/.test(href)) return route("x", <XIcon />);
   if (/finlio\.app/.test(href)) return BY_KEY.get("finlio");

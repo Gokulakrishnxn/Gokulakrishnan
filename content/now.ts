@@ -1,4 +1,4 @@
-// "What I'm working on" on the analytics page.
+// What Gokul is working on right now. Acsah uses this to answer "what is he building?".
 // progress: 0–100, or null to show "In progress" without a number.
 // repo: "owner/name" on GitHub; daily bars come from its commits. Private repos need GITHUB_TOKEN.
 export type NowProject = {

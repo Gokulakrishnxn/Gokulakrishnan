@@ -11,7 +11,6 @@ const PAGES = new Set([
   "/resume",
   "/contact",
   "/privacy",
-  "/analytics",
   ...posts.map((post) => `/blog/${post.slug}`),
   ...projects.map((project) => `/works/${project.slug}`),
 ]);

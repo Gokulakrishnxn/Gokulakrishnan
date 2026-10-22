@@ -93,7 +93,7 @@ function knowledge() {
   }
   add();
 
-  add("## Working on right now (page: /analytics)");
+  add("## Working on right now");
   for (const n of nowProjects) {
     add(`- ${n.name}: ${n.note} ${n.progress !== null ? `About ${n.progress}% done.` : "In progress; no percentage given."}${n.repo ? ` Repo: https://github.com/${n.repo}.` : ""}`);
   }
@@ -136,7 +136,7 @@ function knowledge() {
   add();
 
   add("## Site pages");
-  add("- / (home: about, GitHub activity, stack, experience, publications, honors), /works, /blog, /resume (with PDF), /contact, /analytics (site stats and current projects), /privacy, /llm.txt.");
+  add("- / (home: about, GitHub activity, stack, experience, publications, honors), /works, /blog, /resume (with PDF), /contact, /privacy, /llm.txt.");
   add("- Publications and honors are on the home page (/) and the résumé (/resume); there are no separate pages for individual papers.");
   add();
 

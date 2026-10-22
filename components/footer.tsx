@@ -24,7 +24,7 @@ export function Footer() {
           <FooterPet timeZone={site.location.timeZone} />
         </p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <PageViews href="/analytics" />
+          <PageViews />
           {links.map((link) => (
             <Link
               key={link.href}
