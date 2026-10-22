@@ -31,7 +31,6 @@ export const publications: Publication[] = [
 
 export type Honor = {
   kind: "award" | "place" | "lead" | "events";
-  stat: string;
   title: string;
   org: string;
   detail: string;
@@ -41,7 +40,6 @@ export type Honor = {
 export const honors: Honor[] = [
   {
     kind: "award",
-    stat: "Best Paper",
     title: "Best Paper Award",
     org: "IEEE International Conference, Singapore",
     detail: "For research in privacy-preserving federated learning.",
@@ -49,15 +47,13 @@ export const honors: Honor[] = [
   },
   {
     kind: "place",
-    stat: "4th of 1,000+",
-    title: "Buildathon finalist",
+    title: "4th Place, Buildathon",
     org: "OpenAI Academy × NxtWave",
     detail: "Built REX Healthify, an AI health assistant, among 1,000+ participants.",
     year: "2025",
   },
   {
     kind: "lead",
-    stat: "1,000+",
     title: "Technical Lead",
     org: "Blue Screen Programming Club",
     detail: "Led the Innothon 2025 CodeArena hackathon with 1,000+ participants.",
@@ -65,9 +61,21 @@ export const honors: Honor[] = [
   },
   {
     kind: "events",
-    stat: "Workshops",
     title: "Organiser",
     org: "Technical events",
     detail: "Ran hands-on workshops that grew student engagement and programming skills.",
   },
 ];
+
+export type Certification = {
+  title: string;
+  issuer: string;
+  date: string;
+  /** link to the credential, if there is one */
+  href?: string;
+  skills?: string[];
+};
+
+// Add certificates here and the Certifications section shows up on the home page, e.g.
+// { title: "Generative AI with Large Language Models", issuer: "DeepLearning.AI", date: "Aug 2026", href: "https://…", skills: ["LLMs"] },
+export const certifications: Certification[] = [];

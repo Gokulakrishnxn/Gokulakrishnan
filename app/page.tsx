@@ -4,8 +4,10 @@ import { HindustanLogo } from "@/components/hindustan-logo";
 import { BnryLogo, FinlioLogo, GitHubIcon, KivoLogo, QuarixLogo, VerifiedBadge, XIcon } from "@/components/icons";
 import Link from "next/link";
 import { ExperienceList } from "@/components/experience-list";
-import { HonorsGrid } from "@/components/honors-grid";
+import { CertificationsList } from "@/components/certifications-list";
+import { HonorsList } from "@/components/honors-list";
 import { PublicationsList } from "@/components/publications-list";
+import { certifications } from "@/content/achievements";
 import { ContributionGraph } from "@/components/contribution-graph";
 import { PreviewLink } from "@/components/preview-link";
 import { Section } from "@/components/section";
@@ -151,8 +153,14 @@ export default function Home() {
       </Section>
 
       <Section title="Honors & Leadership" delay={300}>
-        <HonorsGrid />
+        <HonorsList />
       </Section>
+
+      {certifications.length > 0 && (
+        <Section title="Certifications" delay={350}>
+          <CertificationsList />
+        </Section>
+      )}
     </>
   );
 }
