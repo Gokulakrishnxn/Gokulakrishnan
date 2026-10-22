@@ -15,3 +15,24 @@ export function XIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+// GK monogram, drawn as single strokes so it scales and takes the text color
+export function GKLogo(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 40 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      <path d="M18.2 7.2A8 8 0 1 0 19 12.5h-6" />
+      <path d="M25 4v16" />
+      <path d="M34.5 4 25.8 12.6" />
+      <path d="m29 9.6 6 10.4" />
+    </svg>
+  );
+}

@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { GitHubIcon } from "@/components/icons";
+import { GitHubIcon, GKLogo } from "@/components/icons";
 import { openCommandMenu } from "@/components/command-menu";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -20,17 +19,10 @@ export function Nav() {
     <header className="flex items-center justify-between">
       <Link
         href="/"
-        aria-label="Home"
-        className="rounded-full transition-transform duration-150 hover:scale-105"
+        aria-label={`${site.name}, home`}
+        className="-m-1 inline-flex rounded-md p-1 text-foreground transition-opacity duration-150 hover:opacity-60"
       >
-        <Image
-          src="/gokul.jpg"
-          alt={site.name}
-          width={28}
-          height={28}
-          className="size-7 rounded-full object-cover ring-1 ring-black/5 dark:ring-white/10"
-          priority
-        />
+        <GKLogo className="h-5 w-auto" />
       </Link>
 
       <nav className="flex items-center gap-1 text-sm">
