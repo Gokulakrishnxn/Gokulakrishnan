@@ -13,11 +13,11 @@ export function Section({
 }) {
   return (
     <section
-      className={cn("t-reveal mt-16 first:mt-0", className)}
+      className={cn("t-reveal mt-20 first:mt-0", className)}
       style={{ "--d": `${delay}ms` } as React.CSSProperties}
     >
       {title && (
-        <h2 className="mb-3 border-b border-border pb-2 text-sm text-muted-foreground">
+        <h2 className="mb-4 border-b border-border pb-2.5 text-[0.8125rem] text-muted-foreground">
           {title}
         </h2>
       )}

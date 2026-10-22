@@ -68,7 +68,7 @@ async function Project({ params }: { params: PageProps<"/works/[slug]">["params"
           className="size-11 rounded-xl border border-border bg-white object-contain"
         />
         <div className="min-w-0">
-          <h1 className="text-[0.9375rem]">{project.name}</h1>
+          <h1 className="text-[0.875rem] font-medium tracking-[-0.01em]">{project.name}</h1>
           <p className="text-muted-foreground">{project.tagline}</p>
         </div>
       </header>

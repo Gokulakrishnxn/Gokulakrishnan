@@ -48,7 +48,7 @@ export default function WorksPage() {
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-4">
-                    <h2 className="text-[0.9375rem] transition-opacity duration-150 group-hover:opacity-60">
+                    <h2 className="text-[0.875rem] font-medium tracking-[-0.01em] transition-opacity duration-150 group-hover:opacity-60">
                       {project.name}
                     </h2>
                     <span className="shrink-0 font-mono text-xs text-muted-foreground">

@@ -2,11 +2,11 @@ import { stack } from "@/content/stack";
 
 export function StackList() {
   return (
-    <ul className="flex flex-wrap gap-1.5">
+    <ul className="flex flex-wrap gap-x-5 gap-y-2.5">
       {stack.map((tech) => (
         <li
           key={tech.name}
-          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface py-1 pr-2.5 pl-2 text-[0.8125rem] transition-transform duration-200 ease-[var(--ease-snappy)] hover:-translate-y-0.5"
+          className="inline-flex items-center gap-1.5 text-[0.8125rem] transition-transform duration-200 ease-[var(--ease-snappy)] hover:-translate-y-0.5"
         >
           <svg
             viewBox="0 0 24 24"

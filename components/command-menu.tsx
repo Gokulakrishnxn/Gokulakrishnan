@@ -117,7 +117,7 @@ export function CommandMenu() {
           <Command.Input
             autoFocus
             placeholder="Type a command or search…"
-            className="h-12 border-b border-border px-4 text-[0.9375rem] placeholder:text-muted-foreground"
+            className="h-12 border-b border-border px-4 text-base placeholder sm:text-[0.875rem]:text-muted-foreground"
           />
           <Command.List className="max-h-[min(60vh,22rem)] overflow-y-auto overscroll-contain p-1.5 text-sm">
             <Command.Empty className="px-3 py-6 text-center text-muted-foreground">
@@ -133,6 +133,9 @@ export function CommandMenu() {
               </Item>
               <Item icon={BookOpen} onSelect={() => run(() => router.push("/blog"))}>
                 Blog
+              </Item>
+              <Item icon={FileText} onSelect={() => run(() => router.push("/resume"))}>
+                Resume
               </Item>
               <Item icon={Mail} onSelect={() => run(() => router.push("/contact"))}>
                 Contact

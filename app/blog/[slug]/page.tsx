@@ -64,10 +64,10 @@ async function Post({ params }: { params: PageProps<"/blog/[slug]">["params"] })
             <ArrowLeft className="size-3.5" />
             Blog
           </Link>
-          <h1 className="mt-8 text-[1.625rem] leading-[1.2] tracking-[-0.02em] text-balance">
+          <h1 className="mt-8 text-[1.5rem] leading-[1.2] font-semibold tracking-[-0.025em] text-balance">
             {post.title}
           </h1>
-          <p className="mt-3 font-serif text-lg text-muted-foreground">{post.summary}</p>
+          <p className="mt-3 font-serif text-base text-muted-foreground">{post.summary}</p>
           <div className="mt-6 flex items-center justify-between gap-4 border-y border-border py-3">
             <div className="flex min-w-0 items-center gap-2.5 text-[0.8125rem]">
               <Image

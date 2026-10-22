@@ -12,7 +12,7 @@ const WHENS = ["As soon as possible", "In 1–3 months", "Flexible"];
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "h-10 w-full rounded-lg border border-border bg-surface px-3 text-[0.9375rem] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-faint focus:border-foreground/30 focus:ring-4 focus:ring-foreground/5";
+  "h-10 w-full rounded-lg border border-border bg-surface px-3 text-base outline-none sm:text-[0.875rem] transition-[border-color,box-shadow] duration-150 placeholder:text-faint focus:border-foreground/30 focus:ring-4 focus:ring-foreground/5";
 
 export function ContactForm() {
   const [currency, setCurrency] = useState<"USD" | "INR">("USD");
