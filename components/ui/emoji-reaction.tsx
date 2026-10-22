@@ -9,7 +9,7 @@ import { Emoji, EmojiProvider, type EmojiData } from "react-apple-emojis";
 import { cn } from "@/lib/utils";
 
 // only the default set, the full emoji map ships 380kb of json
-const DEFAULT_EMOJI_DATA: EmojiData = {
+export const DEFAULT_EMOJI_DATA: EmojiData = {
   baseUrl: "https://em-content.zobj.net/source/apple/419/",
   emojis: {
     "smiling-face-with-hearts": "smiling-face-with-hearts_1f970.png",
