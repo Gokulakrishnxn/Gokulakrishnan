@@ -8,6 +8,7 @@ import { CommandMenu } from "@/components/command-menu";
 import { PreviewClamp } from "@/components/preview-clamp";
 import { ClickSound } from "@/components/click-sound";
 import { AnimatedFavicon } from "@/components/animated-favicon";
+import { AnimatedTitle } from "@/components/animated-title";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -55,13 +56,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PreviewClamp />
           <ClickSound />
           <AnimatedFavicon />
-          {/* Umami analytics: cookieless, and only counts the live domain */}
-          <Script
-            src="https://cloud.umami.is/script.js"
-            data-website-id={site.umamiWebsiteId}
-            data-domains="gokulakrishnan.dev,www.gokulakrishnan.dev"
-            strategy="afterInteractive"
-          />
+          <AnimatedTitle />
+          {/* Umami analytics (cookieless). Production builds only, so local dev isn't counted */}
+          {process.env.NODE_ENV === "production" && (
+            <Script
+              defer
+              src="https://cloud.umami.is/script.js"
+              data-website-id={site.umamiWebsiteId}
+              strategy="afterInteractive"
+            />
+          )}
         </ThemeProvider>
       </body>
     </html>
