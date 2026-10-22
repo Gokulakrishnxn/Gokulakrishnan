@@ -25,7 +25,7 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
 
   return (
     <span
-      className="pet inline-block size-8 shrink-0 text-muted-foreground"
+      className="pet inline-block size-8 shrink-0 -translate-y-1.5 text-muted-foreground"
       data-state={night ? "asleep" : "awake"}
       role="img"
       aria-label={night ? "A bunny, asleep" : "A bunny, awake"}
