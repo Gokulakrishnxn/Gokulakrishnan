@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostReactions } from "@/components/post-reactions";
@@ -23,7 +24,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
+export default function PostPage({ params }: PageProps<"/blog/[slug]">) {
+  return (
+    <Suspense fallback={<div className="min-h-[60vh]" />}>
+      <Post params={params} />
+    </Suspense>
+  );
+}
+
+async function Post({ params }: { params: PageProps<"/blog/[slug]">["params"] }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
