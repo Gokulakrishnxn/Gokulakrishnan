@@ -58,7 +58,18 @@ export function AchievementList({ items }: { items: AchievementItem[] }) {
   );
 }
 
-// Blue highlighter stroke behind a phrase, drawn in from left to right
+// Hand-drawn blue swoosh under a phrase, drawn in from left to right
 export function Marker({ children }: { children: React.ReactNode }) {
-  return <mark className="marker">{children}</mark>;
+  return (
+    <span className="swoosh">
+      {children}
+      <svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden className="swoosh-line">
+        <path
+          d="M2 8.5C22 5 46 3.6 70 4.4C88 5 104 6.4 118 4.2"
+          pathLength={1}
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </span>
+  );
 }
