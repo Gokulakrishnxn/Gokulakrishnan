@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { Mail } from "lucide-react";
+import { GitHubIcon, XIcon } from "@/components/icons";
 import Link from "next/link";
 import { ExperienceList } from "@/components/experience-list";
 import { ContributionGraph } from "@/components/contribution-graph";
@@ -35,6 +37,7 @@ export default function Home() {
           I currently work at Bnry Labs as an AI Engineer, building{" "}
           <PreviewLink
             href="/blog/aria"
+            icon="/logos/binary.png"
             preview={{ kind: "banner", image: "/blog/aria.svg", title: "ARIA", note: "A research assistant that answers with sources." }}
           >
             ARIA
@@ -45,6 +48,7 @@ export default function Home() {
           I also run{" "}
           <PreviewLink
             href={site.links.quarix}
+            icon="/logos/quarix.png"
             preview={{ kind: "banner", image: "/works/quarix.png", title: "Quarix", note: "Design and AI engineering studio." }}
           >
             Quarix
@@ -53,6 +57,7 @@ export default function Home() {
           I&apos;m building{" "}
           <PreviewLink
             href={site.links.finlio}
+            icon="/logos/finlio.png"
             preview={{ kind: "banner", image: "/works/finlio.png", title: "Finlio", note: "Know why your money moved." }}
           >
             Finlio
@@ -60,6 +65,7 @@ export default function Home() {
           , a personal finance teammate, and{" "}
           <PreviewLink
             href="/works/kivo"
+            icon="/logos/kivo.svg"
             preview={{ kind: "banner", image: "/works/kivo.svg", title: "Kivo", note: "On-device dictation for macOS." }}
           >
             Kivo
@@ -67,21 +73,29 @@ export default function Home() {
           , an on-device dictation tool.
         </p>
         <p>
-          I studied Computer Science at Hindustan Institute of Technology and Science,
-          specialising in AI and Data Science. I&apos;m an engineer at heart and I like
+          I studied Computer Science at{" "}
+          <PreviewLink
+            href="https://www.hindustanuniv.ac.in"
+            icon="/logos/hits.png"
+            preview={{ kind: "profile", image: "/logos/hits.png", title: "Hindustan Institute of Technology and Science", subtitle: "Chennai, India", note: "B.Tech CSE, AI & Data Science" }}
+          >
+            Hindustan Institute of Technology and Science
+          </PreviewLink>
+          , specialising in AI and Data Science. I&apos;m an engineer at heart and I like
           shipping polished products.
         </p>
         <p>
           You can find me on{" "}
           <PreviewLink
             href={site.links.x}
+            icon={<XIcon />}
+            label="X"
             preview={{ kind: "profile", image: "/previews/x.jpg", title: site.name, subtitle: `@${site.handle} on X`, note: "Building in public." }}
-          >
-            X
-          </PreviewLink>{" "}
+          />{" "}
           and{" "}
           <PreviewLink
             href={site.links.github}
+            icon={<GitHubIcon />}
             preview={{ kind: "profile", image: "/previews/github.png", title: site.handle, subtitle: "github.com", note: "Code and side projects." }}
           >
             GitHub
@@ -89,6 +103,7 @@ export default function Home() {
           , or reach me via{" "}
           <PreviewLink
             href={`mailto:${site.email}`}
+            icon={<Mail strokeWidth={2} />}
             preview={{ kind: "profile", image: "/gokul.jpg", title: site.name, subtitle: site.email, note: "Usually replies within a day or two." }}
           >
             email

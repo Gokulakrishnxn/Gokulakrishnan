@@ -9,18 +9,46 @@ export function PreviewLink({
   href,
   children,
   preview,
+  icon,
+  label,
 }: {
   href: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   preview?: Preview;
+  /** small logo shown before the link text: an image path or an icon element */
+  icon?: string | React.ReactNode;
+  /** accessible name when the link shows only its logo */
+  label?: string;
 }) {
   const external = /^(https?:|mailto:)/.test(href);
+  const text = typeof children === "string" ? children : "";
+  const split = text.indexOf(" ");
+  const first = split === -1 ? text : text.slice(0, split);
+  const rest = split === -1 ? null : text.slice(split);
   const host = href.startsWith("http") ? new URL(href).hostname.replace(/^www\./, "") : null;
 
   return (
     <span className="preview">
-      <a href={href} className="link" {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
-        {children}
+      <a
+        href={href}
+        className="link"
+        aria-label={label}
+        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      >
+        {icon ? (
+          // logo and first word never split across lines
+          <span className="whitespace-nowrap">
+            <span aria-hidden className={first ? "link-ico" : "link-ico is-solo"}>
+              {typeof icon === "string" ? (
+                <Image src={icon} alt="" width={16} height={16} className="size-full object-contain" />
+              ) : (
+                icon
+              )}
+            </span>
+            {first}
+          </span>
+        ) : null}
+        {icon ? rest : children}
       </a>
       {preview && (
         <span
