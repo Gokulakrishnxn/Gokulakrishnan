@@ -13,7 +13,7 @@ export function Section({
 }) {
   return (
     <section
-      className={cn("t-reveal mt-20 first:mt-0", className)}
+      className={cn("t-reveal mt-14 first:mt-0", className)}
       style={{ "--d": `${delay}ms` } as React.CSSProperties}
     >
       {title && (

@@ -14,7 +14,7 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border pt-6 text-[0.8125rem] text-muted-foreground">
+    <footer className="mt-16 border-t border-border pt-6 text-[0.8125rem] text-muted-foreground">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <p className="flex items-center gap-2">
           <span>
