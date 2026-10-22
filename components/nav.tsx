@@ -22,7 +22,7 @@ export function Nav() {
         aria-label={`${site.name}, home`}
         className="-m-1 inline-flex rounded-md p-1 text-foreground transition-opacity duration-150 hover:opacity-60"
       >
-        <GKLogo className="h-5 w-auto" />
+        <GKLogo className="h-[22px] w-auto" />
       </Link>
 
       <nav className="flex items-center gap-1 text-sm">
