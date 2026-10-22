@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { GraduationCap, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { HindustanLogo } from "@/components/hindustan-logo";
 import { BnryLogo, FinlioLogo, GitHubIcon, KivoLogo, QuarixLogo, XIcon } from "@/components/icons";
 import Link from "next/link";
 import { ExperienceList } from "@/components/experience-list";
@@ -76,7 +77,7 @@ export default function Home() {
           I studied Computer Science at{" "}
           <PreviewLink
             href="https://www.hindustanuniv.ac.in"
-            icon={<GraduationCap strokeWidth={2} />}
+            icon={<HindustanLogo />}
             preview={{ kind: "profile", image: "/logos/hits.png", title: "Hindustan Institute of Technology and Science", subtitle: "Chennai, India", note: "B.Tech CSE, AI & Data Science" }}
           >
             Hindustan Institute of Technology and Science

@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ArrowUpRight, ChevronDown, GraduationCap } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { HindustanLogo } from "@/components/hindustan-logo";
 import { BnryLogo, QuarixLogo } from "@/components/icons";
 import { experience } from "@/content/experience";
 import { playSound } from "@/lib/sound";
@@ -108,5 +109,5 @@ export function ExperienceList() {
 function Mark({ name }: { name: "bnry" | "quarix" | "hits" }) {
   if (name === "bnry") return <BnryLogo className="size-4" />;
   if (name === "quarix") return <QuarixLogo className="size-[0.9rem]" />;
-  return <GraduationCap className="size-4" strokeWidth={1.8} />;
+  return <HindustanLogo className="size-[1.4rem]" />;
 }
