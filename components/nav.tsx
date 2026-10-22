@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Search } from "lucide-react";
 import { GitHubIcon, GKLogo } from "@/components/icons";
 import { openCommandMenu } from "@/components/command-menu";
 import { site } from "@/lib/site";
@@ -49,10 +50,14 @@ export function Nav() {
           type="button"
           onClick={openCommandMenu}
           data-no-tap
-          aria-label="Open command menu"
-          className="ml-1 inline-flex h-7 items-center gap-0.5 rounded-md border border-border bg-surface px-1.5 font-mono text-xs text-muted-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 hover:text-foreground"
+          aria-label="Search (⌘K)"
+          className="ml-1.5 inline-flex h-8 items-center gap-2 rounded-lg border border-border bg-surface pr-1.5 pl-2.5 text-[0.8125rem] text-muted-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 hover:border-foreground/15 hover:text-foreground"
         >
-          <span className="text-[0.8rem]">⌘</span>K
+          <Search className="size-3.5" strokeWidth={2} aria-hidden />
+          <span className="hidden sm:inline">Search</span>
+          <kbd className="inline-flex h-5 items-center gap-0.5 rounded-[5px] border border-border bg-background px-1.5 font-mono text-[0.6875rem] leading-none">
+            <span className="text-[0.75rem]">⌘</span>K
+          </kbd>
         </button>
 
         <a
