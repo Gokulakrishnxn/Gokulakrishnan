@@ -147,7 +147,7 @@ export function CommandMenu() {
                   key={project.slug}
                   icon={ArrowUpRight}
                   value={`work ${project.name}`}
-                  onSelect={() => run(external(project.href))}
+                  onSelect={() => run(() => router.push(`/works/${project.slug}`))}
                 >
                   {project.name}
                   <span className="ml-2 text-muted-foreground">{project.tagline}</span>

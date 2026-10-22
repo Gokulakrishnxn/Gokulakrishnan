@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { ProjectBanner } from "@/components/project-banner";
 import { Section } from "@/components/section";
 import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "Works",
-  description: "Things I've built and am building.",
+  description: "Products, tools and a studio I've built and am building.",
 };
 
 export default function WorksPage() {
@@ -13,47 +16,62 @@ export default function WorksPage() {
     <>
       <Section>
         <h1>Works</h1>
-        <p className="mt-1 text-muted-foreground">Things I&apos;ve built and am building.</p>
+        <p className="mt-1 text-muted-foreground">
+          Products, tools and a studio I&apos;ve built and am building.
+        </p>
       </Section>
 
-      <Section delay={50} className="mt-10">
-        <ul className="space-y-3">
-          {projects.map((project, i) => (
-            <li
-              key={project.slug}
-              id={project.slug}
-              className="t-reveal scroll-mt-24"
-              style={{ "--d": `${100 + i * 50}ms` } as React.CSSProperties}
-            >
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group block rounded-xl border border-border bg-surface p-4 transition-[transform,box-shadow] duration-200 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)]"
-              >
-                <div className="flex items-baseline justify-between gap-4">
-                  <h2 className="text-[0.9375rem]">
-                    {project.name}
-                    <span className="ml-2 text-muted-foreground">{project.tagline}</span>
-                  </h2>
-                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+      <ul className="mt-12 space-y-14">
+        {projects.map((project, i) => (
+          <li
+            key={project.slug}
+            id={project.slug}
+            className="t-reveal scroll-mt-24"
+            style={{ "--d": `${80 + i * 70}ms` } as React.CSSProperties}
+          >
+            <Link href={`/works/${project.slug}`} className="work-card group block">
+              <div className="relative">
+                <ProjectBanner project={project} priority={i === 0} />
+                <span className="work-card-cta absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-foreground px-3 py-1.5 text-xs text-background shadow-lg">
+                  View project
+                  <ArrowRight className="size-3.5" />
+                </span>
+              </div>
+
+              <div className="mt-4 flex items-start gap-3">
+                <Image
+                  src={project.logo}
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="size-8 shrink-0 rounded-lg border border-border bg-white object-contain"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h2 className="text-[0.9375rem] transition-opacity duration-150 group-hover:opacity-60">
+                      {project.name}
+                    </h2>
+                    <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                      {project.year}
+                    </span>
+                  </div>
+                  <p className="text-sm text-muted-foreground">{project.description}</p>
+                  <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-full bg-muted px-2 py-0.5 font-mono text-[0.6875rem] text-muted-foreground"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground">{project.description}</p>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-full bg-muted px-2 py-0.5 font-mono text-[0.6875rem] text-muted-foreground"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

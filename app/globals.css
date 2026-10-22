@@ -297,6 +297,35 @@
   }
 }
 
+/* Works banner card: image eases in, CTA rises on hover */
+.work-card .banner-media {
+  transition: transform 600ms var(--ease-smooth);
+}
+.work-card:hover .banner-media {
+  transform: scale(1.025);
+}
+.work-card-cta {
+  opacity: 0;
+  transform: translateY(6px);
+  filter: blur(2px);
+  transition:
+    opacity var(--duration-quick) ease-out,
+    transform var(--duration-fast) var(--ease-smooth-out),
+    filter var(--duration-quick) ease-out;
+}
+.work-card:hover .work-card-cta,
+.work-card:focus-visible .work-card-cta {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+/* the whole card is the tap target on touch, so the CTA would only cover the banner */
+@media (hover: none) {
+  .work-card-cta {
+    display: none;
+  }
+}
+
 /* cmdk */
 [cmdk-input] {
   width: 100%;
@@ -318,17 +347,27 @@
 }
 
 /* Blog prose */
-.prose-post {
-  font-size: 0.9375rem;
-}
 .prose-post > * + * {
   margin-top: 1.1em;
 }
-.prose-post h2 {
-  margin-top: 2.25em;
+.prose-post {
   font-size: 0.9375rem;
+  line-height: 1.75;
+}
+.prose-post > p:first-child {
+  font-size: 1.0625rem;
+  color: var(--foreground);
+}
+.prose-post h2 {
+  margin-top: 2.5em;
+  font-size: 1.0625rem;
   font-weight: 560;
+  letter-spacing: -0.01em;
   scroll-margin-top: 6rem;
+}
+.prose-post h2 + *,
+.prose-post h3 + * {
+  margin-top: 0.6em;
 }
 .prose-post h3 {
   margin-top: 1.75em;
@@ -357,8 +396,10 @@
   border-color: currentColor;
 }
 .prose-post blockquote {
-  border-left: 2px solid var(--border);
-  padding-left: 1rem;
+  border-left: 2px solid var(--foreground);
+  padding: 0.25rem 0 0.25rem 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
   color: var(--muted-foreground);
 }
 .prose-post code {
@@ -378,7 +419,9 @@
   .t-modal,
   .t-backdrop,
   .t-icon-swap .t-icon,
-  .preview-card {
+  .preview-card,
+  .work-card .banner-media,
+  .work-card-cta {
     transition: none !important;
   }
 }
