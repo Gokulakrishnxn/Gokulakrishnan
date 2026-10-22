@@ -134,16 +134,17 @@
   }
 }
 
-/* Underlined inline link, benji style */
+/* Inline link: no underline until hovered or focused */
 .link {
   color: var(--foreground);
   text-decoration: none;
-  border-bottom: 1px solid var(--link-line);
+  border-bottom: 1px solid transparent;
   transition:
     border-color var(--duration-quick) ease,
     opacity var(--duration-quick) ease;
 }
-.link:hover {
+.link:hover,
+.link:focus-visible {
   border-color: currentColor;
 }
 
@@ -266,6 +267,44 @@
   transform: scale(var(--icon-swap-start-scale));
 }
 
+/* Inline logo before a link, beny.one style */
+.link-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.875em;
+  height: 0.875em;
+  margin-right: 0.28em;
+  vertical-align: -0.08em;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transform-origin: 50% 60%;
+  transition: transform 450ms var(--ease-snappy);
+}
+/* the logo hops and tilts when its link is hovered */
+.link:hover .link-ico,
+.link:focus-visible .link-ico {
+  transform: translateY(-1.5px) rotate(-8deg) scale(1.18);
+  transition-duration: 300ms;
+}
+/* logo-only link: no gap after the icon */
+.link-ico.is-solo {
+  margin-right: 0;
+}
+.link-ico:has(svg) {
+  background: transparent;
+  box-shadow: none;
+}
+.link-ico svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+.dark .link-ico:not(:has(svg)) {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
 /* Hover preview card on inline links, beny.one style */
 .preview {
   position: relative;
@@ -325,6 +364,20 @@
   .work-card-cta {
     display: none;
   }
+}
+
+/* transitions.dev "Accordion": grid rows tween 0fr → 1fr */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms var(--ease-smooth-out),
+    opacity 200ms ease;
+}
+.accordion-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 /* GitHub heatmap, beny.one style */
@@ -496,7 +549,7 @@
   color: var(--faint);
 }
 .prose-post a {
-  border-bottom: 1px solid var(--link-line);
+  border-bottom: 1px solid transparent;
   transition: border-color var(--duration-quick) ease;
 }
 .prose-post a:hover {
@@ -529,7 +582,9 @@
   .preview-card,
   .work-card .banner-media,
   .work-card-cta,
-  .rail-sheet {
+  .rail-sheet,
+  .accordion-panel,
+  .link-ico {
     transition: none !important;
   }
 }
