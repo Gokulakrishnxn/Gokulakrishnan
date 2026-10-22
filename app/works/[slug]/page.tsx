@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { ProjectBanner } from "@/components/project-banner";
+import { ProjectMark } from "@/components/project-mark";
 import { getPost } from "@/content/posts";
 import { getProject, projects } from "@/content/projects";
 
@@ -60,13 +60,7 @@ async function Project({ params }: { params: PageProps<"/works/[slug]">["params"
       </Link>
 
       <header className="t-reveal mt-8 flex items-center gap-3.5" style={reveal(40)}>
-        <Image
-          src={project.logo}
-          alt=""
-          width={44}
-          height={44}
-          className="size-11 rounded-xl border border-border bg-white object-contain"
-        />
+        <ProjectMark slug={project.slug} className="size-11" />
         <div className="min-w-0">
           <h1 className="text-[0.875rem] font-medium tracking-[-0.01em]">{project.name}</h1>
           <p className="text-muted-foreground">{project.tagline}</p>

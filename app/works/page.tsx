@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProjectBanner } from "@/components/project-banner";
+import { ProjectMark } from "@/components/project-mark";
 import { Section } from "@/components/section";
 import { projects } from "@/content/projects";
 
@@ -39,13 +39,7 @@ export default function WorksPage() {
               </div>
 
               <div className="mt-4 flex items-start gap-3">
-                <Image
-                  src={project.logo}
-                  alt=""
-                  width={32}
-                  height={32}
-                  className="size-8 shrink-0 rounded-lg border border-border bg-white object-contain"
-                />
+                <ProjectMark slug={project.slug} className="size-8" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-4">
                     <h2 className="text-[0.875rem] font-medium tracking-[-0.01em] transition-opacity duration-150 group-hover:opacity-60">

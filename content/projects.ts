@@ -3,7 +3,6 @@ export type Project = {
   name: string;
   tagline: string;
   description: string;
-  logo: string;
   banner?: string;
   year: string;
   status: string;
@@ -22,7 +21,6 @@ export const projects: Project[] = [
     tagline: "Know why your money moved.",
     description:
       "A personal finance teammate. One view of your money, and one plain-English message every market morning.",
-    logo: "/logos/finlio.png",
     banner: "/works/finlio.png",
     year: "2026",
     status: "Early access",
@@ -55,7 +53,6 @@ export const projects: Project[] = [
     tagline: "Turns voice into clean text.",
     description:
       "On-device dictation for macOS. Hold a key, speak, and clean punctuated text appears at your cursor, in any app.",
-    logo: "/logos/kivo.svg",
     banner: "/works/kivo.svg",
     year: "2026",
     status: "Open source · Milestone 0",
@@ -90,7 +87,6 @@ export const projects: Project[] = [
     tagline: "We design and build digital products.",
     description:
       "A design and AI engineering studio building websites, AI agents and custom software for businesses and founders.",
-    logo: "/logos/quarix.png",
     banner: "/works/quarix.png",
     year: "2025",
     status: "Studio",
