@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-// A tiny text-glyph bunny beside the clock: asleep "(- -)" at night in Cuddalore,
+// A tiny text-glyph bunny beside the clock: asleep "(- -)" at night in Pondicherry,
 // awake "(• •)" and blinking by day. Drawn from type characters, like a kaomoji.
 function isNight(timeZone: string) {
   const hour = Number(
@@ -29,7 +29,7 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
       data-state={night ? "asleep" : "awake"}
       role="img"
       aria-label={night ? "A bunny, asleep" : "A bunny, awake"}
-      title={night ? "Shh, it's night in Cuddalore" : "Awake"}
+      title={night ? "Shh, it's night in Pondicherry" : "Awake"}
     >
       <svg
         viewBox="0 0 40 40"

@@ -42,7 +42,7 @@ export default function Home() {
       </Section>
 
       <Section delay={50} className="mt-10 space-y-4">
-        <p>I was born in Cuddalore and now live in Chennai.</p>
+        <p>I was born in Dindigul and now live in Pondicherry.</p>
         <p>
           I currently work at Bnry Labs as an AI Engineer, building{" "}
           <PreviewLink

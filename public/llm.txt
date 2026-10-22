@@ -1,6 +1,6 @@
 # Gokulakrishnan
 
-> AI Engineer at Bnry Labs (The Binary Holdings) and founder of Quarix. Born in Cuddalore, lives in Chennai, India.
+> AI Engineer at Bnry Labs (The Binary Holdings) and founder of Quarix. Born in Dindigul, lives in Pondicherry, India.
 
 ## About
 - Works on ARIA, a research assistant that answers with sources, as an AI Engineer at Bnry Labs.

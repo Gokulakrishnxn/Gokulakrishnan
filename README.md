@@ -15,7 +15,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 - **Ask Acsah**: Gokul's AI assistant (Google Gemini). Open it from the nav or with ⌘K / Ctrl+K. She answers questions about his work from the site's own content, streams replies, and has a Siri-style glow and a live voice orb.
 - **Small details**:
   - The GK logo animates in a loop in the nav and the browser-tab icon, and the tab title types itself in.
-  - A bunny beside the clock in the footer sleeps at night in Cuddalore and blinks during the day.
+  - A bunny beside the clock in the footer sleeps at night in Pondicherry and blinks during the day.
   - There are soft interface sounds, with a toggle in the footer.
   - A blue verified tick sits next to the name.
   - Each page has a view count with an eye icon.
