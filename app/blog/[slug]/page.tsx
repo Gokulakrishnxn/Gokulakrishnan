@@ -99,7 +99,7 @@ async function Post({ params }: { params: PageProps<"/blog/[slug]">["params"] })
       <section className="mt-16 rounded-2xl border border-border bg-surface p-5">
         <p className="text-sm">Thanks for reading.</p>
         <p className="mt-0.5 text-[0.8125rem] text-muted-foreground">
-          If this one landed, leave a reaction. Hold an emoji to send a few.
+          If this one landed, leave a reaction. One per person, and you can change it anytime.
         </p>
         <div className="mt-4">
           <PostReactions slug={slug} />

@@ -249,6 +249,8 @@ export type EmojiReactionProps = ComponentProps<"div"> & {
   emojis?: string[];
   emojiData?: EmojiData;
   onReact?: (name: string) => void;
+  /** current reaction shown on the trigger; leave undefined to show the last pick */
+  value?: string | null;
   size?: keyof typeof SIZES;
   align?: Align;
   asChild?: boolean;
@@ -258,6 +260,7 @@ export function EmojiReaction({
   emojis = DEFAULT_EMOJIS,
   emojiData = DEFAULT_EMOJI_DATA,
   onReact,
+  value,
   size = "md",
   align = "center",
   asChild = false,
@@ -269,7 +272,8 @@ export function EmojiReaction({
   const reduced = useReducedMotion();
 
   const [open, setOpen] = useState(false);
-  const [last, setLast] = useState<string | null>(null);
+  const [lastPick, setLast] = useState<string | null>(null);
+  const last = value !== undefined ? value : lastPick;
   const [particles, setParticles] = useState<Particle[]>([]);
   const [placement, setPlacement] = useState<Placement>({
     side: "top",
