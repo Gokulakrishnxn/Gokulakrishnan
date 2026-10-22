@@ -21,19 +21,19 @@ export function ExperienceList() {
         const last = i === experience.length - 1;
 
         return (
-          <li key={item.org} className="relative grid grid-cols-[2.25rem_1fr] gap-x-3.5">
+          <li key={item.org} className="relative grid grid-cols-[2rem_1fr] gap-x-3.5">
             {/* timeline rail: logo is the node, a hairline runs to the next one */}
             <div className="relative flex justify-center">
               {!last && (
-                <span aria-hidden className="absolute top-11 bottom-0 w-px bg-border" />
+                <span aria-hidden className="absolute top-[2.75rem] bottom-0 w-px bg-border" />
               )}
-              <span className="relative mt-2.5 flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-border bg-white">
-                <Image src={item.logo} alt="" width={36} height={36} className="size-full object-contain" />
+              <span className="relative mt-3 flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white">
+                <Image src={item.logo} alt="" width={32} height={32} className="size-full object-contain" />
               </span>
               {current && (
                 <span
                   aria-hidden
-                  className="absolute top-1.5 -right-0.5 size-2.5 rounded-full border-2 border-background bg-[#30a14e]"
+                  className="absolute top-3 right-0 size-2.5 rounded-full border-2 border-background bg-[#30a14e]"
                 />
               )}
             </div>
