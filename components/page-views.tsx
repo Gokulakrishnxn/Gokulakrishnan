@@ -33,7 +33,7 @@ export function PageViews({ className }: { className?: string }) {
     request
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { views: number } | null) => {
-        if (!cancelled && data && data.views > 0) setViews({ path: pathname, count: data.views });
+        if (!cancelled) setViews({ path: pathname, count: data?.views ?? 0 });
       })
       .catch(() => {});
     return () => {
@@ -41,15 +41,19 @@ export function PageViews({ className }: { className?: string }) {
     };
   }, [pathname]);
 
-  if (!views || views.path !== pathname) return null;
+  const count = views && views.path === pathname ? views.count : null;
 
   return (
     <span
-      title={`${views.count.toLocaleString("en-US")} views of this page`}
-      className={cn("inline-flex items-center gap-1.5 text-muted-foreground", className)}
+      title={count === null ? "Page views" : `${count.toLocaleString("en-US")} views of this page`}
+      className={cn("inline-flex items-center gap-1.5 text-muted-foreground tabular-nums", className)}
     >
       <Eye className="size-3.5" aria-hidden />
-      <AnimatedNumber value={views.count} />
+      {count === null ? (
+        <span aria-hidden className="inline-block h-[0.7em] w-5 animate-pulse rounded-sm bg-muted" />
+      ) : (
+        <AnimatedNumber value={count} />
+      )}
       <span className="sr-only">views</span>
     </span>
   );
