@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { BlogGrid, type BlogPost } from "@/components/blog-grid/blog-grid";
 import { SideRail } from "@/components/side-rail";
-import { RailToc } from "@/components/ui/rail-toc";
+import { playSound } from "@/lib/sound";
 
 const PAGE_SIZE = 6;
 
@@ -25,17 +25,12 @@ export function BlogPostsGrid({ posts, categories }: { posts: BlogPost[]; catego
 
   return (
     <div className="relative">
-      <SideRail>
-        {visible.length > 0 && (
-          <RailToc
-            key={`${category}-${page}`}
-            items={visible.map((post) => ({ id: `post-${post.id}`, label: post.title }))}
-            offset={160}
-            title={category === "All" ? "Posts" : category}
-            className="w-full! text-[0.8125rem]"
-          />
-        )}
-      </SideRail>
+      <SideRail
+        key={`${category}-${page}`}
+        items={visible.map((post) => ({ id: `post-${post.id}`, label: post.title }))}
+        offset={160}
+        title={category === "All" ? "Posts" : category}
+      />
 
       <BlogGrid
         title="Blog"
@@ -43,7 +38,10 @@ export function BlogPostsGrid({ posts, categories }: { posts: BlogPost[]; catego
         posts={posts}
         categories={categories}
         category={category}
-        onCategoryChange={setCategory}
+        onCategoryChange={(next) => {
+          playSound("select", { emphasis: "subtle" });
+          setCategory(next);
+        }}
         page={page}
         onPageChange={setPage}
         pageSize={PAGE_SIZE}
