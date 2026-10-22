@@ -111,7 +111,10 @@ function SmileIcon({ className }: { className?: string }) {
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
-const label = (name: string) => name.replaceAll("-", " ");
+const label = (name: string) => {
+  const text = name.replaceAll("-", " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
 
 function getPlacement(
   trigger: DOMRect,
@@ -497,6 +500,7 @@ export function EmojiReaction({
                     tabIndex={i === activeIndex ? 0 : -1}
                     data-emoji={name}
                     aria-label={label(name)}
+                    title={label(name)}
                     onFocus={() => setActiveIndex(i)}
                     onPointerDown={(event) =>
                       startHold(

@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatedNumber } from "@/components/animated-number";
-import { DEFAULT_EMOJI_DATA, EmojiReaction } from "@/components/ui/emoji-reaction";
-import { REACTIONS, type ReactionCounts, type ReactionName, isReaction } from "@/lib/reactions";
+import { EmojiReaction } from "@/components/ui/emoji-reaction";
+import { REACTION_EMOJI, REACTIONS, type ReactionCounts, type ReactionName, isReaction } from "@/lib/reactions";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
-const emojiSrc = (name: ReactionName) =>
-  `${DEFAULT_EMOJI_DATA.baseUrl}${DEFAULT_EMOJI_DATA.emojis[name]}`;
+const emojiSrc = (name: ReactionName) => `${REACTION_EMOJI.baseUrl}${REACTION_EMOJI.emojis[name]}`;
+const title = (name: ReactionName) => name[0].toUpperCase() + name.slice(1);
 
 export function PostReactions({ slug }: { slug: string }) {
   const [counts, setCounts] = useState<ReactionCounts>({});
@@ -54,13 +54,14 @@ export function PostReactions({ slug }: { slug: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2" data-no-tap>
-      <EmojiReaction emojis={[...REACTIONS]} onReact={react} size="sm" align="left" />
+      <EmojiReaction emojis={[...REACTIONS]} emojiData={REACTION_EMOJI} onReact={react} size="sm" align="left" />
       {shown.map((name) => (
         <button
           key={name}
           type="button"
           onClick={() => react(name)}
-          aria-label={`React with ${name.replaceAll("-", " ")}, ${counts[name]} so far`}
+          aria-label={`${title(name)}, ${counts[name]} so far`}
+          title={title(name)}
           className={cn(
             "t-reveal inline-flex h-8 items-center gap-1.5 rounded-full bg-[#F4F4F9] pr-3 pl-1.5 text-[0.8125rem] text-muted-foreground transition-transform duration-150 hover:scale-[1.04] active:scale-95 dark:bg-[#262626]",
           )}
