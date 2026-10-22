@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { CopyLink } from "@/components/copy-link";
 import { PostReactions } from "@/components/post-reactions";
 import { ReadingProgress } from "@/components/reading-progress";
+import { PageViews } from "@/components/page-views";
 import { PostToc } from "@/components/post-toc";
 import { getPost, posts } from "@/content/posts";
 import { getHeadings, getReadingMinutes } from "@/lib/headings";
@@ -84,6 +85,7 @@ async function Post({ params }: { params: PageProps<"/blog/[slug]">["params"] })
               </time>
               <span className="hidden text-faint sm:inline" aria-hidden>·</span>
               <span className="hidden text-muted-foreground sm:inline">{minutes} min read</span>
+              <PageViews className="hidden before:mr-0.5 before:text-faint before:content-['·'] sm:inline-flex" />
             </div>
             <CopyLink />
           </div>

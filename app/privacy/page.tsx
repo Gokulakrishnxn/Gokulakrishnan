@@ -21,8 +21,9 @@ export default function PrivacyPage() {
           doesn&apos;t collect personal data, and only counts visits in aggregate.
         </p>
         <p>
-          The visitor number in the footer is a single counter. To avoid counting you twice,
-          your browser keeps a session cookie that expires when you close it.
+          The eye number in the footer is how many times the page you&apos;re on has been
+          viewed. To avoid counting you twice, your browser remembers which pages it has
+          counted until you close the tab.
         </p>
         <p>
           When you react to a post, a random ID is stored in a cookie for a year. It is only

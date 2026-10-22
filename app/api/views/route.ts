@@ -1,25 +1,44 @@
-import { cookies } from "next/headers";
+import { posts } from "@/content/posts";
+import { projects } from "@/content/projects";
 import { redis } from "@/lib/redis";
-import { getUmamiVisitors } from "@/lib/umami";
+import { getUmamiPageviews } from "@/lib/umami";
 
-const KEY = "views:site";
-const SEEN_COOKIE = "gk_seen";
+// only real pages get a counter, so nobody can fill Redis with made-up keys
+const PAGES = new Set([
+  "/",
+  "/works",
+  "/blog",
+  "/resume",
+  "/contact",
+  "/privacy",
+  ...posts.map((post) => `/blog/${post.slug}`),
+  ...projects.map((project) => `/works/${project.slug}`),
+]);
 
-export async function POST() {
-  // Umami is the source of truth when its API key is set
-  const umami = await getUmamiVisitors();
-  if (umami !== null) return Response.json({ views: umami, source: "umami" });
+const key = (path: string) => `views:page:${path}`;
 
-  if (!redis) return Response.json({ views: 0 });
+async function views(path: string, hit: boolean) {
+  // Umami is the source of truth when its API key is set (it records the visit itself)
+  const umami = await getUmamiPageviews(path);
+  if (umami !== null) return umami;
+  if (!redis) return 0;
+  return hit ? redis.incr(key(path)) : ((await redis.get<number>(key(path))) ?? 0);
+}
 
-  const cookieStore = await cookies();
-  // count a visitor once per browser session
-  if (cookieStore.get(SEEN_COOKIE)) {
-    const views = (await redis.get<number>(KEY)) ?? 0;
-    return Response.json({ views });
-  }
+function readPath(value: unknown) {
+  return typeof value === "string" && PAGES.has(value) ? value : null;
+}
 
-  const views = await redis.incr(KEY);
-  cookieStore.set(SEEN_COOKIE, "1", { httpOnly: true, sameSite: "lax", secure: true, path: "/" });
-  return Response.json({ views });
+export async function GET(req: Request) {
+  const path = readPath(new URL(req.url).searchParams.get("path"));
+  if (!path) return Response.json({ error: "Unknown page" }, { status: 400 });
+  return Response.json({ views: await views(path, false) });
+}
+
+// POST counts a view; the client only posts once per page per browser session
+export async function POST(req: Request) {
+  const body = (await req.json().catch(() => null)) as { path?: unknown } | null;
+  const path = readPath(body?.path);
+  if (!path) return Response.json({ error: "Unknown page" }, { status: 400 });
+  return Response.json({ views: await views(path, true) });
 }

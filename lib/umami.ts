@@ -7,15 +7,18 @@ type Metric = number | { value: number };
 const read = (metric: Metric | undefined) =>
   typeof metric === "number" ? metric : (metric?.value ?? 0);
 
-// All-time unique visitors from Umami Cloud. Needs UMAMI_API_KEY (Umami → Settings → API keys).
-// Cached for five minutes so the footer doesn't hit the API on every page view.
-export async function getUmamiVisitors(): Promise<number | null> {
+// All-time page views for one path from Umami Cloud. Needs UMAMI_API_KEY
+// (Umami → Settings → API keys). Cached for five minutes per path.
+export async function getUmamiPageviews(path: string): Promise<number | null> {
   const key = process.env.UMAMI_API_KEY;
   if (!key) return null;
 
   const params = new URLSearchParams({
     startAt: String(Date.UTC(2024, 0, 1)),
     endAt: String(Date.now()),
+    // older API versions filter by `url`, newer ones by `path`
+    url: path,
+    path,
   });
   try {
     const res = await fetch(`${API}/websites/${site.umamiWebsiteId}/stats?${params}`, {
@@ -23,8 +26,8 @@ export async function getUmamiVisitors(): Promise<number | null> {
       next: { revalidate: 300 },
     });
     if (!res.ok) return null;
-    const data = (await res.json()) as { visitors?: Metric };
-    return read(data.visitors);
+    const data = (await res.json()) as { pageviews?: Metric };
+    return read(data.pageviews);
   } catch {
     return null;
   }

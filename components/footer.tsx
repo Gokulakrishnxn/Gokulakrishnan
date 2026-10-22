@@ -3,7 +3,7 @@ import { FooterPet } from "@/components/footer-pet";
 import { LocalTime } from "@/components/local-time";
 import { SoundToggle } from "@/components/sound-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ViewCount } from "@/components/view-count";
+import { PageViews } from "@/components/page-views";
 import { site } from "@/lib/site";
 
 const links = [
@@ -24,7 +24,7 @@ export function Footer() {
           <FooterPet timeZone={site.location.timeZone} />
         </p>
         <div className="flex items-center gap-4">
-          <ViewCount />
+          <PageViews />
           {links.map((link) => (
             <Link
               key={link.href}
