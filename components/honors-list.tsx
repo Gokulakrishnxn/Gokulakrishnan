@@ -1,13 +1,15 @@
-import { Code2, Medal, Presentation, Trophy } from "lucide-react";
+import Image from "next/image";
+import { Trophy } from "lucide-react";
+import { OpenAILogo } from "@/components/icons";
 import { AchievementList, Marker } from "@/components/achievement-list";
 import { IeeeMark } from "@/components/publications-list";
 import { honors, type Honor } from "@/content/achievements";
 
 const ICONS: Record<Honor["kind"], React.ReactNode> = {
   award: <Trophy className="text-amber-600 dark:text-amber-300" strokeWidth={2} />,
-  place: <Medal className="text-orange-600 dark:text-orange-300" strokeWidth={2} />,
-  lead: <Code2 className="text-emerald-600 dark:text-emerald-300" strokeWidth={2} />,
-  events: <Presentation className="text-sky-600 dark:text-sky-300" strokeWidth={2} />,
+  place: <OpenAILogo className="text-foreground" />,
+  lead: <BlueScreenLogo />,
+  events: <BlueScreenLogo />,
 };
 
 export function HonorsList() {
@@ -29,6 +31,19 @@ export function HonorsList() {
           ),
         detail: honor.detail,
       }))}
+    />
+  );
+}
+
+function BlueScreenLogo() {
+  // transparent badge; slightly larger than the line icons since it carries lettering
+  return (
+    <Image
+      src="/logos/bluescreen.png"
+      alt=""
+      width={40}
+      height={40}
+      className="scale-[1.35] object-contain"
     />
   );
 }

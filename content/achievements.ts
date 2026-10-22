@@ -62,7 +62,7 @@ export const honors: Honor[] = [
   {
     kind: "events",
     title: "Organiser",
-    org: "Technical events",
+    org: "Blue Screen Programming Club",
     detail: "Ran hands-on workshops that grew student engagement and programming skills.",
   },
 ];
