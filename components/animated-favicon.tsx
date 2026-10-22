@@ -27,21 +27,36 @@ export function AnimatedFavicon() {
     const offsetY = (SIZE - GK_VIEWBOX.h * scale) / 2;
     const offsetX = (SIZE - GK_VIEWBOX.w * scale) / 2;
 
+    // Our own icon link goes last, and every other icon link (Next's static SVG) gets the
+    // same frames, since some browsers prefer an SVG icon and would otherwise never update.
     let link = document.querySelector<HTMLLinkElement>("link#gk-favicon");
     if (!link) {
       link = document.createElement("link");
       link.id = "gk-favicon";
       link.rel = "icon";
-      link.type = "image/png";
       document.head.appendChild(link);
     }
+    const setIcon = (href: string) => {
+      document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]').forEach((el) => {
+        el.dataset.gk = "";
+        el.type = "image/png";
+        el.removeAttribute("sizes");
+        el.href = href;
+      });
+    };
 
     const start = performance.now();
     let wasMoving = true;
+    let current = "";
 
     const draw = () => {
       const frame = gkFrame(performance.now() - start);
-      if (!frame.moving && !wasMoving) return;
+      if (!frame.moving && !wasMoving) {
+        // navigation can bring back Next's static icon link; point it at the current frame
+        const stale = document.querySelector<HTMLLinkElement>('link[rel~="icon"]:not([data-gk])');
+        if (stale && current) setIcon(current);
+        return;
+      }
       wasMoving = frame.moving;
 
       ctx.clearRect(0, 0, SIZE, SIZE);
@@ -69,7 +84,8 @@ export function AnimatedFavicon() {
       ctx.restore();
 
       ctx.restore();
-      link.href = canvas.toDataURL("image/png");
+      current = canvas.toDataURL("image/png");
+      setIcon(current);
     };
 
     draw();
