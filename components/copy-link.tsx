@@ -16,6 +16,7 @@ export function CopyLink() {
   return (
     <button
       type="button"
+      data-no-tap
       onClick={() => {
         navigator.clipboard?.writeText(window.location.href.split("#")[0]);
         setCopied(true);

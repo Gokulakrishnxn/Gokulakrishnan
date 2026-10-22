@@ -53,7 +53,7 @@ export function PostReactions({ slug }: { slug: string }) {
   const shown = REACTIONS.filter((name) => (counts[name] ?? 0) > 0);
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2" data-no-tap>
       <EmojiReaction emojis={[...REACTIONS]} onReact={react} size="sm" align="left" />
       {shown.map((name) => (
         <button

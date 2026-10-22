@@ -47,6 +47,7 @@ export function Nav() {
         <button
           type="button"
           onClick={openCommandMenu}
+          data-no-tap
           aria-label="Open command menu"
           className="ml-1 inline-flex h-7 items-center gap-0.5 rounded-md border border-border bg-surface px-1.5 font-mono text-xs text-muted-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 hover:text-foreground"
         >

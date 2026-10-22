@@ -5,6 +5,7 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { CommandMenu } from "@/components/command-menu";
 import { PreviewClamp } from "@/components/preview-clamp";
+import { ClickSound } from "@/components/click-sound";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <CommandMenu />
           <PreviewClamp />
+          <ClickSound />
         </ThemeProvider>
       </body>
     </html>

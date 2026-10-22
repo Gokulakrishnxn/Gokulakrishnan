@@ -16,6 +16,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
+      data-no-tap
       onClick={() => {
         playSound("toggle", { direction: dark ? "forward" : "back" });
         setTheme(dark ? "light" : "dark");
