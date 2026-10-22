@@ -35,7 +35,7 @@
   --radius-xl: 14px;
 }
 
-/* Palette lifted from benji.org (light) and beny.one (dark) */
+/* Palette: warm near-white (light) and near-black (dark) */
 :root {
   --background: #fcfcfc;
   --foreground: #111111;
@@ -271,7 +271,7 @@
   transform: scale(var(--icon-swap-start-scale));
 }
 
-/* Inline logo before a link, beny.one style: a bare single-colour mark */
+/* Inline logo before a link: a bare single-colour mark */
 .link-ico {
   display: inline-flex;
   align-items: center;
@@ -298,7 +298,7 @@
   transition-duration: 300ms;
 }
 
-/* Hover preview card on inline links, beny.one style */
+/* Hover preview card on inline links */
 .preview {
   position: relative;
   display: inline;
@@ -373,7 +373,7 @@
   opacity: 1;
 }
 
-/* GitHub heatmap, beny.one style */
+/* GitHub heatmap */
 .heat-cells {
   position: relative;
 }

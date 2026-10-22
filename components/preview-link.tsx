@@ -4,7 +4,7 @@ type Preview =
   | { kind: "profile"; image: string; title: string; subtitle?: string; note?: string }
   | { kind: "banner"; image: string; title: string; note?: string };
 
-// Inline link with a hover card, beny.one style: a profile for people, a banner for projects
+// Inline link with a hover card: a profile for people, a banner for projects
 export function PreviewLink({
   href,
   children,

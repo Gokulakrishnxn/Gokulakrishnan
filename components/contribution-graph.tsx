@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 
-// beny.one geometry: 6px squares with a 4px rounded stroke on a 13px pitch
+// geometry: 6px squares with a 4px rounded stroke on a 13px pitch
 const PITCH = 13;
 const SIZE = 6;
 const PAD = 2;
@@ -96,7 +96,7 @@ export function ContributionGraph() {
   const width = PAD * 2 + (weeks.length - 1) * PITCH + SIZE;
   const height = PAD * 2 + 6 * PITCH + SIZE;
 
-  // one path per level, like beny.one, so the SVG stays tiny
+  // one path per level, so the SVG stays tiny
   const paths = useMemo(() => {
     const inRange: string[][] = [[], [], [], [], []];
     const outRange: string[] = [];
