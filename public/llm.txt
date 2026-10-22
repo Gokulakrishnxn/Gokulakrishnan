@@ -1,0 +1,25 @@
+# Gokulakrishnan
+
+> AI Engineer at Bnry Labs (The Binary Holdings) and founder of Quarix. Born in Cuddalore, lives in Chennai, India.
+
+## About
+- Works on ARIA, a research assistant that answers with sources, as an AI Engineer at Bnry Labs.
+- Runs Quarix (https://www.quarix.one), a studio building websites, AI agents and mobile apps for businesses. 50+ clients.
+- Studied Computer Science (AI & Data Science) at Hindustan Institute of Technology and Science.
+- Stack: Rust, Python, TypeScript, React, Next.js, React Native, Swift, SwiftUI, Tailwind, Postgres. Cares more about how things work and shipping them than the stack.
+- Occasionally available for freelance work.
+
+## Works
+- [Finlio](https://www.finlio.app): A personal finance teammate. One view of your money and a brief before the market opens.
+- [Kivo](https://github.com/Gokulakrishnxn/Kivo): On-device dictation for macOS. Rust, Tauri, MIT licensed.
+- [Quarix](https://www.quarix.one): Design and development studio.
+
+## Writing
+- [How I design websites using AI](https://gokulakrishnan.dev/blog/design-websites-ai)
+- [Finlio](https://gokulakrishnan.dev/blog/finlio)
+- [ARIA](https://gokulakrishnan.dev/blog/aria)
+
+## Contact
+- Email: Gokulakrishnxn@gmail.com
+- X: https://x.com/Gokulakrishnxn
+- GitHub: https://github.com/Gokulakrishnxn

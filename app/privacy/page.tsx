@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { Section } from "@/components/section";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Privacy",
+  description: "What this site stores about you.",
+};
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <Section>
+        <h1>Privacy</h1>
+        <p className="mt-1 text-muted-foreground">Short version: almost nothing.</p>
+      </Section>
+
+      <Section delay={50} className="mt-10 space-y-4">
+        <p>There are no ads, no trackers and no third-party analytics on this site.</p>
+        <p>
+          The visitor number in the footer is a single counter. To avoid counting you twice,
+          your browser keeps a session cookie that expires when you close it.
+        </p>
+        <p>
+          When you react to a post, a random ID is stored in a cookie for a year. It is only
+          used to cap how many reactions one browser can add. It isn&apos;t linked to your
+          name, email or anything else.
+        </p>
+        <p>
+          The GitHub heatmap on the home page loads my public contribution data directly in
+          your browser. Emoji images are loaded from Emojipedia&apos;s CDN.
+        </p>
+        <p>
+          Your theme choice is saved in your browser&apos;s local storage and never leaves
+          your device.
+        </p>
+        <p>
+          Questions? Email{" "}
+          <a href={`mailto:${site.email}`} className="link">
+            {site.email}
+          </a>
+          .
+        </p>
+      </Section>
+    </>
+  );
+}
