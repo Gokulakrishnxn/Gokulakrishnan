@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Eye } from "lucide-react";
 import { AnimatedNumber } from "@/components/animated-number";
 
 export function ViewCount() {
@@ -22,8 +23,13 @@ export function ViewCount() {
   if (views === null) return null;
 
   return (
-    <span title="Visitors" className="text-muted-foreground">
+    <span
+      title={`${views.toLocaleString("en-US")} visitors`}
+      className="inline-flex items-center gap-1.5 text-muted-foreground"
+    >
+      <Eye className="size-3.5" aria-hidden />
       <AnimatedNumber value={views} />
+      <span className="sr-only">visitors</span>
     </span>
   );
 }

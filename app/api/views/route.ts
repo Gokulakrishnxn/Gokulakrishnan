@@ -1,10 +1,15 @@
 import { cookies } from "next/headers";
 import { redis } from "@/lib/redis";
+import { getUmamiVisitors } from "@/lib/umami";
 
 const KEY = "views:site";
 const SEEN_COOKIE = "gk_seen";
 
 export async function POST() {
+  // Umami is the source of truth when its API key is set
+  const umami = await getUmamiVisitors();
+  if (umami !== null) return Response.json({ views: umami, source: "umami" });
+
   if (!redis) return Response.json({ views: 0 });
 
   const cookieStore = await cookies();

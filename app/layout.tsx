@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Newsreader } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Nav } from "@/components/nav";
@@ -52,6 +53,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CommandMenu />
           <PreviewClamp />
           <ClickSound />
+          {/* Umami analytics: cookieless, and only counts the live domain */}
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id={site.umamiWebsiteId}
+            data-domains="gokulakrishnan.dev,www.gokulakrishnan.dev"
+            strategy="afterInteractive"
+          />
         </ThemeProvider>
       </body>
     </html>

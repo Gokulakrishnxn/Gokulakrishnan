@@ -16,7 +16,10 @@ export default function PrivacyPage() {
       </Section>
 
       <Section delay={50} className="mt-10 space-y-4">
-        <p>There are no ads, no trackers and no third-party analytics on this site.</p>
+        <p>
+          There are no ads and no trackers. I use Umami for analytics: it&apos;s cookieless,
+          doesn&apos;t collect personal data, and only counts visits in aggregate.
+        </p>
         <p>
           The visitor number in the footer is a single counter. To avoid counting you twice,
           your browser keeps a session cookie that expires when you close it.
