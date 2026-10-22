@@ -1,6 +1,7 @@
 import { posts } from "@/content/posts";
 import { projects } from "@/content/projects";
 import { redis } from "@/lib/redis";
+import { site } from "@/lib/site";
 import { getUmamiPageviews } from "@/lib/umami";
 
 // only real pages get a counter, so nobody can fill Redis with made-up keys
@@ -15,7 +16,8 @@ const PAGES = new Set([
   ...projects.map((project) => `/works/${project.slug}`),
 ]);
 
-const key = (path: string) => `views:page:${path}`;
+// a new key per reset date, so moving site.viewsSince starts every counter at 0
+const key = (path: string) => `views:${site.viewsSince}:page:${path}`;
 
 async function views(path: string, hit: boolean) {
   // Umami is the source of truth when its API key is set (it records the visit itself)

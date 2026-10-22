@@ -14,7 +14,7 @@ export async function getUmamiPageviews(path: string): Promise<number | null> {
   if (!key) return null;
 
   const params = new URLSearchParams({
-    startAt: String(Date.UTC(2024, 0, 1)),
+    startAt: String(Date.parse(`${site.viewsSince}T00:00:00Z`)),
     endAt: String(Date.now()),
     // older API versions filter by `url`, newer ones by `path`
     url: path,
