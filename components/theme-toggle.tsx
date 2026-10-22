@@ -22,7 +22,7 @@ export function ThemeToggle() {
         setTheme(dark ? "light" : "dark");
       }}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:text-foreground"
+      className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:text-foreground"
     >
       {/* transitions.dev "Icon swap" */}
       <span className="t-icon-swap" data-state={dark ? "b" : "a"}>

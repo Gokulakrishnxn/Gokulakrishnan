@@ -53,7 +53,7 @@ async function Project({ params }: { params: PageProps<"/works/[slug]">["params"
     <article>
       <Link
         href="/works"
-        className="t-reveal inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
+        className="t-reveal -my-1.5 inline-flex min-h-8 items-center gap-1 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
       >
         <ArrowLeft className="size-3.5" />
         Works

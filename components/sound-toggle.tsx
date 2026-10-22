@@ -19,7 +19,7 @@ export function SoundToggle() {
       }}
       aria-label={on ? "Turn sound off" : "Turn sound on"}
       aria-pressed={on}
-      className="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:text-foreground"
+      className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:text-foreground"
     >
       {/* transitions.dev "Icon swap" */}
       <span className="t-icon-swap" data-state={on ? "a" : "b"}>

@@ -60,7 +60,7 @@ async function Post({ params }: { params: PageProps<"/blog/[slug]">["params"] })
         <header className="t-reveal">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
+            className="-my-1.5 inline-flex min-h-8 items-center gap-1 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" />
             Blog

@@ -23,13 +23,13 @@ export function Footer() {
           </span>
           <FooterPet timeZone={site.location.timeZone} />
         </p>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <PageViews />
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="transition-colors duration-150 hover:text-foreground"
+              className="inline-flex min-h-8 items-center transition-colors duration-150 hover:text-foreground"
             >
               {link.label}
             </Link>
