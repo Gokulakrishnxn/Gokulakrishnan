@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMotionValue } from "motion/react";
 import { ArrowUp, Square, X } from "lucide-react";
 import { VoiceOrb } from "@/components/agents/voice-orb";
+import { ENTITY_REGEX, entityFor, iconForLink } from "@/components/acsah/entity-icons";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
@@ -281,62 +282,119 @@ export function AcsahPanel() {
   );
 }
 
-// Minimal markdown for Acsah's replies: paragraphs, "- " lists, **bold** and [links](url)
+// Minimal markdown for Acsah's replies: paragraphs, "- " lists, **bold** and [links](url).
+// Known names (projects, companies, tech) get their logo inline on first mention.
+// Rendering is done by plain functions inside this one component, so the "first mention"
+// bookkeeping happens in a single pass (React may render components twice in development).
 function Markdown({ text, onNavigate }: { text: string; onNavigate: () => void }) {
+  const seen = new Set<string>();
+  const out: React.ReactNode[] = [];
   const blocks = text.trim().split(/\n{2,}/);
+
+  blocks.forEach((block, b) => {
+    // a block can mix lines of prose and runs of bullets
+    let paragraph: string[] = [];
+    let bullets: string[] = [];
+    const flushParagraph = () => {
+      if (!paragraph.length) return;
+      out.push(
+        <p key={`p${b}-${out.length}`} className="my-2 first:mt-0 last:mb-0 whitespace-pre-line">
+          {inline(paragraph.join("\n"), onNavigate, seen)}
+        </p>,
+      );
+      paragraph = [];
+    };
+    const flushBullets = () => {
+      if (!bullets.length) return;
+      out.push(
+        <ul key={`u${b}-${out.length}`} className="my-2 list-disc space-y-1 pl-5 marker:text-faint">
+          {bullets.map((l, j) => (
+            <li key={j}>{inline(l, onNavigate, seen)}</li>
+          ))}
+        </ul>,
+      );
+      bullets = [];
+    };
+    for (const line of block.split("\n")) {
+      if (/^\s*[-*•]\s+/.test(line)) {
+        flushParagraph();
+        bullets.push(line.replace(/^\s*[-*•]\s+/, ""));
+      } else {
+        flushBullets();
+        paragraph.push(line);
+      }
+    }
+    flushParagraph();
+    flushBullets();
+  });
+
+  return <>{out}</>;
+}
+
+function logo(entityKey: string, icon: React.ReactNode) {
   return (
-    <>
-      {blocks.map((block, i) => {
-        const lines = block.split("\n");
-        if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) {
-          return (
-            <ul key={i} className="my-2 list-disc space-y-1 pl-5 marker:text-faint">
-              {lines.map((l, j) => (
-                <li key={j}>
-                  <Inline text={l.replace(/^\s*[-*•]\s+/, "")} onNavigate={onNavigate} />
-                </li>
-              ))}
-            </ul>
-          );
-        }
-        return (
-          <p key={i} className="my-2 first:mt-0 last:mb-0 whitespace-pre-line">
-            <Inline text={block} onNavigate={onNavigate} />
-          </p>
-        );
-      })}
-    </>
+    <span aria-hidden className={cn("link-ico", entityKey === "ieee" && "!w-auto")}>
+      {icon}
+    </span>
   );
 }
 
-function Inline({ text, onNavigate }: { text: string; onNavigate: () => void }) {
+// plain text, with a logo before the first mention of each known name
+function named(text: string, seen: Set<string>, keyPrefix: string): React.ReactNode[] {
+  return text.split(ENTITY_REGEX).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const entity = entityFor(part);
+    if (!entity || seen.has(entity.key)) return part;
+    seen.add(entity.key);
+    return (
+      <span key={`${keyPrefix}-${i}`} className="whitespace-nowrap">
+        {logo(entity.key, entity.icon)}
+        {part}
+      </span>
+    );
+  });
+}
+
+function inline(text: string, onNavigate: () => void, seen: Set<string>): React.ReactNode[] {
   const parts = text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/g);
-  return (
-    <>
-      {parts.map((part, i) => {
-        const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
-        if (link) {
-          const [, label, href] = link;
-          if (href.startsWith("/")) {
-            return (
-              <Link key={i} href={href} onClick={onNavigate} className="link underline decoration-[#1d9bf0]/40 underline-offset-2">
-                {label}
-              </Link>
-            );
-          }
-          if (/^(https?:|mailto:)/.test(href)) {
-            return (
-              <a key={i} href={href} target="_blank" rel="noreferrer" className="link underline decoration-[#1d9bf0]/40 underline-offset-2">
-                {label}
-              </a>
-            );
-          }
-          return <span key={i}>{label}</span>;
-        }
-        const bold = /^\*\*([^*]+)\*\*$/.exec(part);
-        if (bold) return <strong key={i} className="font-medium">{bold[1]}</strong>;
-        return <span key={i}>{part}</span>;
-      })}
-    </>
-  );
+  return parts.map((part, i) => {
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+    if (link) {
+      const [, label, href] = link;
+      const found = iconForLink(href, label);
+      const icon = found && !seen.has(found.key) ? found : null;
+      if (icon) seen.add(icon.key);
+      const content = (
+        <span className="whitespace-nowrap">
+          {icon && logo(icon.key, icon.icon)}
+          {label}
+        </span>
+      );
+      const linkClass = "link underline decoration-[#1d9bf0]/40 underline-offset-2";
+      if (href.startsWith("/")) {
+        return (
+          <Link key={i} href={href} onClick={onNavigate} className={linkClass}>
+            {content}
+          </Link>
+        );
+      }
+      if (/^(https?:|mailto:)/.test(href)) {
+        return (
+          <a key={i} href={href} target="_blank" rel="noreferrer" className={linkClass}>
+            {content}
+          </a>
+        );
+      }
+      return <span key={i}>{label}</span>;
+    }
+    const bold = /^\*\*([^*]+)\*\*$/.exec(part);
+    if (bold) {
+      return (
+        <strong key={i} className="font-medium">
+          {named(bold[1], seen, `b${i}`)}
+        </strong>
+      );
+    }
+    return <span key={i}>{named(part, seen, `t${i}`)}</span>;
+  });
 }
