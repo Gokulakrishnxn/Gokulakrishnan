@@ -16,13 +16,20 @@ export function XIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-// GK monogram: an open G whose tail runs into the K's leg
-export function GKLogo(props: SVGProps<SVGSVGElement>) {
+// GK monogram: an open G whose tail runs into the K's leg.
+// `animated` loops the gk-* keyframes (see globals.css), like a GIF.
+export function GKLogo({ animated, className, ...props }: SVGProps<SVGSVGElement> & { animated?: boolean }) {
   return (
-    <svg viewBox="255 320 470 340" fill="currentColor" aria-hidden {...props}>
-      <path d="M520.1 349.1A170 170 0 1 0 572.2 575L514.2 541.5A103 103 0 1 1 474.9 399.9Z" />
-      <path d="M637 320H725L610 455H520Z" />
-      <path d="M430 455H520L695 660H605Z" />
+    <svg
+      viewBox="255 320 470 340"
+      fill="currentColor"
+      aria-hidden
+      className={[animated && "gk-animated", className].filter(Boolean).join(" ")}
+      {...props}
+    >
+      <path className="gk-g" d="M520.1 349.1A170 170 0 1 0 572.2 575L514.2 541.5A103 103 0 1 1 474.9 399.9Z" />
+      <path className="gk-arm" d="M637 320H725L610 455H520Z" />
+      <path className="gk-leg" d="M430 455H520L695 660H605Z" />
     </svg>
   );
 }
