@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatedNumber } from "@/components/animated-number";
 import { DEFAULT_EMOJI_DATA, EmojiReaction } from "@/components/ui/emoji-reaction";
 import { REACTIONS, type ReactionCounts, type ReactionName, isReaction } from "@/lib/reactions";
+import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 const emojiSrc = (name: ReactionName) =>
@@ -12,6 +13,7 @@ const emojiSrc = (name: ReactionName) =>
 
 export function PostReactions({ slug }: { slug: string }) {
   const [counts, setCounts] = useState<ReactionCounts>({});
+  const lastSound = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -29,6 +31,9 @@ export function PostReactions({ slug }: { slug: string }) {
   const react = useCallback(
     (name: string) => {
       if (!isReaction(name)) return;
+      // holding an emoji sends a burst; one sound per burst is enough
+      if (performance.now() - lastSound.current > 600) playSound("toggle");
+      lastSound.current = performance.now();
       // optimistic, then reconcile with the server's totals
       setCounts((prev) => ({ ...prev, [name]: (prev[name] ?? 0) + 1 }));
       fetch(`/api/reactions/${slug}`, {

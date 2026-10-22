@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Command } from "cmdk";
@@ -20,6 +20,7 @@ import { GitHubIcon, XIcon } from "@/components/icons";
 import { posts } from "@/content/posts";
 import { projects } from "@/content/projects";
 import { site } from "@/lib/site";
+import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 const OPEN_EVENT = "command-menu:open";
@@ -35,17 +36,27 @@ export function CommandMenu() {
   const router = useRouter();
   const { setTheme } = useTheme();
   const [phase, setPhase] = useState<Phase>("closed");
+  const phaseRef = useRef(phase);
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
 
-  const show = useCallback(() => setPhase("opening"), []);
+  const show = useCallback(() => {
+    playSound("open", { emphasis: "subtle" });
+    setPhase("opening");
+  }, []);
   const hide = useCallback(() => {
-    setPhase((p) => (p === "closed" ? p : "closing"));
+    if (phaseRef.current === "closed" || phaseRef.current === "closing") return;
+    playSound("close", { emphasis: "subtle" });
+    setPhase("closing");
   }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
-        setPhase((p) => (p === "open" || p === "opening" ? "closing" : "opening"));
+        if (phaseRef.current === "open" || phaseRef.current === "opening") hide();
+        else show();
       }
       if (event.key === "Escape") hide();
     };
@@ -164,7 +175,12 @@ export function CommandMenu() {
               </Item>
               <Item
                 icon={Copy}
-                onSelect={() => run(() => navigator.clipboard?.writeText(site.email))}
+                onSelect={() =>
+                  run(() => {
+                    navigator.clipboard?.writeText(site.email);
+                    playSound("success", { emphasis: "subtle" });
+                  })
+                }
               >
                 Copy email
               </Item>

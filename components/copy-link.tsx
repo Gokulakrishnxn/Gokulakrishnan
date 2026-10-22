@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Link2 } from "lucide-react";
+import { playSound } from "@/lib/sound";
 
 export function CopyLink() {
   const [copied, setCopied] = useState(false);
@@ -18,6 +19,7 @@ export function CopyLink() {
       onClick={() => {
         navigator.clipboard?.writeText(window.location.href.split("#")[0]);
         setCopied(true);
+        playSound("success", { emphasis: "subtle" });
       }}
       className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-[0.8125rem] text-muted-foreground transition-colors duration-150 hover:text-foreground"
     >

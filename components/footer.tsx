@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LocalTime } from "@/components/local-time";
+import { SoundToggle } from "@/components/sound-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ViewCount } from "@/components/view-count";
 import { site } from "@/lib/site";
@@ -29,7 +30,10 @@ export function Footer() {
               {link.label}
             </Link>
           ))}
-          <ThemeToggle />
+          <span className="flex items-center gap-1">
+            <SoundToggle />
+            <ThemeToggle />
+          </span>
         </div>
       </div>
     </footer>
