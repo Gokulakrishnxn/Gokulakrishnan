@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { CommandMenu } from "@/components/command-menu";
+import { PreviewClamp } from "@/components/preview-clamp";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </div>
           <CommandMenu />
+          <PreviewClamp />
         </ThemeProvider>
       </body>
     </html>

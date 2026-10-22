@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ExperienceList } from "@/components/experience-list";
-import { GitHubContributions } from "@/components/github-contributions";
+import { ContributionGraph } from "@/components/contribution-graph";
 import { PreviewLink } from "@/components/preview-link";
 import { Section } from "@/components/section";
 import { StackList } from "@/components/stack-list";
@@ -35,8 +35,7 @@ export default function Home() {
           I currently work at Bnry Labs as an AI Engineer, building{" "}
           <PreviewLink
             href="/blog/aria"
-            title="ARIA"
-            note="A research assistant that answers with sources."
+            preview={{ kind: "banner", image: "/blog/aria.svg", title: "ARIA", note: "A research assistant that answers with sources." }}
           >
             ARIA
           </PreviewLink>{" "}
@@ -46,8 +45,7 @@ export default function Home() {
           I also run{" "}
           <PreviewLink
             href={site.links.quarix}
-            title="Quarix"
-            note="Websites, AI agents and apps for businesses."
+            preview={{ kind: "banner", image: "/works/quarix.png", title: "Quarix", note: "Design and AI engineering studio." }}
           >
             Quarix
           </PreviewLink>
@@ -55,16 +53,14 @@ export default function Home() {
           I&apos;m building{" "}
           <PreviewLink
             href={site.links.finlio}
-            title="Finlio"
-            note="One view of your money, and a brief before the market opens."
+            preview={{ kind: "banner", image: "/works/finlio.png", title: "Finlio", note: "Know why your money moved." }}
           >
             Finlio
           </PreviewLink>
           , a personal finance teammate, and{" "}
           <PreviewLink
-            href="https://github.com/Gokulakrishnxn/Kivo"
-            title="Kivo"
-            note="On-device dictation for macOS."
+            href="/works/kivo"
+            preview={{ kind: "banner", image: "/works/kivo.svg", title: "Kivo", note: "On-device dictation for macOS." }}
           >
             Kivo
           </PreviewLink>
@@ -77,15 +73,24 @@ export default function Home() {
         </p>
         <p>
           You can find me on{" "}
-          <PreviewLink href={site.links.x} title={`@${site.handle}`} note="Building in public.">
+          <PreviewLink
+            href={site.links.x}
+            preview={{ kind: "profile", image: "/previews/x.jpg", title: site.name, subtitle: `@${site.handle} on X`, note: "Building in public." }}
+          >
             X
           </PreviewLink>{" "}
           and{" "}
-          <PreviewLink href={site.links.github} title={site.handle} note="Code and side projects.">
+          <PreviewLink
+            href={site.links.github}
+            preview={{ kind: "profile", image: "/previews/github.png", title: site.handle, subtitle: "github.com", note: "Code and side projects." }}
+          >
             GitHub
           </PreviewLink>
           , or reach me via{" "}
-          <PreviewLink href={`mailto:${site.email}`} title={site.email}>
+          <PreviewLink
+            href={`mailto:${site.email}`}
+            preview={{ kind: "profile", image: "/gokul.jpg", title: site.name, subtitle: site.email, note: "Usually replies within a day or two." }}
+          >
             email
           </PreviewLink>
           .
@@ -93,7 +98,7 @@ export default function Home() {
       </Section>
 
       <Section delay={100}>
-        <GitHubContributions />
+        <ContributionGraph />
       </Section>
 
       <Section title="Tech stack that I love" delay={150}>

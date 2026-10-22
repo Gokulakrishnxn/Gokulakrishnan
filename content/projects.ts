@@ -56,6 +56,7 @@ export const projects: Project[] = [
     description:
       "On-device dictation for macOS. Hold a key, speak, and clean punctuated text appears at your cursor, in any app.",
     logo: "/logos/kivo.svg",
+    banner: "/works/kivo.svg",
     year: "2026",
     status: "Open source · Milestone 0",
     role: "Creator",

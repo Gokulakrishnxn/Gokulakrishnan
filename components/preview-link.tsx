@@ -1,35 +1,61 @@
-// Inline link with a small hover card, beny.one style
+import Image from "next/image";
+
+type Preview =
+  | { kind: "profile"; image: string; title: string; subtitle?: string; note?: string }
+  | { kind: "banner"; image: string; title: string; note?: string };
+
+// Inline link with a hover card, beny.one style: a profile for people, a banner for projects
 export function PreviewLink({
   href,
   children,
-  title,
-  note,
+  preview,
 }: {
   href: string;
   children: React.ReactNode;
-  title?: string;
-  note?: string;
+  preview?: Preview;
 }) {
   const external = /^(https?:|mailto:)/.test(href);
-  const host = external && href.startsWith("http") ? new URL(href).hostname.replace(/^www\./, "") : null;
+  const host = href.startsWith("http") ? new URL(href).hostname.replace(/^www\./, "") : null;
 
   return (
     <span className="preview">
-      <a
-        href={href}
-        className="link"
-        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      >
+      <a href={href} className="link" {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
         {children}
       </a>
-      {(title || note) && (
+      {preview && (
         <span
           role="tooltip"
-          className="preview-card rounded-lg border border-border bg-surface px-3 py-2 text-left text-[0.8125rem] leading-snug shadow-[0_8px_24px_-8px_rgba(0,0,0,0.14)]"
+          className="preview-card block w-64 overflow-hidden rounded-xl border border-border bg-surface text-left text-[0.8125rem] leading-snug shadow-[0_12px_32px_-12px_rgba(0,0,0,0.22)]"
         >
-          {title && <span className="block text-foreground">{title}</span>}
-          {note && <span className="block text-muted-foreground">{note}</span>}
-          {host && <span className="mt-1 block font-mono text-[0.6875rem] text-faint">{host}</span>}
+          {preview.kind === "banner" ? (
+            <>
+              <span className="relative block aspect-[1200/630] border-b border-border bg-muted">
+                <Image src={preview.image} alt="" fill sizes="256px" className="object-cover" />
+              </span>
+              <span className="block px-3 py-2.5">
+                <span className="block text-foreground">{preview.title}</span>
+                {preview.note && <span className="block text-muted-foreground">{preview.note}</span>}
+                {host && <span className="mt-1 block font-mono text-[0.6875rem] text-faint">{host}</span>}
+              </span>
+            </>
+          ) : (
+            <span className="flex items-center gap-3 p-3">
+              <Image
+                src={preview.image}
+                alt=""
+                width={44}
+                height={44}
+                className="size-11 shrink-0 rounded-full object-cover ring-1 ring-black/5 dark:ring-white/10"
+              />
+              <span className="min-w-0">
+                <span className="block truncate text-foreground">{preview.title}</span>
+                {preview.subtitle && (
+                  <span className="block truncate text-muted-foreground">{preview.subtitle}</span>
+                )}
+                {preview.note && <span className="mt-0.5 block text-faint">{preview.note}</span>}
+              </span>
+            </span>
+          )}
         </span>
       )}
     </span>
