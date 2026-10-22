@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FooterPet } from "@/components/footer-pet";
 import { LocalTime } from "@/components/local-time";
 import { SoundToggle } from "@/components/sound-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -7,6 +8,7 @@ import { site } from "@/lib/site";
 
 const links = [
   { href: "/contact", label: "Contact" },
+  { href: "/resume", label: "Resume" },
   { href: "/privacy", label: "Privacy" },
   { href: "/llm.txt", label: "llm.txt" },
 ];
@@ -15,9 +17,12 @@ export function Footer() {
   return (
     <footer className="mt-24 border-t border-border pt-6 text-[0.8125rem] text-muted-foreground">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <p>
-          <LocalTime timeZone={site.location.timeZone} /> in {site.location.city},{" "}
-          {site.location.country}
+        <p className="flex items-center gap-2">
+          <span>
+            <LocalTime timeZone={site.location.timeZone} /> in {site.location.city},{" "}
+            {site.location.country}
+          </span>
+          <FooterPet timeZone={site.location.timeZone} />
         </p>
         <div className="flex items-center gap-4">
           <ViewCount />
