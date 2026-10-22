@@ -115,7 +115,7 @@ function knowledge() {
 
   add("## Publications");
   for (const p of publications) {
-    add(`- "${p.title}" — ${p.authors}, ${p.venue}${p.place ? `, ${p.place}` : ""}, ${p.date}.${p.award ? ` ${p.award}.` : ""}`);
+    add(`- "${p.title}" — ${p.authors}, ${p.venue}${p.place ? `, ${p.place}` : ""}, ${p.date}.${p.award ? ` ${p.award}.` : ""}${p.href ? ` Read it: ${p.href}` : ""}`);
   }
   add();
 

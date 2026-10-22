@@ -8,6 +8,8 @@ export type Publication = {
   date: string;
   topics: string[];
   award?: string;
+  /** where the paper can be read */
+  href?: string;
 };
 
 export const publications: Publication[] = [
@@ -26,6 +28,7 @@ export const publications: Publication[] = [
     date: "Nov 2025",
     topics: ["Federated learning", "Drone swarms", "Privacy"],
     award: "Best Paper Award",
+    href: "https://www.researchgate.net/publication/406689596_Privacy-Preserving_Federated_Learning_Framework_for_Decentralized_Drone_Swarm_Exploration",
   },
 ];
 

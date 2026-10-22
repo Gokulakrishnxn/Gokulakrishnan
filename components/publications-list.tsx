@@ -1,5 +1,5 @@
 import { FileText } from "lucide-react";
-import { siIeee } from "simple-icons";
+import { siIeee, siResearchgate } from "simple-icons";
 import { AchievementList, Marker } from "@/components/achievement-list";
 import { publications } from "@/content/achievements";
 
@@ -23,6 +23,7 @@ export function PublicationsList() {
         key: paper.title,
         icon: <FileText className="text-[#00629B] dark:text-[#5aa9dc]" strokeWidth={2} />,
         title: paper.title,
+        href: paper.href,
         date: paper.date,
         meta: (
           <>
@@ -37,6 +38,19 @@ export function PublicationsList() {
           </>
         ),
         tags: paper.topics,
+        extra: paper.href ? (
+          <a
+            href={paper.href}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <svg viewBox="0 0 24 24" fill="#00CCBB" aria-hidden className="size-3.5">
+              <path d={siResearchgate.path} />
+            </svg>
+            Read on ResearchGate
+          </a>
+        ) : undefined,
       }))}
     />
   );

@@ -10,6 +10,8 @@ export type AchievementItem = {
   tags?: string[];
   date?: string;
   href?: string;
+  /** anything extra under the row, e.g. a "read the paper" link */
+  extra?: React.ReactNode;
 };
 
 // Shared row layout for Publications, Honors & Leadership and Certifications
@@ -51,6 +53,7 @@ export function AchievementList({ items }: { items: AchievementItem[] }) {
             {item.tags && item.tags.length > 0 && (
               <p className={cn("mt-1.5 font-mono text-[0.6875rem] text-faint")}>{item.tags.join(" · ")}</p>
             )}
+            {item.extra}
           </li>
         );
       })}
