@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { GitHubIcon, GKLogo } from "@/components/icons";
-import { AskAcsahButton } from "@/components/acsah/ask-acsah";
 import { playSound } from "@/lib/sound";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -45,7 +44,6 @@ export function Nav() {
           </Link>
         ))}
 
-        <AskAcsahButton />
 
         <a
           href={site.links.github}

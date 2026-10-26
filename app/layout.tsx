@@ -4,7 +4,6 @@ import { Inter, Newsreader } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
-import { AcsahPanel } from "@/components/acsah/ask-acsah";
 import { PreviewClamp } from "@/components/preview-clamp";
 import { ClickSound } from "@/components/click-sound";
 import { AnimatedFavicon } from "@/components/animated-favicon";
@@ -52,7 +51,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main className="flex-1 pt-14 md:pt-20">{children}</main>
             <Footer />
           </div>
-          <AcsahPanel />
           <PreviewClamp />
           <ClickSound />
           <AnimatedFavicon />
