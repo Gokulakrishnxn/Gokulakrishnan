@@ -10,6 +10,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 - **Works**: banner cards for each project, with GitHub and website icons, plus a detail page with its role, status, stack and links.
 - **Blog**: MDX posts with a filterable grid, a reading-progress bar and a paper-plane table of contents. The table of contents is a sidebar on desktop and a floating pill on phones. Posts also have emoji reactions with counts and a copy-link button.
 - **Resume**: the résumé as a page, with View PDF and Download PDF buttons. It prints cleanly.
+- **Playground**: a three.js voxel world. My name stands in giant ice blocks on a floating island in space, and each thing I've built is a glowing beacon you can run up to and open. WASD or a touch joystick to move.
 - **Contact**: a short project-brief form. If no inbox is set up, it opens the visitor's mail app instead.
 - **Small details**:
   - The GK logo animates in a loop in the nav and the browser-tab icon.
@@ -27,6 +28,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 | Styling | `tailwindcss` v4, `tw-animate-css`, `next-themes`, `next/font` (Inter, Newsreader). Type uses San Francisco on Apple devices. |
 | Content | `@next/mdx`, `@mdx-js/loader`, `@mdx-js/react`, `rehype-slug`, `github-slugger` |
 | Components | `shadcn` CLI and `cn`, rare-ui `rail-toc` and `emoji-reaction` |
+| 3D | `three` (Playground world, no physics library) |
 | Motion and sound | `motion`, [transitions.dev](https://transitions.dev) CSS snippets, `cuelume` |
 | Icons and logos | `lucide-react`, `simple-icons`, `react-apple-emojis`, hand-drawn SVG marks in `components/icons.tsx` |
 | Data | `@upstash/redis`, [Umami](https://umami.is) analytics, the GitHub contributions API, Resend for contact emails (optional) |
@@ -94,13 +96,13 @@ Add an entry to `certifications` in `content/achievements.ts`. The Certification
 ## Project structure
 
 ```
-app/                 routes: home, works, blog, resume, contact, privacy
+app/                 routes: home, works, blog, resume, playground, contact, privacy
   api/               reactions, views, contact (route handlers)
 components/          UI: nav, footer, ⌘K menu, lists, logos, animations
   ui/                rare-ui components (rail-toc, emoji-reaction)
   blog-grid/         the filterable blog grid
 content/             site content as data, and MDX posts in content/blog
-lib/                 site config, Redis, Umami, sound, GK logo animation
+lib/                 site config, Redis, Umami, sound, GK logo animation, playground engine
 public/              images, logos, blog covers, résumé PDF, llm.txt
 ```
 
