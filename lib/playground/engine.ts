@@ -1,5 +1,30 @@
 import * as THREE from "three";
 import type { Station } from "./stations";
+import {
+  BOULEVARD,
+  CAFE,
+  CITY,
+  COAST_Z,
+  CROSS_Z,
+  FONT,
+  FOUNTAIN,
+  MONO,
+  PIER,
+  PLAZA,
+  PROMENADE,
+  ROAD,
+  SIDE_X,
+  SPOTS,
+  WADE_Z,
+  canvasTexture,
+  groundAt,
+  onPier,
+  rng,
+  trafficLight,
+  type Box,
+} from "./layout";
+import { buildBeach, buildCafe, buildStreet } from "./props";
+import { CAT_COATS, DOG_COATS, animatePet, makeCat, makeDog } from "./animals";
 
 // A small night city. A boulevard of lit posters, one per thing I've built,
 // ends at a plaza with my name on an LED wall. Plain three.js, no physics library.
@@ -25,57 +50,9 @@ export type Playground = {
   dispose: () => void;
 };
 
-type Box = { x0: number; x1: number; z0: number; z1: number; h: number };
-
-/* ---------- layout ---------- */
-
-const BOULEVARD = 16; // half width of the pedestrian boulevard
-const CROSS_Z = [40, 0, -40]; // streets with traffic crossing the boulevard
-const SIDE_X = [-60, 60, -110, 110];
-const ROAD = 6; // half width of a road
-const PLAZA = { x0: -34, x1: 34, z0: -104, z1: -46 };
-const BOUNDS = { x0: -132, x1: 132, z0: -134, z1: 112 };
 const SPAWN = new THREE.Vector3(0, 0, 84);
-const FONT = "-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif";
-const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
-
-// poster spots: [x, z, facing] (facing = rotation.y, the poster's front is +z)
-const SPOTS: [number, number, number][] = [
-  [-9, 64, Math.PI / 2],
-  [9, 64, -Math.PI / 2],
-  [-9, 20, Math.PI / 2],
-  [9, 20, -Math.PI / 2],
-  [-9, -20, Math.PI / 2],
-  [9, -20, -Math.PI / 2],
-  [-26, -62, Math.PI / 2],
-  [26, -62, -Math.PI / 2],
-  [-26, -82, Math.PI / 2],
-  [26, -82, -Math.PI / 2],
-];
-
-function rng(seed: number) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /* ---------- canvas textures ---------- */
-
-function canvasTexture(w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void) {
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  draw(canvas.getContext("2d")!);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
-}
 
 function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
   const lines: string[] = [];
@@ -234,8 +211,8 @@ function nameTag() {
 function planCity() {
   const r = rng(2026);
   const buildings: Box[] = [];
-  const xs = [BOUNDS.x0 - 20, ...SIDE_X.flatMap((x) => [x - ROAD, x + ROAD]), -BOULEVARD, BOULEVARD, BOUNDS.x1 + 20].sort((a, b) => a - b);
-  const zs = [BOUNDS.z0 - 20, ...CROSS_Z.flatMap((z) => [z - ROAD, z + ROAD]), BOUNDS.z1 + 20].sort((a, b) => a - b);
+  const xs = [CITY.x0 - 20, ...SIDE_X.flatMap((x) => [x - ROAD, x + ROAD]), -BOULEVARD, BOULEVARD, CITY.x1 + 20].sort((a, b) => a - b);
+  const zs = [CITY.z0 - 20, ...CROSS_Z.flatMap((z) => [z - ROAD, z + ROAD]), CITY.z1].sort((a, b) => a - b);
 
   // blocks sit between pairs of road edges
   const spans = (edges: number[]) => {
@@ -266,6 +243,7 @@ function planCity() {
       for (const [z0, z1] of cut(block.z0 + inset, block.z1 - inset)) {
         const b: Box = { x0: x0 + 0.6, x1: x1 - 0.6, z0: z0 + 0.6, z1: z1 - 0.6, h: 0 };
         if (overlapsPlaza(b)) continue;
+        if (b.x1 > CAFE.x0 && b.x0 < CAFE.x1 && b.z1 > CAFE.z0 && b.z0 < CAFE.z1) continue;
         const cx = (b.x0 + b.x1) / 2;
         const cz = (b.z0 + b.z1) / 2;
         const downtown = Math.max(0, 1 - Math.hypot(cx, cz + 70) / 140);
@@ -467,7 +445,7 @@ export function createPlayground(opts: Options): Playground {
     t.needsUpdate = true;
     return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
   };
-  const boulevardLen = BOUNDS.z1 - PLAZA.z1 + 20;
+  const boulevardLen = CITY.z1 - PLAZA.z1 + 10;
   plane(BOULEVARD * 2, boulevardLen, paving(BOULEVARD * 2, boulevardLen), 0, 0.02, PLAZA.z1 + boulevardLen / 2 - 10);
   plane(PLAZA.x1 - PLAZA.x0, PLAZA.z1 - PLAZA.z0, paving(PLAZA.x1 - PLAZA.x0, PLAZA.z1 - PLAZA.z0), 0, 0.025, (PLAZA.z0 + PLAZA.z1) / 2);
 
@@ -485,13 +463,13 @@ export function createPlayground(opts: Options): Playground {
     markings.push(new THREE.Matrix4().compose(new THREE.Vector3(x, 0.04, z), flat, new THREE.Vector3(w, d, 1)));
   };
   for (const z of CROSS_Z) {
-    for (let x = BOUNDS.x0; x < BOUNDS.x1; x += 6) if (Math.abs(x) > BOULEVARD + 2) mark(x, z, 2.6, 0.18);
+    for (let x = CITY.x0; x < CITY.x1; x += 6) if (Math.abs(x) > BOULEVARD + 2) mark(x, z, 2.6, 0.18);
     for (let x = -BOULEVARD + 1; x < BOULEVARD; x += 1.6) {
       mark(x, z - ROAD + 1.4, 0.8, 2.2);
       mark(x, z + ROAD - 1.4, 0.8, 2.2);
     }
   }
-  for (const x of SIDE_X) for (let z = BOUNDS.z0; z < BOUNDS.z1; z += 6) if (!CROSS_Z.some((c) => Math.abs(z - c) < ROAD + 1)) mark(x, z, 0.18, 2.6);
+  for (const x of SIDE_X) for (let z = CITY.z0; z < CITY.z1; z += 6) if (!CROSS_Z.some((c) => Math.abs(z - c) < ROAD + 1)) mark(x, z, 0.18, 2.6);
   const markMesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: "#c9cbd3", transparent: true, opacity: 0.55 }), markings.length);
   markings.forEach((m, i) => markMesh.setMatrixAt(i, m));
   scene.add(markMesh);
@@ -558,7 +536,7 @@ export function createPlayground(opts: Options): Playground {
   const poolMat = new THREE.MeshBasicMaterial({ map: glow, color: "#ffb866", transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending });
   const onCross = (z: number, pad: number) => CROSS_Z.some((c) => Math.abs(z - c) < ROAD + pad);
   const nearPoster = (x: number, z: number) => SPOTS.some(([px, pz]) => Math.abs(px - x) < 5 && Math.abs(pz - z) < 6);
-  for (let z = BOUNDS.z1 - 4; z > PLAZA.z1; z -= 11) {
+  for (let z = CITY.z1 - 4; z > PLAZA.z1; z -= 11) {
     for (const side of [-1, 1]) {
       if (onCross(z, 3)) continue;
       const tx = side * 12.5;
@@ -661,24 +639,73 @@ export function createPlayground(opts: Options): Playground {
     return { station, front, halo };
   });
 
-  /* traffic */
+  /* the seaside, a café and street furniture */
+  const propsCtx = { scene, glow, lowPower, person: (look: Look) => makePerson(look) };
+  const extras = [buildBeach(propsCtx), buildCafe(propsCtx), buildStreet(propsCtx)];
+  for (const e of extras) solids.push(...e.solids);
+
+  /* traffic: cross streets stop at the boulevard lights, side roads run down to the coast */
   const carColors = ["#d9dde6", "#1c1f27", "#b3262f", "#2a4e8f", "#e2b33c", "#5d6672", "#f1f1ef"];
   const cr = rng(31);
-  const cars: { mesh: THREE.Group; axis: "x" | "z"; dir: number; speed: number }[] = [];
+  type Car = { mesh: THREE.Group; road: "cross" | "side" | "coast"; axis: "x" | "z"; dir: number; lane: number; cruise: number; v: number };
+  const cars: Car[] = [];
+  const face = (c: Car) => {
+    c.mesh.rotation.y = c.axis === "x" ? (c.dir > 0 ? Math.PI / 2 : -Math.PI / 2) : c.dir > 0 ? 0 : Math.PI;
+  };
+  const toSideRoad = (c: Car, z: number) => {
+    const sx = SIDE_X[Math.floor(cr() * SIDE_X.length)];
+    Object.assign(c, { road: "side", axis: "z", dir: 1, lane: sx - 3 });
+    c.mesh.position.set(c.lane, 0, z);
+    face(c);
+  };
   for (let i = 0; i < (lowPower ? 14 : 26); i++) {
     const mesh = makeCar(carColors[i % carColors.length]);
-    const dir = cr() < 0.5 ? 1 : -1;
+    const cruise = 9 + cr() * 6;
+    const car: Car = { mesh, road: "cross", axis: "x", dir: 1, lane: 0, cruise, v: cruise };
     if (i % 3 !== 0) {
-      mesh.position.set(BOUNDS.x0 + cr() * (BOUNDS.x1 - BOUNDS.x0), 0, CROSS_Z[i % CROSS_Z.length] + dir * 3);
-      mesh.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-      cars.push({ mesh, axis: "x", dir, speed: 9 + cr() * 7 });
-    } else {
-      mesh.position.set(SIDE_X[i % SIDE_X.length] - dir * 3, 0, BOUNDS.z0 + cr() * (BOUNDS.z1 - BOUNDS.z0));
-      mesh.rotation.y = dir > 0 ? 0 : Math.PI;
-      cars.push({ mesh, axis: "z", dir, speed: 9 + cr() * 7 });
-    }
+      car.dir = cr() < 0.5 ? 1 : -1;
+      car.lane = CROSS_Z[i % CROSS_Z.length] + car.dir * 3;
+      mesh.position.set(CITY.x0 + cr() * (CITY.x1 - CITY.x0), 0, car.lane);
+      face(car);
+    } else toSideRoad(car, CITY.z0 + cr() * (COAST_Z - CITY.z0));
+    cars.push(car);
     scene.add(mesh);
   }
+  const driveCars = (dt: number) => {
+    const light = trafficLight(elapsed);
+    for (const c of cars) {
+      const p = c.mesh.position;
+      const at = c.axis === "x" ? p.x : p.z;
+      let target = c.cruise;
+      if (c.road === "cross" && light !== "green") {
+        const stopLine = -c.dir * (BOULEVARD + 5);
+        const gap = (stopLine - (at + c.dir * 2.2)) * c.dir;
+        if (gap > (light === "yellow" ? 2 : -0.5) && gap < 14) target = Math.min(target, Math.max(0, gap * 1.4));
+      }
+      // keep a gap to the car in front
+      for (const o of cars) {
+        if (o === c || o.axis !== c.axis || o.dir !== c.dir || o.lane !== c.lane) continue;
+        const ahead = ((c.axis === "x" ? o.mesh.position.x : o.mesh.position.z) - at) * c.dir;
+        if (ahead > 0 && ahead < 12) target = Math.min(target, Math.max(0, (ahead - 6) * 1.5));
+      }
+      c.v += (target - c.v) * Math.min(1, dt * 3);
+      if (c.axis === "x") p.x += c.dir * c.v * dt;
+      else p.z += c.dir * c.v * dt;
+
+      if (c.road === "cross") {
+        if (p.x > CITY.x1 + 10) p.x = CITY.x0 - 10;
+        if (p.x < CITY.x0 - 10) p.x = CITY.x1 + 10;
+      } else if (c.road === "side" && p.z >= COAST_Z - 3) {
+        // turn onto the coast road, away from the boulevard
+        c.road = "coast";
+        c.axis = "x";
+        c.dir = Math.sign(p.x) || 1;
+        c.lane = COAST_Z + c.dir * 3;
+        p.z = c.lane;
+        face(c);
+      } else if (c.road === "coast" && Math.abs(p.x) > CITY.x1 + 12) toSideRoad(c, CITY.z0 - 10);
+    }
+  };
 
   /* player */
   const player = makePerson(ME, nameTag());
@@ -764,6 +791,7 @@ export function createPlayground(opts: Options): Playground {
     speed: number;
     rest: number;
     stride: number;
+    moving: boolean;
   };
   // straight paths they pace up and down: boulevard lanes, sidewalks and the plaza
   const paths: [number, number, number, number][] = [];
@@ -771,15 +799,18 @@ export function createPlayground(opts: Options): Playground {
     [104, 49],
     [31, 9],
     [-9, -31],
-    [-49, -96],
+    [-49, -62],
   ];
   for (const [z0, z1] of segs) for (const x of [-4.5, -1.8, 1.8, 4.5]) paths.push([x, z0, x, z1]);
   for (const c of CROSS_Z)
     for (const side of [-1, 1]) {
-      const z = c + side * (ROAD + 1.6);
-      paths.push([19, z, 52, z], [-19, z, -52, z], [68, z, 102, z], [-68, z, -102, z]);
+      const z = c + side * (ROAD + 2.7);
+      paths.push([21, z, 52, z], [-21, z, -52, z], [68, z, 102, z], [-68, z, -102, z]);
     }
-  paths.push([-28, -52, 28, -52], [-20, -90, 20, -90], [-30, -58, -30, -96], [30, -58, 30, -96]);
+  paths.push([-28, -52, 28, -52], [-20, -90, 20, -90], [-30, -58, -30, -96], [30, -58, 30, -96], [-10, -60, -10, -86], [10, -60, 10, -86]);
+  // the seaside: the promenade, the sand and the pier
+  paths.push([-120, PROMENADE.z0 + 1.3, 120, PROMENADE.z0 + 1.3], [120, PROMENADE.z1 - 1, -120, PROMENADE.z1 - 1]);
+  paths.push([-110, PROMENADE.z1 + 16, 110, PROMENADE.z1 + 16], [-90, 157, 90, 157], [38, PROMENADE.z1 + 4, 38, PIER.z1 - 4]);
 
   const pr = rng(77);
   const pick = <T,>(list: T[]) => list[Math.floor(pr() * list.length)];
@@ -799,6 +830,7 @@ export function createPlayground(opts: Options): Playground {
       speed: 1.1 + pr() * 0.7,
       rest: 0,
       stride: pr() * 10,
+      moving: false,
     });
   }
   const step = new THREE.Vector3();
@@ -821,10 +853,12 @@ export function createPlayground(opts: Options): Playground {
       }
       const g = w.body.group;
       g.position.copy(step.lerpVectors(w.a, w.b, w.t));
+      g.position.y = groundAt(g.position.x, g.position.z);
       const heading = Math.atan2((w.b.x - w.a.x) * w.dir, (w.b.z - w.a.z) * w.dir);
       let diff = heading - g.rotation.y;
       diff = Math.atan2(Math.sin(diff), Math.cos(diff));
       g.rotation.y += diff * Math.min(1, dt * 6);
+      w.moving = moving;
       if (moving) w.stride += dt * w.speed * 5.2;
       const swing = moving ? Math.sin(w.stride) * 0.55 : 0;
       const ease = Math.min(1, dt * 10);
@@ -832,6 +866,134 @@ export function createPlayground(opts: Options): Playground {
       w.body.armR.rotation.x += (-swing - w.body.armR.rotation.x) * ease;
       w.body.legL.rotation.x += (-swing - w.body.legL.rotation.x) * ease;
       w.body.legR.rotation.x += (swing - w.body.legR.rotation.x) * ease;
+    }
+  };
+
+  /* dogs and cats */
+  const ar = rng(55);
+  // some walkers have a dog on a leash
+  const leashMat = new THREE.LineBasicMaterial({ color: "#c0392b" });
+  const leashed = walkers
+    .filter((_, i) => i % 5 === 1)
+    .map((w, i) => {
+      const pet = makeDog(DOG_COATS[i % DOG_COATS.length], 0.8 + ar() * 0.4);
+      const leash = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), leashMat);
+      leash.frustumCulled = false;
+      scene.add(pet.group, leash);
+      return { w, pet, leash };
+    });
+  // dogs off the leash on the sand and in the plaza; they come over to say hello
+  const freeDogs = [
+    [-40, PROMENADE.z1 + 14],
+    [70, PROMENADE.z1 + 24],
+    [-14, -58],
+  ].map(([x, z], i) => {
+    const pet = makeDog(DOG_COATS[(i + 2) % DOG_COATS.length], 1 + ar() * 0.2);
+    pet.group.position.set(x, 0, z);
+    scene.add(pet.group);
+    return { pet, home: new THREE.Vector3(x, 0, z), target: new THREE.Vector3(x, 0, z), wait: ar() * 3 };
+  });
+  // cats: some sit on benches, walls and the fountain rim, others wander and run from you
+  const catSpots: [number, number, number, boolean][] = [
+    [-11.2, 0.55, 99 + 0.3, false],
+    [11.2, 0.55, 77, false],
+    [0, 0.7, -72 + FOUNTAIN.r - 0.2, false],
+    [-44, 0, 107, true],
+    [-80, 0.05, PROMENADE.z0 + 2.5, false],
+    [24, 0, 52, true],
+    [-30, 0, -50, true],
+    [90, 0, PROMENADE.z1 + 10, true],
+  ];
+  const cats = catSpots.map(([x, y, z, roams], i) => {
+    const pet = makeCat(CAT_COATS[i % CAT_COATS.length], 0.9 + ar() * 0.25);
+    pet.group.position.set(x, y, z);
+    pet.group.rotation.y = ar() * Math.PI * 2;
+    scene.add(pet.group);
+    return { pet, home: new THREE.Vector3(x, y, z), target: new THREE.Vector3(x, y, z), roams, wait: ar() * 4, fleeing: 0 };
+  });
+
+  const turnToward = (g: THREE.Object3D, dx: number, dz: number, dt: number, rate = 8) => {
+    let diff = Math.atan2(dx, dz) - g.rotation.y;
+    diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+    g.rotation.y += diff * Math.min(1, dt * rate);
+  };
+  // move toward a target; returns the speed actually used
+  const stepToward = (g: THREE.Object3D, target: THREE.Vector3, speed: number, dt: number) => {
+    const dx = target.x - g.position.x;
+    const dz = target.z - g.position.z;
+    const d = Math.hypot(dx, dz);
+    if (d < 0.15) return 0;
+    const s = Math.min(speed, d / Math.max(dt, 1e-3));
+    g.position.x += (dx / d) * s * dt;
+    g.position.z += (dz / d) * s * dt;
+    turnToward(g, dx, dz, dt);
+    return s;
+  };
+
+  const updatePets = (dt: number, t: number) => {
+    const hand = new THREE.Vector3();
+    for (const { w, pet, leash } of leashed) {
+      const g = w.body.group;
+      const h = g.rotation.y;
+      // walk beside and a little ahead of the owner
+      pet.group.position.set(g.position.x - Math.cos(h) * 0.9 + Math.sin(h) * 0.5, g.position.y, g.position.z + Math.sin(h) * 0.9 + Math.cos(h) * 0.5);
+      pet.group.rotation.y = h;
+      animatePet(pet, w.moving ? w.speed : 0, dt, t, !w.moving && w.rest > 1);
+      hand.set(g.position.x - Math.cos(h) * 0.32, g.position.y + 0.85, g.position.z + Math.sin(h) * 0.32);
+      const collar = pet.group.position.clone().add(new THREE.Vector3(Math.sin(h) * 0.35, 0.42, Math.cos(h) * 0.35));
+      const lp = leash.geometry.attributes.position as THREE.BufferAttribute;
+      lp.setXYZ(0, hand.x, hand.y, hand.z);
+      lp.setXYZ(1, collar.x, collar.y, collar.z);
+      lp.needsUpdate = true;
+    }
+
+    for (const d of freeDogs) {
+      const g = d.pet.group;
+      const toYou = Math.hypot(pos.x - g.position.x, pos.z - g.position.z);
+      let speed = 0;
+      if (playing && toYou < 9 && toYou > 1.6) {
+        // trot over to you
+        d.target.set(pos.x, 0, pos.z);
+        speed = stepToward(g, d.target, toYou > 4 ? 6 : 3, dt);
+      } else if (playing && toYou <= 1.6) {
+        turnToward(g, pos.x - g.position.x, pos.z - g.position.z, dt);
+      } else if (d.wait > 0) d.wait -= dt;
+      else {
+        speed = stepToward(g, d.target, 3.2, dt);
+        if (speed === 0) {
+          d.target.set(d.home.x + (ar() - 0.5) * 16, 0, d.home.z + (ar() - 0.5) * 10);
+          d.wait = 1 + ar() * 3;
+        }
+      }
+      animatePet(d.pet, speed, dt, t, speed === 0 && toYou > 9 && d.wait > 1.5, toYou < 3);
+    }
+
+    for (const c of cats) {
+      const g = c.pet.group;
+      const toYou = Math.hypot(pos.x - g.position.x, pos.z - g.position.z);
+      let speed = 0;
+      if (c.roams && playing && toYou < 3 && c.fleeing <= 0) {
+        // too close: run off the other way
+        const away = new THREE.Vector3(g.position.x - pos.x, 0, g.position.z - pos.z).normalize().multiplyScalar(6);
+        c.target.copy(g.position).add(away);
+        c.fleeing = 1.6;
+      }
+      if (c.fleeing > 0) {
+        c.fleeing -= dt;
+        speed = stepToward(g, c.target, 5.5, dt);
+      } else if (c.roams) {
+        if (c.wait > 0) c.wait -= dt;
+        else {
+          speed = stepToward(g, c.target, 0.9, dt);
+          if (speed === 0) {
+            c.target.set(c.home.x + (ar() - 0.5) * 8, 0, c.home.z + (ar() - 0.5) * 8);
+            c.wait = 2 + ar() * 5;
+          }
+        }
+      }
+      // sitting cats watch you walk past
+      if (!c.roams && playing && toYou < 6) turnToward(g, pos.x - g.position.x, pos.z - g.position.z, dt, 2);
+      animatePet(c.pet, speed, dt, t, speed === 0);
     }
   };
 
@@ -896,7 +1058,7 @@ export function createPlayground(opts: Options): Playground {
   /* collision */
   const R = 0.35;
   const hits = (x: number, z: number, y: number) =>
-    x < BOUNDS.x0 || x > BOUNDS.x1 || z < BOUNDS.z0 || z > BOUNDS.z1 ||
+    x < CITY.x0 || x > CITY.x1 || z < CITY.z0 || (z > WADE_Z && !onPier(x, z)) || (onPier(x, z) && z > PIER.z1 - 1) ||
     solids.some((b) => y < b.h && x > b.x0 - R && x < b.x1 + R && z > b.z0 - R && z < b.z1 + R);
   const insideSolid = (p: THREE.Vector3) => solids.some((b) => p.y < b.h + 0.5 && p.x > b.x0 - 0.4 && p.x < b.x1 + 0.4 && p.z > b.z0 - 0.4 && p.z < b.z1 + 0.4);
 
@@ -978,8 +1140,9 @@ export function createPlayground(opts: Options): Playground {
         grounded = false;
       }
       vy -= 24 * dt;
-      pos.y = Math.max(0, pos.y + vy * dt);
-      if (pos.y === 0) {
+      const floor = groundAt(pos.x, pos.z);
+      pos.y = Math.max(floor, pos.y + vy * dt);
+      if (pos.y === floor) {
         vy = 0;
         grounded = true;
       }
@@ -1004,7 +1167,7 @@ export function createPlayground(opts: Options): Playground {
           const dz = pos.z - c.mesh.position.z;
           const along = c.axis === "x" ? dx : dz;
           const across = c.axis === "x" ? dz : dx;
-          if (Math.abs(along) < 2.1 + R && Math.abs(across) < 0.95 + R) {
+          if (c.v > 2 && Math.abs(along) < 2.1 + R && Math.abs(across) < 0.95 + R) {
             hurt(c);
             break;
           }
@@ -1089,20 +1252,11 @@ export function createPlayground(opts: Options): Playground {
     camera.lookAt(camLook);
 
     updateWalkers(reducedMotion ? 0 : dt);
+    updatePets(reducedMotion ? 0 : dt, elapsed);
+    for (const e of extras) e.update(reducedMotion ? 0 : elapsed, reducedMotion ? 0 : dt);
 
     if (!reducedMotion) {
-      for (const c of cars) {
-        const p = c.mesh.position;
-        if (c.axis === "x") {
-          p.x += c.dir * c.speed * dt;
-          if (p.x > BOUNDS.x1 + 10) p.x = BOUNDS.x0 - 10;
-          if (p.x < BOUNDS.x0 - 10) p.x = BOUNDS.x1 + 10;
-        } else {
-          p.z += c.dir * c.speed * dt;
-          if (p.z > BOUNDS.z1 + 10) p.z = BOUNDS.z0 - 10;
-          if (p.z < BOUNDS.z0 - 10) p.z = BOUNDS.z1 + 10;
-        }
-      }
+      driveCars(dt);
       const blink = Math.sin(elapsed * 3) > 0.6;
       for (const b of beacons) b.visible = blink;
       (ring.material as THREE.MeshBasicMaterial).opacity = 0.35 + Math.sin(elapsed * 1.5) * 0.15;
