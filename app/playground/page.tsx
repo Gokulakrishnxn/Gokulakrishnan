@@ -4,7 +4,7 @@ import { Section } from "@/components/section";
 
 export const metadata: Metadata = {
   title: "Playground",
-  description: "Small experiments, games and UI bits.",
+  description: "Crazy experiments and small useful things I build for fun.",
 };
 
 export default function PlaygroundPage() {
@@ -15,15 +15,15 @@ export default function PlaygroundPage() {
           Playground
           <Gamepad2 className="size-4 text-muted-foreground" strokeWidth={1.75} />
         </h1>
-        <p className="mt-1 text-muted-foreground">Small experiments, games and UI bits.</p>
+        <p className="mt-1 text-muted-foreground">Building things is my hobby.</p>
       </Section>
 
       <Section delay={50} className="mt-10 space-y-4">
         <p>
-          This is where I put things I build for fun: little interactions, motion studies
-          and games that don&apos;t belong anywhere else.
+          This is where I build for fun. Some of it is a little crazy, and some of it is
+          the kind of small tool you might actually need, like something that helps you
+          write content or describe things.
         </p>
-        <p>Nothing here yet. Check back soon.</p>
       </Section>
     </>
   );
