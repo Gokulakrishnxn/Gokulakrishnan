@@ -64,7 +64,7 @@ export default function Home() {
             Quarix
           </PreviewLink>
           , a small studio that designs and builds websites, AI agents and mobile apps.
-          Small team. High standards. No shortcuts.
+          Small team. High standards. No shortcuts. 50+ clients.
         </p>
         <p>
           On the side, I&apos;m building{" "}
