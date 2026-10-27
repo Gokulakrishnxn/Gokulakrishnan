@@ -7,7 +7,6 @@ import { Footer } from "@/components/footer";
 import { PreviewClamp } from "@/components/preview-clamp";
 import { ClickSound } from "@/components/click-sound";
 import { AnimatedFavicon } from "@/components/animated-favicon";
-import { AnimatedTitle } from "@/components/animated-title";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -54,7 +53,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PreviewClamp />
           <ClickSound />
           <AnimatedFavicon />
-          <AnimatedTitle />
           {/* Umami analytics (cookieless). Production builds only, so local dev isn't counted */}
           {process.env.NODE_ENV === "production" && (
             <Script

@@ -12,7 +12,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 - **Resume**: the résumé as a page, with View PDF and Download PDF buttons. It prints cleanly.
 - **Contact**: a short project-brief form. If no inbox is set up, it opens the visitor's mail app instead.
 - **Small details**:
-  - The GK logo animates in a loop in the nav and the browser-tab icon, and the tab title types itself in.
+  - The GK logo animates in a loop in the nav and the browser-tab icon.
   - A bunny beside the clock in the footer sleeps at night in Pondicherry and blinks during the day.
   - There are soft interface sounds, with a toggle in the footer.
   - A blue verified tick sits next to the name.
