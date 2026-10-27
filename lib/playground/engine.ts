@@ -9,6 +9,7 @@ import {
   FONT,
   FOUNTAIN,
   MONO,
+  MUSIC,
   PIER,
   PLAZA,
   PROMENADE,
@@ -23,7 +24,7 @@ import {
   trafficLight,
   type Box,
 } from "./layout";
-import { buildBeach, buildCafe, buildStreet } from "./props";
+import { buildBeach, buildCafe, buildMusic, buildStreet } from "./props";
 import { CAT_COATS, DOG_COATS, animatePet, makeCat, makeDog } from "./animals";
 
 // A small night city. A boulevard of lit posters, one per thing I've built,
@@ -42,10 +43,12 @@ type Options = {
   onCoords?: (x: number, y: number, z: number) => void;
   onHealth?: (health: number, hit: boolean) => void;
   onKnockout?: (down: boolean) => void;
+  onZone?: (zone: "music" | null) => void;
 };
 
 export type Playground = {
   start: () => void;
+  setMusic: (playing: boolean) => void;
   openNearest: () => void;
   dispose: () => void;
 };
@@ -641,7 +644,8 @@ export function createPlayground(opts: Options): Playground {
 
   /* the seaside, a café and street furniture */
   const propsCtx = { scene, glow, lowPower, person: (look: Look) => makePerson(look) };
-  const extras = [buildBeach(propsCtx), buildCafe(propsCtx), buildStreet(propsCtx)];
+  const music = buildMusic(propsCtx);
+  const extras = [buildBeach(propsCtx), buildCafe(propsCtx), buildStreet(propsCtx), music];
   for (const e of extras) solids.push(...e.solids);
 
   /* traffic: cross streets stop at the boulevard lights, side roads run down to the coast */
@@ -810,7 +814,7 @@ export function createPlayground(opts: Options): Playground {
   paths.push([-28, -52, 28, -52], [-20, -90, 20, -90], [-30, -58, -30, -96], [30, -58, 30, -96], [-10, -60, -10, -86], [10, -60, 10, -86]);
   // the seaside: the promenade, the sand and the pier
   paths.push([-120, PROMENADE.z0 + 1.3, 120, PROMENADE.z0 + 1.3], [120, PROMENADE.z1 - 1, -120, PROMENADE.z1 - 1]);
-  paths.push([-110, PROMENADE.z1 + 16, 110, PROMENADE.z1 + 16], [-90, 157, 90, 157], [38, PROMENADE.z1 + 4, 38, PIER.z1 - 4]);
+  paths.push([-110, PROMENADE.z1 + 16, MUSIC.x - MUSIC.r - 4, PROMENADE.z1 + 16], [-90, 157, 90, 157], [38, PROMENADE.z1 + 4, 38, PIER.z1 - 4]);
 
   const pr = rng(77);
   const pick = <T,>(list: T[]) => list[Math.floor(pr() * list.length)];
@@ -885,7 +889,7 @@ export function createPlayground(opts: Options): Playground {
   // dogs off the leash on the sand and in the plaza; they come over to say hello
   const freeDogs = [
     [-40, PROMENADE.z1 + 14],
-    [70, PROMENADE.z1 + 24],
+    [112, PROMENADE.z1 + 24],
     [-14, -58],
   ].map(([x, z], i) => {
     const pet = makeDog(DOG_COATS[(i + 2) % DOG_COATS.length], 1 + ar() * 0.2);
@@ -902,7 +906,7 @@ export function createPlayground(opts: Options): Playground {
     [-80, 0.05, PROMENADE.z0 + 2.5, false],
     [24, 0, 52, true],
     [-30, 0, -50, true],
-    [90, 0, PROMENADE.z1 + 10, true],
+    [114, 0, PROMENADE.z1 + 10, true],
   ];
   const cats = catSpots.map(([x, y, z, roams], i) => {
     const pet = makeCat(CAT_COATS[i % CAT_COATS.length], 0.9 + ar() * 0.25);
@@ -1011,6 +1015,7 @@ export function createPlayground(opts: Options): Playground {
   /* input */
   const keys = new Set<string>();
   let near: Station | null = null;
+  let zone: "music" | null = null;
   function openNearest() {
     if (near) opts.onOpen(near);
   }
@@ -1026,6 +1031,7 @@ export function createPlayground(opts: Options): Playground {
   let lastX = 0;
   let lastY = 0;
   const onPointerDown = (e: PointerEvent) => {
+    (document.activeElement as HTMLElement | null)?.blur?.();
     dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -1202,6 +1208,11 @@ export function createPlayground(opts: Options): Playground {
         near = best;
         opts.onNear(near);
       }
+      const nowZone = Math.hypot(pos.x - MUSIC.x, pos.z - MUSIC.z) < MUSIC.r + 1 ? "music" : null;
+      if (nowZone !== zone) {
+        zone = nowZone;
+        opts.onZone?.(zone);
+      }
       if (opts.onCoords && elapsed - coordsAt > 0.1) {
         coordsAt = elapsed;
         opts.onCoords(pos.x, pos.y, pos.z);
@@ -1279,6 +1290,7 @@ export function createPlayground(opts: Options): Playground {
       fromLook.copy(camLook);
     },
     openNearest,
+    setMusic: (playing) => music.setEnergy(playing),
     dispose() {
       cancelAnimationFrame(frame);
       ro.disconnect();

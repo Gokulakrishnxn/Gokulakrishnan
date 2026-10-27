@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Playground as Engine, PlaygroundInput } from "@/lib/playground/engine";
 import { stations, type Station } from "@/lib/playground/stations";
+import { MusicPanel } from "./music-panel";
 
 type Phase = "loading" | "ready" | "playing" | "error";
 
@@ -34,6 +35,9 @@ function World({ touch }: { touch: boolean }) {
   const healthRef = useRef<HTMLSpanElement>(null);
   const [hits, setHits] = useState(0);
   const [knockedOut, setKnockedOut] = useState(false);
+  const [zone, setZone] = useState<"music" | null>(null);
+  // once you've stepped into the music zone the player stays, shrunk, until you close it
+  const [musicOn, setMusicOn] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -76,6 +80,10 @@ function World({ touch }: { touch: boolean }) {
                 if (hit) setHits((n) => n + 1);
               },
               onKnockout: setKnockedOut,
+              onZone: (z) => {
+                setZone(z);
+                if (z === "music") setMusicOn(true);
+              },
             });
             setPhase("ready");
           } catch {
@@ -212,6 +220,10 @@ function World({ touch }: { touch: boolean }) {
             Open {near.external ? "↗" : "→"}
           </button>
         </div>
+      )}
+
+      {phase === "playing" && musicOn && (
+        <MusicPanel open={zone === "music"} onPlaying={(on) => engineRef.current?.setMusic(on)} onClose={() => setMusicOn(false)} />
       )}
 
       {/* hit by a car */}

@@ -10,7 +10,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 - **Works**: banner cards for each project, with GitHub and website icons, plus a detail page with its role, status, stack and links.
 - **Blog**: MDX posts with a filterable grid, a reading-progress bar and a paper-plane table of contents. The table of contents is a sidebar on desktop and a floating pill on phones. Posts also have emoji reactions with counts and a copy-link button.
 - **Resume**: the résumé as a page, with View PDF and Download PDF buttons. It prints cleanly.
-- **Playground**: a three.js night city. A boulevard of lit posters, one per project, each saying why it matters, leads to a plaza with my name on an LED wall. The city runs down to a beach with a pier, palms and waves, and has a café, a fountain, a bus stop, a food truck and traffic lights that cars stop at. People walk the streets, some with dogs, cats sit on benches and run if you get close, and cars hurt. Walk with WASD or a touch joystick, and press E at a poster to open it.
+- **Playground**: a three.js night city. A boulevard of lit posters, one per project, each saying why it matters, leads to a plaza with my name on an LED wall. The city runs down to a beach with a pier, palms and waves, and has a café, a fountain, a bus stop, a food truck and traffic lights that cars stop at. People walk the streets, some with dogs, cats sit on benches and run if you get close, and cars hurt. A music zone on the beach plays what I'm listening to on Spotify right now, or my latest favourites. Walk with WASD or a touch joystick, and press E at a poster to open it.
 - **Contact**: a short project-brief form. If no inbox is set up, it opens the visitor's mail app instead.
 - **Small details**:
   - The GK logo animates in a loop in the nav and the browser-tab icon.
@@ -61,6 +61,7 @@ All of them are optional. Without them the site still works: counts show 0, and 
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Post reactions, page views when Umami isn't set, and saving contact messages |
 | `UMAMI_API_KEY` | Per-page view counts in the footer, read from Umami (Umami → Settings → API keys) |
 | `RESEND_API_KEY` | Emailing contact messages |
+| `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN` | The Playground music zone: what I'm playing now and my top tracks. Add the redirect URI `http://127.0.0.1:3000/api/spotify/callback` to your Spotify app, then open `http://127.0.0.1:3000/api/spotify/login` in dev to get the refresh token. |
 | `CONTACT_FROM`, `CONTACT_TO` | Sender and recipient for those emails. `CONTACT_TO` defaults to the site email. |
 
 The Umami tracking script loads in production builds only. Its website ID lives in `lib/site.ts`.

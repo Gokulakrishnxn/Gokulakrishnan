@@ -17,6 +17,7 @@ export const WADE_Z = 166; // how far you can walk into the water
 export const PIER = { x0: 34, x1: 42, z0: 150, z1: 214, y: 0.5 };
 export const CAFE = { x0: -50, x1: -19, z0: 84, z1: 108 }; // the café lot
 export const FOUNTAIN = { x: 0, z: -72, r: 6 };
+export const MUSIC = { x: 80, z: PROMENADE.z1 + 17, r: 9 }; // the music zone on the beach
 export const FONT = "-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif";
 export const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
 

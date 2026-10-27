@@ -7,6 +7,7 @@ import {
   CROSS_Z,
   FONT,
   FOUNTAIN,
+  MUSIC,
   PIER,
   PROMENADE,
   ROAD,
@@ -191,7 +192,7 @@ export function buildBeach({ scene, glow, lowPower, person }: PropsContext): Pro
   for (let x = CITY.x0 + 6; x < CITY.x1; x += 15) if (Math.abs(x) > BOULEVARD + 3 && Math.abs(x - 38) > 6) palms.push([x, PROMENADE.z1 + 1.5]);
   for (let i = 0; i < 14; i++) palms.push([CITY.x0 + 10 + r() * (CITY.x1 - CITY.x0 - 20), PROMENADE.z1 + 6 + r() * 20]);
   for (const [x, z] of palms) {
-    if (Math.abs(x - 38) < 6) continue;
+    if (Math.abs(x - 38) < 6 || Math.hypot(x - MUSIC.x, z - MUSIC.z) < MUSIC.r + 6) continue;
     const p = shadow(palm(6 + r() * 3, (r() - 0.5) * 0.35, trunk, leaf, nut));
     p.position.set(x, 0, z);
     p.rotation.y = r() * Math.PI * 2;
@@ -207,7 +208,7 @@ export function buildBeach({ scene, glow, lowPower, person }: PropsContext): Pro
     const x = CITY.x0 + 14 + r() * (CITY.x1 - CITY.x0 - 28);
     const zBands = [PROMENADE.z1 + 8, PROMENADE.z1 + 20];
     const z = zBands[i % 2] + r() * 4;
-    if (Math.abs(x - 38) < 7) continue;
+    if (Math.abs(x - 38) < 7 || Math.abs(x - MUSIC.x) < MUSIC.r + 6) continue;
     const color = colors[i % colors.length];
     const g = new THREE.Group();
     g.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 6), poleMat, 0, 1.3, 0));
@@ -629,6 +630,169 @@ export function buildStreet({ scene, glow, lowPower }: PropsContext): Props {
         if (spray[i * 3 + 1] < 0.6) resetDrop(i);
       }
       p.needsUpdate = true;
+    },
+  };
+}
+
+/* ---------- music zone ---------- */
+
+export function buildMusic({ scene, glow, person }: PropsContext): Props & { setEnergy: (playing: boolean) => void } {
+  const solids: Box[] = [];
+  const { x: mx, z: mz, r: R } = MUSIC;
+  const metal = std("#1c1e24", 0.4, { metalness: 0.7 });
+  let energy = 0.35;
+  let target = 0.35;
+
+  // LED dance floor
+  const floorTex = canvasTexture(256, 256, (ctx) => {
+    ctx.fillStyle = "#050507";
+    ctx.fillRect(0, 0, 256, 256);
+    for (let y = 0; y < 16; y++)
+      for (let x = 0; x < 16; x++) {
+        ctx.fillStyle = `hsl(${(x * 23 + y * 31) % 360} 90% ${(x + y) % 3 === 0 ? 60 : 38}%)`;
+        ctx.fillRect(x * 16 + 1, y * 16 + 1, 14, 14);
+      }
+  });
+  const floorMat = new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, opacity: 0.55, toneMapped: false });
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(R, 64), floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(mx, 0.06, mz);
+  scene.add(floor);
+  const rim = new THREE.Mesh(new THREE.RingGeometry(R, R + 0.25, 96), new THREE.MeshBasicMaterial({ color: "#1ed760", toneMapped: false }));
+  rim.rotation.x = -Math.PI / 2;
+  rim.position.set(mx, 0.07, mz);
+  scene.add(rim);
+
+  // stage at the back (toward the sea), facing the promenade
+  const sz = mz + R - 1;
+  scene.add(shadow(mesh(new THREE.BoxGeometry(14, 0.9, 5), std("#111216", 0.6), mx, 0.45, sz + 1.5)));
+  solids.push({ x0: mx - 7, x1: mx + 7, z0: sz - 1, z1: sz + 4, h: 0.9 });
+  // DJ booth with spinning decks
+  scene.add(mesh(new THREE.BoxGeometry(3.6, 1.1, 1.1), metal, mx, 1.45, sz + 0.6));
+  const decks: THREE.Mesh[] = [];
+  for (const dx of [-0.9, 0.9]) {
+    const deck = mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 24), std("#0b0b0b", 0.3), mx + dx, 2.03, sz + 0.6);
+    const label = mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.055, 16), new THREE.MeshBasicMaterial({ color: "#1ed760" }), 0, 0, 0);
+    deck.add(label);
+    scene.add(deck);
+    decks.push(deck);
+  }
+  const dj = person({ skin: "#8d5a3b", top: "#111111", pants: "#1b1d22", shoes: "#eceef2", hair: "#0d0d0d" });
+  dj.group.position.set(mx, 0.9, sz + 1.6);
+  dj.group.rotation.y = Math.PI;
+  scene.add(dj.group);
+
+  // speaker stacks
+  const coneMat = std("#2a2a2e", 0.5);
+  const speakers: THREE.Group[] = [];
+  for (const side of [-1, 1]) {
+    const stack = new THREE.Group();
+    stack.add(mesh(new THREE.BoxGeometry(1.8, 4, 1.4), std("#0e0e10", 0.7), 0, 2, 0));
+    for (const [y, rad] of [
+      [1.1, 0.6],
+      [2.6, 0.45],
+      [3.55, 0.22],
+    ]) {
+      const cone = mesh(new THREE.CircleGeometry(rad, 24), coneMat, 0, y, -0.71);
+      cone.rotation.y = Math.PI;
+      stack.add(cone);
+    }
+    stack.position.set(mx + side * 8.2, 0, sz + 0.5);
+    scene.add(shadow(stack));
+    speakers.push(stack);
+    solids.push({ x0: mx + side * 8.2 - 0.9, x1: mx + side * 8.2 + 0.9, z0: sz - 0.2, z1: sz + 1.2, h: 4 });
+  }
+
+  // truss with an equaliser wall and sweeping spotlights
+  for (const side of [-1, 1]) scene.add(mesh(new THREE.BoxGeometry(0.3, 7, 0.3), metal, mx + side * 6.5, 3.5, sz + 3.6));
+  scene.add(mesh(new THREE.BoxGeometry(13.3, 0.3, 0.3), metal, mx, 7, sz + 3.6));
+  const bars: THREE.Mesh[] = [];
+  const barGeo = new THREE.BoxGeometry(0.5, 1, 0.2);
+  barGeo.translate(0, 0.5, 0);
+  for (let i = 0; i < 18; i++) {
+    const bar = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(0.36 - i * 0.02, 0.9, 0.55), toneMapped: false }));
+    bar.position.set(mx - 5.1 + i * 0.6, 1.1, sz + 3.5);
+    bar.rotation.y = Math.PI;
+    scene.add(bar);
+    bars.push(bar);
+  }
+  const sign = new THREE.Mesh(
+    new THREE.PlaneGeometry(6, 1.3),
+    new THREE.MeshBasicMaterial({ map: signTexture("MUSIC ZONE", "#1ed760", `800 74px ${FONT}`, 640, 140), transparent: true, toneMapped: false }),
+  );
+  sign.position.set(mx, 7.9, sz + 3.5);
+  sign.rotation.y = Math.PI;
+  scene.add(sign);
+  const beams: THREE.Mesh[] = [];
+  const beamGeo = new THREE.ConeGeometry(1.6, 9, 24, 1, true);
+  beamGeo.translate(0, -4.5, 0);
+  ["#1ed760", "#ff3fa4", "#3fa9ff", "#ffd23f"].forEach((color, i) => {
+    const beam = new THREE.Mesh(
+      beamGeo,
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
+    );
+    beam.position.set(mx - 4.5 + i * 3, 6.85, sz + 3.6);
+    scene.add(beam);
+    beams.push(beam);
+  });
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: "#1ed760", transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending }));
+  halo.scale.set(26, 12, 1);
+  halo.position.set(mx, 4, sz + 2);
+  scene.add(halo);
+
+  // a crowd on the dance floor
+  const dancers = [
+    { skin: "#f1c7a5", top: "#ff3fa4", pants: "#262a33", shoes: "#eee", hair: "#6b4423" },
+    { skin: "#8d5a3b", top: "#3fa9ff", pants: "#3d4f6e", shoes: "#222", hair: "#0d0d0d" },
+    { skin: "#d9a07a", top: "#ffd23f", pants: "#1b1d22", shoes: "#eee", hair: "#3b2414" },
+    { skin: "#b9794f", top: "#1ed760", pants: "#5a4a3a", shoes: "#7a5236", hair: "#16110d" },
+    { skin: "#5e3b28", top: "#e0e2e8", pants: "#262a33", shoes: "#eee", hair: "#0d0d0d" },
+    { skin: "#e8b48f", top: "#6a4c9c", pants: "#2e3f2e", shoes: "#222", hair: "#c9a26b" },
+  ].map((look, i) => {
+    const p = person(look);
+    const a = (i / 6) * Math.PI * 2;
+    p.group.position.set(mx + Math.cos(a) * (3 + (i % 2) * 2.5), 0, mz + Math.sin(a) * (2.5 + (i % 2) * 2) - 1);
+    p.group.rotation.y = (Math.random() - 0.5) * 0.8; // facing the stage
+    scene.add(p.group);
+    return { p, phase: i * 0.9 };
+  });
+
+  return {
+    solids,
+    setEnergy(playing) {
+      target = playing ? 1 : 0.35;
+    },
+    update(t, dt) {
+      energy += (target - energy) * Math.min(1, dt * 2);
+      const bpm = 2.1; // beats per second
+      const beat = Math.pow(Math.abs(Math.sin(t * Math.PI * bpm)), 6);
+      floorMat.opacity = 0.35 + energy * 0.35 + beat * 0.15 * energy;
+      floorTex.offset.x = Math.floor(t * bpm) * (1 / 16) * (energy > 0.6 ? 1 : 0);
+      for (const d of decks) d.rotation.y += dt * 3.5;
+      dj.armL.rotation.x = -1.2 + Math.sin(t * 6) * 0.15;
+      dj.armR.rotation.x = -1.4 + Math.sin(t * 9) * 0.25 * energy;
+      dj.group.position.y = 0.9 + beat * 0.05;
+      for (const s of speakers) s.scale.setScalar(1 + beat * 0.03 * energy);
+      bars.forEach((bar, i) => {
+        const h = 0.3 + (Math.sin(t * (4 + i * 0.7)) * 0.5 + 0.5) * (Math.sin(t * 2.3 + i) * 0.5 + 0.5) * 4.2 * energy + beat * energy;
+        bar.scale.y += (h - bar.scale.y) * Math.min(1, dt * 14);
+      });
+      beams.forEach((b, i) => {
+        b.rotation.z = Math.sin(t * 0.8 + i * 1.3) * 0.55;
+        b.rotation.x = -0.5 + Math.cos(t * 0.6 + i) * 0.3;
+        (b.material as THREE.MeshBasicMaterial).opacity = 0.06 + energy * 0.14;
+      });
+      for (const { p, phase } of dancers) {
+        const k = t * Math.PI * bpm + phase;
+        p.group.position.y = Math.abs(Math.sin(k)) * 0.18 * energy;
+        p.armL.rotation.x = -Math.PI * (0.55 + 0.35 * Math.sin(k) * energy);
+        p.armR.rotation.x = -Math.PI * (0.55 - 0.35 * Math.sin(k) * energy);
+        p.armL.rotation.z = -0.3;
+        p.armR.rotation.z = 0.3;
+        p.legL.rotation.x = Math.sin(k) * 0.3 * energy;
+        p.legR.rotation.x = -Math.sin(k) * 0.3 * energy;
+        p.group.rotation.y += Math.sin(t * 0.5 + phase) * dt * 0.4;
+      }
     },
   };
 }
