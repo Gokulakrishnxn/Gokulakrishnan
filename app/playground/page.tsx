@@ -15,14 +15,13 @@ export default function PlaygroundPage() {
           Playground
           <Gamepad2 className="size-4 text-muted-foreground" strokeWidth={1.75} />
         </h1>
-        <p className="mt-1 text-muted-foreground">Building things is my hobby.</p>
+        <p className="mt-1 text-muted-foreground">Building is how I think.</p>
       </Section>
 
       <Section delay={50} className="mt-10 space-y-4">
         <p>
-          This is where I build for fun. Some of it is a little crazy, and some of it is
-          the kind of small tool you might actually need, like something that helps you
-          write content or describe things.
+          This is where the experiments live. Some are a little crazy. Some you&apos;ll
+          actually use.
         </p>
       </Section>
     </>

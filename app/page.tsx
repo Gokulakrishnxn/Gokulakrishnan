@@ -41,9 +41,9 @@ export default function Home() {
       </Section>
 
       <Section delay={50} className="mt-10 space-y-4">
-        <p>I was born in Dindigul and now live in Pondicherry.</p>
+        <p className="text-foreground">I build things that think.</p>
         <p>
-          I currently work at Bnry Labs as an AI Engineer, building{" "}
+          At Bnry Labs, I&apos;m an AI Engineer. I&apos;m building{" "}
           <PreviewLink
             href="/blog/aria"
             icon={<BnryLogo />}
@@ -51,10 +51,11 @@ export default function Home() {
           >
             ARIA
           </PreviewLink>{" "}
-          for The Binary Holdings.
+          for The Binary Holdings: a research assistant that doesn&apos;t guess, it shows
+          you where every answer comes from.
         </p>
         <p>
-          I also run{" "}
+          I run{" "}
           <PreviewLink
             href={site.links.quarix}
             icon={<QuarixLogo />}
@@ -62,8 +63,11 @@ export default function Home() {
           >
             Quarix
           </PreviewLink>
-          , a small studio that builds websites, AI agents and mobile apps. On the side
-          I&apos;m building{" "}
+          , a small studio that designs and builds websites, AI agents and mobile apps.
+          Small team. High standards. No shortcuts.
+        </p>
+        <p>
+          On the side, I&apos;m building{" "}
           <PreviewLink
             href={site.links.finlio}
             icon={<FinlioLogo />}
@@ -71,7 +75,7 @@ export default function Home() {
           >
             Finlio
           </PreviewLink>
-          , a personal finance teammate, and{" "}
+          , which tells you why your money moved, not just that it did. And{" "}
           <PreviewLink
             href="/works/kivo"
             icon={<KivoLogo />}
@@ -79,7 +83,7 @@ export default function Home() {
           >
             Kivo
           </PreviewLink>
-          , an on-device dictation tool.
+          , dictation that runs entirely on your Mac. Your voice never leaves your machine.
         </p>
         <p>
           I studied Computer Science at{" "}
@@ -90,8 +94,13 @@ export default function Home() {
           >
             Hindustan Institute of Technology and Science
           </PreviewLink>
-          , specialising in AI and Data Science. I&apos;m an engineer at heart and I like
-          shipping polished products.
+          , specialising in AI and Data Science. My research on drone swarms won a Best
+          Paper award.
+        </p>
+        <p>I was born in Dindigul. I live in Pondicherry.</p>
+        <p>
+          I believe software should feel simple, even when it isn&apos;t. That&apos;s the
+          part I care about most.
         </p>
         <p>
           You can find me on{" "}
@@ -129,14 +138,14 @@ export default function Home() {
         <StackList />
         <div className="mt-6 space-y-4">
           <p>
-            I don&apos;t care too much about the stack. I like understanding how things
-            work and shipping them.
+            Tools change. Taste doesn&apos;t. I pick whatever ships the best product, and I
+            learn whatever it takes to understand it all the way down.
           </p>
           <p>
-            I&apos;m occasionally available for freelance work. If you have something
-            interesting in mind, I&apos;d love to{" "}
+            I take on a few projects a year. If you&apos;re building something that
+            matters,{" "}
             <Link href="/contact" className="link">
-              hear about it
+              let&apos;s talk
             </Link>
             .
           </p>
