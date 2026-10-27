@@ -31,6 +31,9 @@ function World({ touch }: { touch: boolean }) {
   const coordsRef = useRef<HTMLSpanElement>(null);
   const [phase, setPhase] = useState<Phase>("loading");
   const [near, setNear] = useState<Station | null>(null);
+  const healthRef = useRef<HTMLSpanElement>(null);
+  const [hits, setHits] = useState(0);
+  const [knockedOut, setKnockedOut] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -63,6 +66,16 @@ function World({ touch }: { touch: boolean }) {
                 const f = (n: number) => `${n < 0 ? "-" : "+"}${String(Math.abs(Math.round(n))).padStart(3, "0")}`;
                 if (coordsRef.current) coordsRef.current.textContent = `X ${f(x)}  Y ${f(y)}  Z ${f(z)}`;
               },
+              // the bar is written directly; only a hit re-renders, to replay the red flash
+              onHealth: (health, hit) => {
+                const bar = healthRef.current;
+                if (bar) {
+                  bar.style.width = `${health}%`;
+                  bar.style.background = health > 60 ? "#e5e7eb" : health > 30 ? "#f59e0b" : "#ef4444";
+                }
+                if (hit) setHits((n) => n + 1);
+              },
+              onKnockout: setKnockedOut,
             });
             setPhase("ready");
           } catch {
@@ -100,8 +113,16 @@ function World({ touch }: { touch: boolean }) {
           <Link href="/" className="pg-chip hover:bg-white/15">
             ← Exit
           </Link>
-          <span className="hidden text-white/60 sm:inline">Gokulakrishnan / Playground</span>
+          <span className="hidden text-white/60 lg:inline">Gokulakrishnan / Playground</span>
         </div>
+        {phase === "playing" && (
+          <div className="absolute top-4 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5 max-sm:top-16 sm:top-6">
+            <span className="text-white/60">Health</span>
+            <span className="block h-1.5 w-36 overflow-hidden bg-white/15 sm:w-48">
+              <span ref={healthRef} className="block h-full w-full bg-[#e5e7eb] transition-[width] duration-300" />
+            </span>
+          </div>
+        )}
         {phase === "playing" && (
           <span ref={coordsRef} className="pg-chip tabular-nums text-white/70">
             X +000  Y +000  Z +084
@@ -190,6 +211,15 @@ function World({ touch }: { touch: boolean }) {
             {!touch && <kbd className="opacity-50">E</kbd>}
             Open {near.external ? "↗" : "→"}
           </button>
+        </div>
+      )}
+
+      {/* hit by a car */}
+      {hits > 0 && <div key={hits} className="pg-hurt pointer-events-none absolute inset-0" aria-hidden />}
+      {knockedOut && (
+        <div className="pg-ko pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[#3a0006]/45 text-center">
+          <p className="text-[clamp(1.25rem,5vw,2.25rem)] font-semibold tracking-[0.14em]">Wasted</p>
+          <p className="mt-3 text-white/75 normal-case tracking-[0.04em]">You got hit by a car. Look both ways. Respawning…</p>
         </div>
       )}
 

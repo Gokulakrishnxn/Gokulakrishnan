@@ -15,6 +15,8 @@ type Options = {
   onNear: (station: Station | null) => void;
   onOpen: (station: Station) => void;
   onCoords?: (x: number, y: number, z: number) => void;
+  onHealth?: (health: number, hit: boolean) => void;
+  onKnockout?: (down: boolean) => void;
 };
 
 export type Playground = {
@@ -351,6 +353,21 @@ function makeCar(color: string) {
   return car;
 }
 
+function splatTexture(seed: number) {
+  const r = rng(seed);
+  return canvasTexture(128, 128, (ctx) => {
+    for (let i = 0; i < 14; i++) {
+      const a = r() * Math.PI * 2;
+      const d = i === 0 ? 0 : 10 + r() * 42;
+      ctx.fillStyle = r() < 0.5 ? "#7a0a10" : "#a3121b";
+      ctx.globalAlpha = 0.75 + r() * 0.25;
+      ctx.beginPath();
+      ctx.arc(64 + Math.cos(a) * d, 64 + Math.sin(a) * d, i === 0 ? 30 : 3 + r() * 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+}
+
 /* ---------- engine ---------- */
 
 export function createPlayground(opts: Options): Playground {
@@ -666,6 +683,67 @@ export function createPlayground(opts: Options): Playground {
   let facing = Math.PI;
   let walk = 0;
 
+  /* health: cars hurt */
+  const MAX_HEALTH = 100;
+  let health = MAX_HEALTH;
+  let lastHit = -10;
+  let downUntil = 0;
+  let down = false;
+  let fall = 0;
+  const knock = new THREE.Vector3();
+  const splatTextures = [1, 2, 3].map(splatTexture);
+  const splats: { mesh: THREE.Mesh; born: number }[] = [];
+  const dropGeo = new THREE.SphereGeometry(0.06, 6, 4);
+  const dropMat = new THREE.MeshStandardMaterial({ color: "#9b0f18", roughness: 0.3 });
+  const drops: { mesh: THREE.Mesh; v: THREE.Vector3; born: number }[] = [];
+
+  const bleed = (x: number, z: number, size: number) => {
+    const mat = new THREE.MeshBasicMaterial({
+      map: splatTextures[splats.length % splatTextures.length],
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+    });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
+    mesh.rotation.set(-Math.PI / 2, 0, Math.random() * Math.PI * 2);
+    mesh.position.set(x, 0.07, z);
+    scene.add(mesh);
+    splats.push({ mesh, born: elapsed });
+    if (splats.length > 30) {
+      const old = splats.shift()!;
+      scene.remove(old.mesh);
+      old.mesh.geometry.dispose();
+      (old.mesh.material as THREE.Material).dispose();
+    }
+  };
+
+  const hurt = (car: { mesh: THREE.Group; axis: "x" | "z"; dir: number }) => {
+    lastHit = elapsed;
+    health = Math.max(0, health - 34);
+    const travel = car.axis === "x" ? new THREE.Vector3(car.dir, 0, 0) : new THREE.Vector3(0, 0, car.dir);
+    const away = new THREE.Vector3(pos.x - car.mesh.position.x, 0, pos.z - car.mesh.position.z);
+    away.addScaledVector(travel, -away.dot(travel)).normalize();
+    knock.copy(travel).multiplyScalar(13).addScaledVector(away, 6);
+    vy = 6.5;
+    grounded = false;
+    bleed(pos.x, pos.z, 2.2);
+    if (!reducedMotion)
+      for (let i = 0; i < 22; i++) {
+        const mesh = new THREE.Mesh(dropGeo, dropMat);
+        mesh.position.set(pos.x, 1.2, pos.z);
+        const v = new THREE.Vector3((Math.random() - 0.5) * 6, 2 + Math.random() * 5, (Math.random() - 0.5) * 6).addScaledVector(travel, 4);
+        scene.add(mesh);
+        drops.push({ mesh, v, born: elapsed });
+      }
+    opts.onHealth?.(health, true);
+    if (health <= 0) {
+      down = true;
+      downUntil = elapsed + 2.6;
+      opts.onKnockout?.(true);
+    }
+  };
+
   /* camera rig */
   let yaw = 0;
   let pitch = 0.28;
@@ -779,8 +857,9 @@ export function createPlayground(opts: Options): Playground {
     elapsed += dt;
 
     if (playing) {
-      const ix = (keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0) - (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0) + input.moveX;
-      const iz = (keys.has("KeyS") || keys.has("ArrowDown") ? 1 : 0) - (keys.has("KeyW") || keys.has("ArrowUp") ? 1 : 0) + input.moveZ;
+      const ctl = down ? 0 : 1;
+      const ix = ctl * ((keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0) - (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0) + input.moveX);
+      const iz = ctl * ((keys.has("KeyS") || keys.has("ArrowDown") ? 1 : 0) - (keys.has("KeyW") || keys.has("ArrowUp") ? 1 : 0) + input.moveZ);
       move.set(Math.cos(yaw) * ix + Math.sin(yaw) * iz, 0, -Math.sin(yaw) * ix + Math.cos(yaw) * iz);
       const amount = Math.min(1, move.length());
       if (amount > 0.05) move.normalize();
@@ -792,7 +871,18 @@ export function createPlayground(opts: Options): Playground {
       const nz = pos.z + move.z * speed * amount * dt;
       if (!hits(pos.x, nz, pos.y)) pos.z = nz;
 
-      if ((keys.has("Space") || input.jump) && grounded) {
+      // knocked back by a car
+      if (knock.lengthSq() > 0.01) {
+        const kx = pos.x + knock.x * dt;
+        if (!hits(kx, pos.z, pos.y)) pos.x = kx;
+        else knock.x = 0;
+        const kz = pos.z + knock.z * dt;
+        if (!hits(pos.x, kz, pos.y)) pos.z = kz;
+        else knock.z = 0;
+        knock.multiplyScalar(Math.exp(-4 * dt));
+      }
+
+      if (!down && (keys.has("Space") || input.jump) && grounded) {
         vy = 7.5;
         grounded = false;
       }
@@ -816,6 +906,35 @@ export function createPlayground(opts: Options): Playground {
       player.legL.rotation.x += (-swing - player.legL.rotation.x) * ease;
       player.legR.rotation.x += (swing - player.legR.rotation.x) * ease;
 
+      // cars: a hit costs a third of your health
+      if (!down && elapsed - lastHit > 1.2 && pos.y < 1.3) {
+        for (const c of cars) {
+          const dx = pos.x - c.mesh.position.x;
+          const dz = pos.z - c.mesh.position.z;
+          const along = c.axis === "x" ? dx : dz;
+          const across = c.axis === "x" ? dz : dx;
+          if (Math.abs(along) < 2.1 + R && Math.abs(across) < 0.95 + R) {
+            hurt(c);
+            break;
+          }
+        }
+      }
+      if (down && elapsed > downUntil) {
+        down = false;
+        health = MAX_HEALTH;
+        pos.copy(SPAWN);
+        knock.set(0, 0, 0);
+        facing = Math.PI;
+        yaw = 0;
+        opts.onKnockout?.(false);
+        opts.onHealth?.(health, false);
+      } else if (!down && health < MAX_HEALTH && elapsed - lastHit > 4) {
+        health = Math.min(MAX_HEALTH, health + 8 * dt);
+        opts.onHealth?.(health, false);
+      }
+      // drip while hurt
+      if (!down && health < 50 && Math.random() < dt * (health < 34 ? 2.5 : 1)) bleed(pos.x, pos.z, 0.5 + Math.random() * 0.4);
+
       let best: Station | null = null;
       let bestD = 4.2;
       for (const p of posters) {
@@ -837,6 +956,24 @@ export function createPlayground(opts: Options): Playground {
 
     player.group.position.copy(pos);
     player.group.rotation.y = facing;
+    fall += ((down ? 1 : 0) - fall) * Math.min(1, dt * 8);
+    player.group.rotation.x = -fall * Math.PI * 0.48;
+    player.group.position.y += fall * 0.25;
+
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i];
+      d.v.y -= 22 * dt;
+      d.mesh.position.addScaledVector(d.v, dt);
+      if (d.mesh.position.y < 0.06) {
+        if (Math.random() < 0.25) bleed(d.mesh.position.x, d.mesh.position.z, 0.35 + Math.random() * 0.4);
+        scene.remove(d.mesh);
+        drops.splice(i, 1);
+      }
+    }
+    for (const sp of splats) {
+      const age = elapsed - sp.born;
+      (sp.mesh.material as THREE.MeshBasicMaterial).opacity = age < 14 ? 1 : Math.max(0, 1 - (age - 14) / 4);
+    }
     moonLight.position.set(pos.x - 40, 80, pos.z - 60);
     moonLight.target.position.set(pos.x, 0, pos.z);
 
