@@ -3,7 +3,7 @@ import { posts } from "@/content/posts";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/works", "/blog", "/resume", "/contact", "/privacy", "/playground"].map((path) => ({
+  const pages = ["", "/works", "/blog", "/resume", "/contact", "/privacy"].map((path) => ({
     url: `${site.url}${path}`,
     lastModified: site.updated,
   }));

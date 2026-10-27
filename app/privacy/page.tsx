@@ -35,10 +35,6 @@ export default function PrivacyPage() {
           your browser. Emoji images are loaded from Emojipedia&apos;s CDN.
         </p>
         <p>
-          In the Playground, the music zone loads Spotify&apos;s player only when you walk into
-          it. What you play there is between you and Spotify.
-        </p>
-        <p>
           If you use the contact form, what you write is stored so I can reply, and is never
           shared or used for anything else.
         </p>

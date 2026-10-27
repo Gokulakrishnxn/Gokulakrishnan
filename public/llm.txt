@@ -30,7 +30,6 @@
 - Works: https://gokulakrishnan.dev/works
 - Blog: https://gokulakrishnan.dev/blog
 - Resume: https://gokulakrishnan.dev/resume
-- Playground: https://gokulakrishnan.dev/playground
 
 ## Contact
 - Contact: https://gokulakrishnan.dev/contact
