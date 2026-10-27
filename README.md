@@ -10,7 +10,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 - **Works**: banner cards for each project, with GitHub and website icons, plus a detail page with its role, status, stack and links.
 - **Blog**: MDX posts with a filterable grid, a reading-progress bar and a paper-plane table of contents. The table of contents is a sidebar on desktop and a floating pill on phones. Posts also have emoji reactions with counts and a copy-link button.
 - **Resume**: the résumé as a page, with View PDF and Download PDF buttons. It prints cleanly.
-- **Playground**: a three.js night city. A boulevard of lit posters, one per project, each saying why it matters, leads to a plaza with my name on an LED wall. Walk with WASD or a touch joystick, and press E at a poster to open it.
+- **Playground**: a three.js night city. A boulevard of lit posters, one per project, each saying why it matters, leads to a plaza with my name on an LED wall. People walk the streets, and cars hurt. Walk with WASD or a touch joystick, and press E at a poster to open it.
 - **Contact**: a short project-brief form. If no inbox is set up, it opens the visitor's mail app instead.
 - **Small details**:
   - The GK logo animates in a loop in the nav and the browser-tab icon.

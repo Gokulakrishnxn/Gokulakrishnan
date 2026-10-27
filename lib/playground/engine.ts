@@ -281,13 +281,17 @@ function planCity() {
 
 /* ---------- people and cars ---------- */
 
-function makePlayer(tag: THREE.Texture) {
+type Look = { skin: string; top: string; pants: string; shoes: string; hair: string };
+
+const ME: Look = { skin: "#c68e63", top: "#24325a", pants: "#262a33", shoes: "#eceef2", hair: "#16110d" };
+
+function makePerson(look: Look, tag?: THREE.Texture) {
   const std = (color: string, roughness = 0.7) => new THREE.MeshStandardMaterial({ color, roughness });
-  const skin = std("#c68e63", 0.6);
-  const hoodie = std("#24325a", 0.8);
-  const pants = std("#262a33", 0.85);
-  const shoes = std("#eceef2", 0.5);
-  const hair = std("#16110d", 0.9);
+  const skin = std(look.skin, 0.6);
+  const hoodie = std(look.top, 0.8);
+  const pants = std(look.pants, 0.85);
+  const shoes = std(look.shoes, 0.5);
+  const hair = std(look.hair, 0.9);
 
   const group = new THREE.Group();
   const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.42, 6, 16), hoodie);
@@ -328,10 +332,12 @@ function makePlayer(tag: THREE.Texture) {
     if (o instanceof THREE.Mesh) o.castShadow = true;
   });
 
-  const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: tag, depthWrite: false }));
-  label.scale.set(1.9, 0.3, 1);
-  label.position.y = 2.45;
-  group.add(label);
+  if (tag) {
+    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: tag, depthWrite: false }));
+    label.scale.set(1.9, 0.3, 1);
+    label.position.y = 2.45;
+    group.add(label);
+  }
   group.scale.setScalar(0.92);
   return { group, armL, armR, legL, legR };
 }
@@ -675,7 +681,7 @@ export function createPlayground(opts: Options): Playground {
   }
 
   /* player */
-  const player = makePlayer(nameTag());
+  const player = makePerson(ME, nameTag());
   scene.add(player.group);
   const pos = SPAWN.clone();
   let vy = 0;
@@ -741,6 +747,91 @@ export function createPlayground(opts: Options): Playground {
       down = true;
       downUntil = elapsed + 2.6;
       opts.onKnockout?.(true);
+    }
+  };
+
+  /* people walking around the city */
+  const skins = ["#f1c7a5", "#d9a07a", "#b9794f", "#8d5a3b", "#5e3b28", "#e8b48f"];
+  const tops = ["#b33a3a", "#e0e2e8", "#2f6b4f", "#d4a017", "#1f1f24", "#6a4c9c", "#3b6fb6", "#c76a2b", "#8a8f99", "#e86f9c"];
+  const bottoms = ["#262a33", "#3d4f6e", "#5a4a3a", "#1b1d22", "#7b7f88", "#2e3f2e"];
+  const hairs = ["#16110d", "#3b2414", "#6b4423", "#c9a26b", "#8a8a8a", "#0d0d0d"];
+  type Walker = {
+    body: ReturnType<typeof makePerson>;
+    a: THREE.Vector3;
+    b: THREE.Vector3;
+    t: number;
+    dir: number;
+    speed: number;
+    rest: number;
+    stride: number;
+  };
+  // straight paths they pace up and down: boulevard lanes, sidewalks and the plaza
+  const paths: [number, number, number, number][] = [];
+  const segs: [number, number][] = [
+    [104, 49],
+    [31, 9],
+    [-9, -31],
+    [-49, -96],
+  ];
+  for (const [z0, z1] of segs) for (const x of [-4.5, -1.8, 1.8, 4.5]) paths.push([x, z0, x, z1]);
+  for (const c of CROSS_Z)
+    for (const side of [-1, 1]) {
+      const z = c + side * (ROAD + 1.6);
+      paths.push([19, z, 52, z], [-19, z, -52, z], [68, z, 102, z], [-68, z, -102, z]);
+    }
+  paths.push([-28, -52, 28, -52], [-20, -90, 20, -90], [-30, -58, -30, -96], [30, -58, 30, -96]);
+
+  const pr = rng(77);
+  const pick = <T,>(list: T[]) => list[Math.floor(pr() * list.length)];
+  const walkers: Walker[] = [];
+  for (let i = 0; i < (lowPower ? 18 : 36); i++) {
+    const [ax, az, bx, bz] = paths[i % paths.length];
+    const body = makePerson({ skin: pick(skins), top: pick(tops), pants: pick(bottoms), shoes: pick(["#eceef2", "#1b1b1f", "#7a5236"]), hair: pick(hairs) });
+    body.group.scale.setScalar(0.84 + pr() * 0.12);
+    if (lowPower) body.group.traverse((o) => (o.castShadow = false));
+    scene.add(body.group);
+    walkers.push({
+      body,
+      a: new THREE.Vector3(ax, 0, az),
+      b: new THREE.Vector3(bx, 0, bz),
+      t: pr(),
+      dir: pr() < 0.5 ? 1 : -1,
+      speed: 1.1 + pr() * 0.7,
+      rest: 0,
+      stride: pr() * 10,
+    });
+  }
+  const step = new THREE.Vector3();
+  const updateWalkers = (dt: number) => {
+    for (const w of walkers) {
+      const length = w.a.distanceTo(w.b);
+      const here = step.lerpVectors(w.a, w.b, w.t);
+      const blocked = Math.hypot(here.x - pos.x, here.z - pos.z) < 1.3;
+      let moving = false;
+      if (w.rest > 0) w.rest -= dt;
+      else if (!blocked) {
+        w.t += (w.dir * w.speed * dt) / length;
+        moving = true;
+        if (w.t > 1 || w.t < 0) {
+          // turn around at the end, sometimes after a short pause
+          w.t = Math.min(1, Math.max(0, w.t));
+          w.dir *= -1;
+          if (pr() < 0.5) w.rest = 1 + pr() * 3;
+        } else if (pr() < dt * 0.04) w.rest = 1.5 + pr() * 3;
+      }
+      const g = w.body.group;
+      g.position.copy(step.lerpVectors(w.a, w.b, w.t));
+      const heading = Math.atan2((w.b.x - w.a.x) * w.dir, (w.b.z - w.a.z) * w.dir);
+      let diff = heading - g.rotation.y;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      g.rotation.y += diff * Math.min(1, dt * 6);
+      if (moving) w.stride += dt * w.speed * 5.2;
+      const swing = moving ? Math.sin(w.stride) * 0.55 : 0;
+      const ease = Math.min(1, dt * 10);
+      w.body.armL.rotation.x += (swing - w.body.armL.rotation.x) * ease;
+      w.body.armR.rotation.x += (-swing - w.body.armR.rotation.x) * ease;
+      w.body.legL.rotation.x += (-swing - w.body.legL.rotation.x) * ease;
+      w.body.legR.rotation.x += (swing - w.body.legR.rotation.x) * ease;
     }
   };
 
@@ -996,6 +1087,8 @@ export function createPlayground(opts: Options): Playground {
     }
     camera.position.copy(camPos);
     camera.lookAt(camLook);
+
+    updateWalkers(reducedMotion ? 0 : dt);
 
     if (!reducedMotion) {
       for (const c of cars) {
