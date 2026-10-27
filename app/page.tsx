@@ -97,7 +97,6 @@ export default function Home() {
           , specialising in AI and Data Science. My research on drone swarms won a Best
           Paper award.
         </p>
-        <p>I was born in Dindigul. I live in Pondicherry.</p>
         <p>
           I believe software should feel simple, even when it isn&apos;t. That&apos;s the
           part I care about most.
