@@ -90,7 +90,7 @@ function World({ touch }: { touch: boolean }) {
       <canvas
         ref={canvasRef}
         tabIndex={-1}
-        aria-label="A 3D voxel world with my name in ice blocks and a beacon for each thing I've built"
+        aria-label="A 3D night city with a poster for each thing I've built and my name on an LED wall"
         className="absolute inset-0 size-full touch-none outline-none"
       />
 
@@ -104,7 +104,7 @@ function World({ touch }: { touch: boolean }) {
         </div>
         {phase === "playing" && (
           <span ref={coordsRef} className="pg-chip tabular-nums text-white/70">
-            X +000  Y +004  Z +010
+            X +000  Y +000  Z +084
           </span>
         )}
       </div>
@@ -117,7 +117,7 @@ function World({ touch }: { touch: boolean }) {
             Gokulakrishnan
           </h1>
           <p className="mt-5 max-w-sm text-[12px] leading-relaxed tracking-[0.04em] text-white/70 normal-case">
-            A small world of things I build. Walk up to a beacon to open it.
+            A small city of things I build. Every poster says why it matters. Walk up to one to open it.
           </p>
           {phase === "error" ? (
             <p className="mt-8 text-white/70 normal-case">
@@ -130,7 +130,7 @@ function World({ touch }: { touch: boolean }) {
               disabled={phase !== "ready"}
               className="pg-enter mt-9 inline-flex h-11 items-center gap-3 border border-white/30 px-6 transition-colors duration-150 hover:bg-white hover:text-black disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-white"
             >
-              {phase === "ready" ? "Enter world" : "Building world…"}
+              {phase === "ready" ? "Enter the city" : "Building the city…"}
             </button>
           )}
           <nav aria-label="Everything in the playground" className={phase === "error" ? "mt-6" : "sr-only"}>
@@ -173,12 +173,14 @@ function World({ touch }: { touch: boolean }) {
       {phase === "playing" && near && (
         <div
           key={near.id}
-          className="pg-card absolute bottom-6 left-1/2 flex w-[min(22rem,calc(100%-2rem))] -translate-x-1/2 items-center gap-4 border border-white/15 bg-black/55 p-4 backdrop-blur-md max-sm:bottom-40"
+          className="pg-card absolute bottom-6 left-1/2 flex w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 items-center gap-4 border border-white/15 bg-black/55 p-4 backdrop-blur-md max-sm:bottom-40"
         >
-          <span className="size-2.5 shrink-0" style={{ background: near.color, boxShadow: `0 0 12px ${near.color}` }} />
+          <span className="mt-1 size-2.5 shrink-0 self-start" style={{ background: near.color, boxShadow: `0 0 12px ${near.color}` }} />
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-semibold">{near.title}</p>
-            <p className="mt-0.5 truncate text-white/60 normal-case tracking-normal">{near.note}</p>
+            <p className="text-[12px] font-semibold">
+              {near.title} <span className="font-normal text-white/50">· {near.note}</span>
+            </p>
+            <p className="mt-1.5 line-clamp-3 font-sans text-[12px] leading-snug text-white/70 normal-case tracking-normal">{near.why}</p>
           </div>
           <button
             type="button"
