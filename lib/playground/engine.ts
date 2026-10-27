@@ -216,16 +216,16 @@ function nameWallTexture() {
 }
 
 function nameTag() {
-  return canvasTexture(512, 80, (ctx) => {
+  return canvasTexture(240, 80, (ctx) => {
     ctx.fillStyle = "rgba(0,0,0,0.5)";
     ctx.beginPath();
-    ctx.roundRect(0, 0, 512, 80, 40);
+    ctx.roundRect(0, 0, 240, 80, 40);
     ctx.fill();
     ctx.fillStyle = "#fff";
     ctx.font = `600 40px ${FONT}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("Gokulakrishnan", 256, 42);
+    ctx.fillText("Gokul", 120, 42);
   });
 }
 
@@ -334,7 +334,7 @@ function makePerson(look: Look, tag?: THREE.Texture) {
 
   if (tag) {
     const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: tag, depthWrite: false }));
-    label.scale.set(1.9, 0.3, 1);
+    label.scale.set(0.9, 0.3, 1);
     label.position.y = 2.45;
     group.add(label);
   }
