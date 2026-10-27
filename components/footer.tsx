@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Gamepad2 } from "lucide-react";
 import { FooterPet } from "@/components/footer-pet";
 import { LocalTime } from "@/components/local-time";
 import { SoundToggle } from "@/components/sound-toggle";
@@ -35,6 +36,17 @@ export function Footer() {
             </Link>
           ))}
           <span className="flex items-center gap-1">
+            <Link
+              href="/playground"
+              aria-label="Playground"
+              title="Playground"
+              className="group inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:text-foreground"
+            >
+              <Gamepad2
+                className="size-4 transition-transform duration-200 ease-[cubic-bezier(.175,.885,.32,1.1)] motion-safe:group-hover:-rotate-12 motion-safe:group-hover:scale-110"
+                strokeWidth={1.75}
+              />
+            </Link>
             <SoundToggle />
             <ThemeToggle />
           </span>
