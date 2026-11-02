@@ -26,6 +26,8 @@ export default function Home() {
             width={52}
             height={52}
             className="size-[52px] rounded-full object-cover ring-1 ring-black/5 dark:ring-white/10"
+            // the source is already a small 400px JPEG; resizing it again at quality 75 made it soft
+            unoptimized
             priority
           />
           <div className="leading-tight">
