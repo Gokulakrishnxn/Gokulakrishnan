@@ -34,7 +34,7 @@ export const experience: Experience[] = [
   },
   {
     org: "Hindustan Institute of Technology and Science",
-    role: "B.Tech, CSE (AI & Data Science)",
+    role: "B.Tech, CSE (AI & Data Science) Student",
     mark: "hits",
     href: "https://www.hindustanuniv.ac.in",
     start: "2022",
