@@ -17,12 +17,14 @@ const PAGES = new Set([
 // a new key per reset date, so moving site.viewsSince starts every counter at 0
 const key = (path: string) => `views:${site.viewsSince}:page:${path}`;
 
+// `source` says where the number came from, so a missing Umami key is easy to spot
 async function views(path: string, hit: boolean) {
   // Umami is the source of truth when its API key is set (it records the visit itself)
   const umami = await getUmamiPageviews(path);
-  if (umami !== null) return umami;
-  if (!redis) return 0;
-  return hit ? redis.incr(key(path)) : ((await redis.get<number>(key(path))) ?? 0);
+  if (umami !== null) return { views: umami, source: "umami" };
+  if (!redis) return { views: 0, source: "none" };
+  const count = hit ? await redis.incr(key(path)) : ((await redis.get<number>(key(path))) ?? 0);
+  return { views: count, source: "redis" };
 }
 
 function readPath(value: unknown) {
@@ -32,7 +34,7 @@ function readPath(value: unknown) {
 export async function GET(req: Request) {
   const path = readPath(new URL(req.url).searchParams.get("path"));
   if (!path) return Response.json({ error: "Unknown page" }, { status: 400 });
-  return Response.json({ views: await views(path, false) });
+  return Response.json(await views(path, false));
 }
 
 // POST counts a view; the client only posts once per page per browser session
@@ -40,5 +42,5 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { path?: unknown } | null;
   const path = readPath(body?.path);
   if (!path) return Response.json({ error: "Unknown page" }, { status: 400 });
-  return Response.json({ views: await views(path, true) });
+  return Response.json(await views(path, true));
 }
