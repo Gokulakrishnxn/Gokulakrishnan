@@ -5,7 +5,6 @@ import { ThemeProvider } from "next-themes";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { PreviewClamp } from "@/components/preview-clamp";
-import { ClickSound } from "@/components/click-sound";
 import { AnimatedFavicon } from "@/components/animated-favicon";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -53,7 +52,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </div>
           <PreviewClamp />
-          <ClickSound />
           <AnimatedFavicon />
           {/* Umami analytics (cookieless). Production builds only, so local dev isn't counted */}
           {process.env.NODE_ENV === "production" && (

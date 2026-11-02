@@ -6,7 +6,7 @@ export type Publication = {
   venue: string;
   place?: string;
   date: string;
-  topics: string[];
+  topics?: string[];
   award?: string;
   /** where the paper can be read */
   href?: string;
@@ -18,7 +18,6 @@ export const publications: Publication[] = [
     authors: "Gokulakrishnan S",
     venue: "IEEE International Conference",
     date: "Mar 2026",
-    topics: ["LLM routing", "Serverless", "Edge"],
   },
   {
     title: "Privacy-Preserving Federated Learning Framework for Decentralized Drone Swarm Exploration",

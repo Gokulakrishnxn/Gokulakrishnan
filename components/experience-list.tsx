@@ -5,7 +5,6 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { HindustanLogo } from "@/components/hindustan-logo";
 import { BnryLogo, QuarixLogo } from "@/components/icons";
 import { experience } from "@/content/experience";
-import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 // Timeline of roles; each row expands to its details (transitions.dev "Accordion")
@@ -44,10 +43,7 @@ export function ExperienceList() {
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => {
-                  playSound(isOpen ? "close" : "open", { emphasis: "subtle" });
-                  setOpen(isOpen ? null : item.org);
-                }}
+                onClick={() => setOpen(isOpen ? null : item.org)}
                 className="group -mx-2 flex w-[calc(100%+1rem)] items-start gap-3 rounded-lg px-2 py-2.5 text-left transition-colors duration-150 hover:bg-muted/70"
               >
                 <span className="min-w-0 flex-1">

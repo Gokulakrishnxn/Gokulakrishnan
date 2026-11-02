@@ -2,7 +2,6 @@
 
 import { useId, useState } from "react";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
-import { playSound } from "@/lib/sound";
 import { decodeEmail } from "@/lib/email";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +24,6 @@ export function ContactForm() {
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setStatus("sending");
     setError("");
-    playSound("tap");
 
     try {
       const res = await fetch("/api/contact", {
@@ -49,11 +47,9 @@ export function ContactForm() {
       }
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(json.error ?? "Something went wrong.");
-      playSound("success");
       setStatus("sent");
       form.reset();
     } catch (err) {
-      playSound("error", { emphasis: "subtle" });
       setError(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
     }
@@ -120,10 +116,7 @@ export function ContactForm() {
                   key={c}
                   type="button"
                   aria-pressed={currency === c}
-                  onClick={() => {
-                    if (c !== currency) playSound("select", { emphasis: "subtle" });
-                    setCurrency(c);
-                  }}
+                  onClick={() => setCurrency(c)}
                   className={cn(
                     "rounded-md px-2.5 font-mono text-xs transition-colors duration-150",
                     currency === c ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
@@ -215,7 +208,6 @@ function Select({ name, options }: { name: string; options: string[] }) {
         name={name}
         required
         defaultValue=""
-        onChange={() => playSound("select", { emphasis: "subtle" })}
         className={cn(field, "appearance-none pr-9 invalid:text-faint")}
       >
         <option value="" disabled>

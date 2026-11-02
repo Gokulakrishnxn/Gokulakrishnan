@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { GitHubIcon, GKLogo } from "@/components/icons";
-import { playSound } from "@/lib/sound";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -88,7 +87,6 @@ function MobileMenu({ pathname, isActive }: { pathname: string; isActive: (href:
   }, [open]);
 
   const toggle = () => {
-    playSound(open ? "close" : "open", { emphasis: "subtle" });
     setOpen(!open);
   };
 

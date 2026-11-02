@@ -5,7 +5,6 @@ import Image from "next/image";
 import { AnimatedNumber } from "@/components/animated-number";
 import { EmojiReaction } from "@/components/ui/emoji-reaction";
 import { REACTION_EMOJI, REACTIONS, type ReactionCounts, type ReactionName, isReaction } from "@/lib/reactions";
-import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 const emojiSrc = (name: ReactionName) => `${REACTION_EMOJI.baseUrl}${REACTION_EMOJI.emojis[name]}`;
@@ -40,7 +39,6 @@ export function PostReactions({ slug }: { slug: string }) {
     (next: ReactionName | null) => {
       const previous = mineRef.current;
       if (previous === next) return;
-      playSound("toggle", { direction: next ? "forward" : "back" });
       // optimistic, then reconcile with the server's totals
       setCounts((prev) => {
         const updated = { ...prev };
@@ -70,7 +68,7 @@ export function PostReactions({ slug }: { slug: string }) {
   const shown = REACTIONS.filter((name) => (counts[name] ?? 0) > 0);
 
   return (
-    <div className="space-y-2.5" data-no-tap>
+    <div className="space-y-2.5">
       <div className="flex flex-wrap items-center gap-2">
         <EmojiReaction
           emojis={[...REACTIONS]}

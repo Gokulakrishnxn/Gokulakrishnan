@@ -39,7 +39,7 @@ export default function PrivacyPage() {
           shared or used for anything else.
         </p>
         <p>
-          Your theme and sound choices are saved in your browser&apos;s local storage and never
+          Your theme choice is saved in your browser&apos;s local storage and never
           leave your device.
         </p>
         <p>

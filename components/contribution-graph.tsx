@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatedNumber } from "@/components/animated-number";
-import { playSound } from "@/lib/sound";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -170,7 +169,6 @@ export function ContributionGraph() {
               aria-pressed={r.key === range.key}
               onClick={() => {
                 if (r.key === range.key) return;
-                playSound("select", { emphasis: "subtle" });
                 setRange(r);
               }}
               className={cn("heat-tab", r.key === range.key && "is-on")}

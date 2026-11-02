@@ -14,7 +14,6 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 - **Small details**:
   - The GK logo animates in a loop in the nav and the browser-tab icon.
   - A bunny beside the clock in the footer sleeps at night in Pondicherry and blinks during the day.
-  - There are soft interface sounds, with a toggle in the footer.
   - A blue verified tick sits next to the name.
   - Each page has a view count with an eye icon.
 - **Responsive**: tested from 280px to 1440px. Phones get a menu button, and every tap target is at least 32px. Every animation respects reduced motion.
@@ -27,7 +26,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 | Styling | `tailwindcss` v4, `tw-animate-css`, `next-themes`, `next/font` (Inter, Newsreader). Type uses San Francisco on Apple devices. |
 | Content | `@next/mdx`, `@mdx-js/loader`, `@mdx-js/react`, `rehype-slug`, `github-slugger` |
 | Components | `shadcn` CLI and `cn`, rare-ui `rail-toc` and `emoji-reaction` |
-| Motion and sound | `motion`, [transitions.dev](https://transitions.dev) CSS snippets, `cuelume` |
+| Motion | `motion`, [transitions.dev](https://transitions.dev) CSS snippets |
 | Icons and logos | `lucide-react`, `simple-icons`, `react-apple-emojis`, hand-drawn SVG marks in `components/icons.tsx` |
 | Data | `@upstash/redis`, [Umami](https://umami.is) analytics, the GitHub contributions API, Resend for contact emails (optional) |
 
@@ -100,7 +99,7 @@ components/          UI: nav, footer, ⌘K menu, lists, logos, animations
   ui/                rare-ui components (rail-toc, emoji-reaction)
   blog-grid/         the filterable blog grid
 content/             site content as data, and MDX posts in content/blog
-lib/                 site config, Redis, Umami, sound, GK logo animation
+lib/                 site config, Redis, Umami, GK logo animation
 public/              images, logos, blog covers, résumé PDF, llm.txt
 ```
 

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ChevronUp, ListTree } from "lucide-react";
 import { RailToc, type RailTocItem } from "@/components/ui/rail-toc";
-import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 type SideRailProps = { items: RailTocItem[]; title: string; offset?: number };
@@ -71,7 +70,6 @@ function MobileRail({ items, title, offset }: Required<SideRailProps>) {
   }, [open]);
 
   const toggle = () => {
-    playSound(open ? "close" : "open", { emphasis: "subtle" });
     setOpen(!open);
   };
 
