@@ -359,6 +359,20 @@
   }
 }
 
+/* transitions.dev "Accordion": grid rows tween 0fr → 1fr */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms var(--ease-smooth-out),
+    opacity 200ms ease;
+}
+.accordion-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
 /* GitHub heatmap */
 .heat-cells {
   position: relative;
@@ -711,6 +725,7 @@
   .work-card .banner-media,
   .work-card-cta,
   .rail-sheet,
+  .accordion-panel,
   .link-ico {
     transition: none !important;
   }

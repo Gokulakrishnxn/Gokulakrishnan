@@ -1,42 +1,83 @@
+"use client";
+
+import { useId, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { HindustanLogo } from "@/components/hindustan-logo";
 import { BnryLogo, QuarixLogo } from "@/components/icons";
 import { experience } from "@/content/experience";
+import { cn } from "@/lib/utils";
 
-// A plain list: the place and role on the left, the years on the right, what it was below
+// A plain list: the place and role on the left, the years on the right.
+// Each row opens and closes its details (transitions.dev "Accordion"); the first starts open.
 export function ExperienceList() {
+  const [open, setOpen] = useState<string | null>(experience[0]?.org ?? null);
+  const baseId = useId();
+
   return (
-    <ol className="space-y-7">
-      {experience.map((item) => {
+    <ol className="space-y-3">
+      {experience.map((item, i) => {
         const current = item.end === "Present";
+        const isOpen = open === item.org;
+        const panelId = `${baseId}-${i}`;
+
         return (
           <li key={item.org}>
-            <div className="flex items-start justify-between gap-4">
-              <p className="flex min-w-0 items-start gap-2 leading-6">
-                <span aria-hidden className="flex h-6 w-4 shrink-0 items-center justify-center text-foreground">
-                  <Mark name={item.mark} />
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              onClick={() => setOpen(isOpen ? null : item.org)}
+              className="group -mx-2 flex w-[calc(100%+1rem)] items-start justify-between gap-4 rounded-lg px-2 py-1.5 text-left transition-colors duration-150 hover:bg-muted/70"
+            >
+              <span className="min-w-0">
+                <span className="flex items-start gap-2 leading-6">
+                  <span aria-hidden className="flex h-6 w-4 shrink-0 items-center justify-center text-foreground">
+                    <Mark name={item.mark} />
+                  </span>
+                  {item.org}
                 </span>
-                {item.href ? (
-                  <a href={item.href} target="_blank" rel="noreferrer" className="link">
-                    {item.org}
-                  </a>
-                ) : (
-                  <span>{item.org}</span>
-                )}
-              </p>
-              <span className="shrink-0 font-mono text-[0.8125rem] leading-6 text-muted-foreground tabular-nums">
-                {item.start} – {current ? "Now" : item.end}
+                <span className="block pl-6 text-muted-foreground">{item.role}</span>
               </span>
-            </div>
+              <span className="flex shrink-0 items-center gap-2 leading-6">
+                <span className="font-mono text-[0.8125rem] text-muted-foreground tabular-nums">
+                  {item.start} – {current ? "Now" : item.end}
+                </span>
+                <ChevronDown
+                  aria-hidden
+                  className={cn(
+                    "size-3.5 text-faint transition-transform duration-300 ease-[var(--ease-smooth-out)] group-hover:text-muted-foreground",
+                    isOpen && "rotate-180",
+                  )}
+                />
+              </span>
+            </button>
 
-            <div className="pl-6">
-              <p className="text-muted-foreground">{item.role}</p>
-              <ul className="mt-2 list-disc space-y-1 pl-4 text-[0.8125rem] leading-relaxed text-muted-foreground marker:text-faint">
-                {item.lines.map((line) => (
-                  <li key={line} className="pl-1">
-                    {line}
-                  </li>
-                ))}
-              </ul>
+            <div
+              id={panelId}
+              role="region"
+              aria-label={`${item.org} details`}
+              className={cn("accordion-panel", isOpen && "is-open")}
+              inert={!isOpen}
+            >
+              <div className="overflow-hidden">
+                <ul className="list-disc space-y-1 pt-1 pb-2 pl-10 text-[0.8125rem] leading-relaxed text-muted-foreground marker:text-faint">
+                  {item.lines.map((line) => (
+                    <li key={line} className="pl-1">
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+                {item.href && (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mb-2 ml-6 inline-block text-[0.8125rem] text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                  >
+                    {new URL(item.href).hostname.replace(/^www\./, "")} ↗
+                  </a>
+                )}
+              </div>
             </div>
           </li>
         );
