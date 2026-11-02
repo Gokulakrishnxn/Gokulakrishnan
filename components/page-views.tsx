@@ -6,12 +6,15 @@ import { Eye } from "lucide-react";
 import { AnimatedNumber } from "@/components/animated-number";
 import { cn } from "@/lib/utils";
 
-// Views for the page you're on, with an eye icon. Counts once per page per browser session.
+// Home page views, with an eye icon. Counts once per browser session; other pages show nothing.
 export function PageViews({ className }: { className?: string }) {
   const pathname = usePathname();
   const [views, setViews] = useState<{ path: string; count: number } | null>(null);
 
+  const home = pathname === "/";
+
   useEffect(() => {
+    if (!home) return;
     let cancelled = false;
     const seenKey = `viewed:${pathname}`;
     let seen = false;
@@ -39,11 +42,13 @@ export function PageViews({ className }: { className?: string }) {
     return () => {
       cancelled = true;
     };
-  }, [pathname]);
+  }, [pathname, home]);
+
+  if (!home) return null;
 
   const count = views && views.path === pathname ? views.count : null;
 
-  const title = count === null ? "Page views" : `${count.toLocaleString("en-US")} views of this page`;
+  const title = count === null ? "Page views" : `${count.toLocaleString("en-US")} views of the home page`;
 
   return (
     <span title={title} className={cn("inline-flex items-center gap-1.5 text-muted-foreground tabular-nums", className)}>
