@@ -1,7 +1,8 @@
 export const site = {
   name: "Gokulakrishnan",
   handle: "Gokulakrishnxn",
-  url: "https://gokulakrishnan.dev",
+  // the bare domain redirects here, so canonicals and the sitemap must use www
+  url: "https://www.gokulakrishnan.dev",
   description:
     "AI Engineer at Bnry Labs and founder of Quarix. I build AI products, websites and apps, and write about how they work.",
   updated: "2026-10-28",

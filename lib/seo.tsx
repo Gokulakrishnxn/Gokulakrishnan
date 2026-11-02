@@ -89,6 +89,38 @@ export function postGraph(post: Post) {
   };
 }
 
+// the blog index: a Blog with every post, so search engines read it as a list of articles
+export function blogGraph(posts: Post[]) {
+  const url = `${site.url}/blog`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${url}#blog`,
+        name: `${site.name}'s blog`,
+        description: "Notes on building products, AI and design.",
+        url,
+        inLanguage: "en",
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": PERSON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+        blogPost: posts.map((post) => ({
+          "@type": "BlogPosting",
+          "@id": `${url}/${post.slug}#post`,
+          headline: post.title,
+          description: post.summary,
+          url: `${url}/${post.slug}`,
+          datePublished: post.date,
+          author: { "@id": PERSON_ID },
+        })),
+      },
+      person,
+      website,
+    ],
+  };
+}
+
 export function JsonLd({ data }: { data: object }) {
   return (
     <script

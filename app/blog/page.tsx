@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { alternates } from "@/lib/seo";
+import { alternates, blogGraph, JsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { Rss } from "lucide-react";
 import { posts } from "@/content/posts";
@@ -17,6 +17,7 @@ export default function BlogPage() {
 
   return (
     <div className="t-reveal">
+      <JsonLd data={blogGraph(ordered)} />
       <div className="flex items-baseline justify-between gap-4">
         <h1 className="text-[0.9375rem] font-medium">Blog</h1>
         <a href="/rss.xml" className="inline-flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground transition-colors duration-150 hover:text-foreground">

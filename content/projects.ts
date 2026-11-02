@@ -50,7 +50,7 @@ export const projects: Project[] = [
     stack: { label: "Planned", items: ["Kotlin", "Jetpack Compose", "llama.cpp", "whisper.cpp"] },
     links: [
       { kind: "github", href: "https://github.com/Gokulakrishnxn/Peteros" },
-      { kind: "website", href: "https://gokulakrishnan.dev/peteros" },
+      { kind: "website", href: "https://www.gokulakrishnan.dev/peteros" },
     ],
   },
   {

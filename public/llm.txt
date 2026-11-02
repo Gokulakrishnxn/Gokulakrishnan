@@ -23,17 +23,17 @@
 - [Quarix](https://www.quarix.one): Design and AI engineering studio.
 
 ## Writing
-- [How I designed this portfolio](https://gokulakrishnan.dev/blog/designing-this-portfolio)
-- [How I design websites using AI](https://gokulakrishnan.dev/blog/design-websites-ai)
-- [Finlio](https://gokulakrishnan.dev/blog/finlio)
-- [ARIA](https://gokulakrishnan.dev/blog/aria)
+- [How I designed this portfolio](https://www.gokulakrishnan.dev/blog/designing-this-portfolio)
+- [How I design websites using AI](https://www.gokulakrishnan.dev/blog/design-websites-ai)
+- [Finlio](https://www.gokulakrishnan.dev/blog/finlio)
+- [ARIA](https://www.gokulakrishnan.dev/blog/aria)
 
 ## Pages
-- Projects: https://gokulakrishnan.dev/projects
-- Blog: https://gokulakrishnan.dev/blog (RSS: https://gokulakrishnan.dev/rss.xml)
-- Resume: https://gokulakrishnan.dev/resume
+- Projects: https://www.gokulakrishnan.dev/projects
+- Blog: https://www.gokulakrishnan.dev/blog (RSS: https://www.gokulakrishnan.dev/rss.xml)
+- Resume: https://www.gokulakrishnan.dev/resume
 
 ## Contact
-- Contact: https://gokulakrishnan.dev/contact
+- Contact: https://www.gokulakrishnan.dev/contact
 - X: https://x.com/Gokulakrishnxn
 - GitHub: https://github.com/Gokulakrishnxn
