@@ -37,6 +37,10 @@ export default function PrivacyPage() {
           your browser. Emoji images are loaded from Emojipedia&apos;s CDN.
         </p>
         <p>
+          A post with a video shows its thumbnail from YouTube. The player itself only loads
+          when you press play, from YouTube&apos;s privacy-enhanced domain.
+        </p>
+        <p>
           If you use the contact form, what you write is stored so I can reply, and is never
           shared or used for anything else.
         </p>

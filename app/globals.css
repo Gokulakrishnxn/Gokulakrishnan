@@ -711,6 +711,11 @@
   border-radius: 0.75rem;
   border: 1px solid var(--border);
 }
+.prose-post .youtube-embed img {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
 .prose-post code {
   font-family: var(--font-mono);
   font-size: 0.85em;

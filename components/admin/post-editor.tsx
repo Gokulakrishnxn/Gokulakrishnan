@@ -168,7 +168,7 @@ export function PostEditor({ target, header: initialHeader, body: initialBody, c
       />
       <p className="mt-1.5 text-[0.75rem] text-faint">
         link sets the URL of a new post. category is one of Design, Product, AI, Life, Engineering. date is
-        YYYY-MM-DD; leave it empty for today.
+        YYYY-MM-DD; leave it empty for today. A YouTube link on its own line becomes a video.
       </p>
 
       {preview ? (
