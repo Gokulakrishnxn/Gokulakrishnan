@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { path: "", priority: 1, lastModified: site.updated },
     { path: "/blog", priority: 0.9, lastModified: latestPost },
+    { path: "/works", priority: 0.8, lastModified: site.updated },
     { path: "/resume", priority: 0.7, lastModified: site.updated },
     { path: "/contact", priority: 0.5, lastModified: site.updated },
     { path: "/privacy", priority: 0.2, lastModified: site.updated },

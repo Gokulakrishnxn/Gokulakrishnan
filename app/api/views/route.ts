@@ -6,6 +6,7 @@ import { getUmamiPageviews } from "@/lib/umami";
 // only real pages get a counter, so nobody can fill Redis with made-up keys
 const PAGES = new Set([
   "/",
+  "/works",
   "/blog",
   "/resume",
   "/contact",

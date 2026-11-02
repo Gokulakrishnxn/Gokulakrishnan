@@ -16,6 +16,12 @@
 - A Web-Based Intelligent Query Routing Framework for Heterogeneous Large Language Model Orchestration (IEEE International Conference, 2026)
 - Privacy-Preserving Federated Learning Framework for Decentralized Drone Swarm Exploration (IEEE International Conference, 2025). Best Paper Award.
 
+## Works
+- [Finlio](https://www.finlio.app): A personal finance teammate. One view of your money and a brief before the market opens.
+- [Kivo](https://github.com/Gokulakrishnxn/Kivo): On-device dictation for macOS. Rust, Tauri, MIT licensed.
+- [PeterOS](https://github.com/Gokulakrishnxn/Peteros): An open-source, chat-first Android OS concept with on-device AI. In design, Apache 2.0.
+- [Quarix](https://www.quarix.one): Design and AI engineering studio.
+
 ## Writing
 - [How I designed this portfolio](https://gokulakrishnan.dev/blog/designing-this-portfolio)
 - [How I design websites using AI](https://gokulakrishnan.dev/blog/design-websites-ai)
@@ -23,6 +29,7 @@
 - [ARIA](https://gokulakrishnan.dev/blog/aria)
 
 ## Pages
+- Works: https://gokulakrishnan.dev/works
 - Blog: https://gokulakrishnan.dev/blog (RSS: https://gokulakrishnan.dev/rss.xml)
 - Resume: https://gokulakrishnan.dev/resume
 

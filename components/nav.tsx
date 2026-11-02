@@ -9,6 +9,7 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const items = [
+  { href: "/works", label: "Works" },
   { href: "/blog", label: "Blog" },
   { href: "/resume", label: "Resume" },
 ];

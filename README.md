@@ -91,7 +91,7 @@ Add an entry to `certifications` in `content/achievements.ts`. The Certification
 ## Project structure
 
 ```
-app/                 routes: home, blog, resume, contact, privacy
+app/                 routes: home, works, blog, resume, contact, privacy
   api/               reactions, views, contact, mcp (Gemini Spark publisher)
   rss.xml/           the blog's RSS feed
 components/          UI: nav, footer, ⌘K menu, lists, logos, animations

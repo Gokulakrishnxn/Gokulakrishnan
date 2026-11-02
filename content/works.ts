@@ -1,0 +1,56 @@
+export type Work = {
+  slug: "finlio" | "kivo" | "peteros" | "quarix";
+  name: string;
+  description: string;
+  why: string;
+  status: string;
+  /** what it's built with; "Planned" when it isn't built yet */
+  stack: { label: string; items: string[] };
+  links: { kind: "github" | "website"; href: string }[];
+};
+
+// stacks come from each project's repo; PeterOS lists its proposed stack
+export const works: Work[] = [
+  {
+    slug: "finlio",
+    name: "Finlio",
+    description: "A personal finance teammate. One view of your money, and a plain-English brief before the market opens.",
+    why: "I kept opening five apps to answer one question: what do I actually have? The numbers were never missing. They were just never in the same room. I wanted something that tells me why the things I already own might move today.",
+    status: "Early access",
+    stack: { label: "Stack", items: ["Next.js", "TypeScript", "Tailwind", "Gemini", "React Native", "Expo"] },
+    links: [{ kind: "website", href: "https://www.finlio.app" }],
+  },
+  {
+    slug: "kivo",
+    name: "Kivo",
+    description: "On-device dictation for macOS. Hold a key, speak, and clean punctuated text appears at your cursor, in any app.",
+    why: "I speak at about 150 words a minute and type at 50. Dictation should have replaced the keyboard years ago, but the output needs editing and the accurate options stream your microphone to a server. I wanted clean text at my cursor, without my voice leaving my Mac.",
+    status: "Open source",
+    stack: { label: "Stack", items: ["Rust", "Tauri", "React", "TypeScript"] },
+    links: [
+      { kind: "github", href: "https://github.com/Gokulakrishnxn/Kivo" },
+      { kind: "website", href: "https://gokulakrishnxn.github.io/Kivo/" },
+    ],
+  },
+  {
+    slug: "peteros",
+    name: "PeterOS",
+    description: "An open-source, chat-first Android OS concept. Peter, a personal AI assistant, runs on the phone itself.",
+    why: "A home screen is a grid of apps asking for your attention. I wanted a calmer phone: one conversation, AI that never leaves the device, and old hardware made useful again.",
+    status: "Design stage",
+    stack: { label: "Planned", items: ["Kotlin", "Jetpack Compose", "llama.cpp", "whisper.cpp"] },
+    links: [
+      { kind: "github", href: "https://github.com/Gokulakrishnxn/Peteros" },
+      { kind: "website", href: "https://gokulakrishnan.dev/peteros" },
+    ],
+  },
+  {
+    slug: "quarix",
+    name: "Quarix",
+    description: "A small design and AI engineering studio building websites, AI agents and apps for businesses and founders.",
+    why: "My first client was a café, right after school. People kept asking, so freelance work turned into a studio. 50+ clients later, it's slowly becoming a software company.",
+    status: "Studio",
+    stack: { label: "Builds", items: ["Websites", "AI agents", "Mobile apps", "Custom software"] },
+    links: [{ kind: "website", href: "https://www.quarix.one" }],
+  },
+];
