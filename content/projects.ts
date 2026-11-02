@@ -1,6 +1,9 @@
 export type Project = {
   slug: "finlio" | "kivo" | "peteros" | "quarix";
   name: string;
+  /** the short line in the list row */
+  tagline: string;
+  year: string;
   description: string;
   why: string;
   status: string;
@@ -14,6 +17,8 @@ export const projects: Project[] = [
   {
     slug: "finlio",
     name: "Finlio",
+    tagline: "Know why your money moved.",
+    year: "2026",
     description: "A personal finance teammate. One view of your money, and a plain-English brief before the market opens.",
     why: "I kept opening five apps to answer one question: what do I actually have? The numbers were never missing. They were just never in the same room. I wanted something that tells me why the things I already own might move today.",
     status: "Early access",
@@ -23,6 +28,8 @@ export const projects: Project[] = [
   {
     slug: "kivo",
     name: "Kivo",
+    tagline: "Turns voice into clean text.",
+    year: "2026",
     description: "On-device dictation for macOS. Hold a key, speak, and clean punctuated text appears at your cursor, in any app.",
     why: "I speak at about 150 words a minute and type at 50. Dictation should have replaced the keyboard years ago, but the output needs editing and the accurate options stream your microphone to a server. I wanted clean text at my cursor, without my voice leaving my Mac.",
     status: "Open source",
@@ -35,6 +42,8 @@ export const projects: Project[] = [
   {
     slug: "peteros",
     name: "PeterOS",
+    tagline: "A quieter phone. A conversation away.",
+    year: "2026",
     description: "An open-source, chat-first Android OS concept. Peter, a personal AI assistant, runs on the phone itself.",
     why: "A home screen is a grid of apps asking for your attention. I wanted a calmer phone: one conversation, AI that never leaves the device, and old hardware made useful again.",
     status: "Design stage",
@@ -47,6 +56,8 @@ export const projects: Project[] = [
   {
     slug: "quarix",
     name: "Quarix",
+    tagline: "We design and build digital products.",
+    year: "2023",
     description: "A small design and AI engineering studio building websites, AI agents and apps for businesses and founders.",
     why: "My first client was a café, right after school. People kept asking, so freelance work turned into a studio. 50+ clients later, it's slowly becoming a software company.",
     status: "Studio",
