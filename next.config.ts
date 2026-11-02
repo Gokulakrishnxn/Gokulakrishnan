@@ -17,6 +17,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // the PeterOS docs site is its own Vercel project, served under /peteros
+  async rewrites() {
+    return [
+      { source: "/peteros", destination: "https://peteros-rust.vercel.app/peteros/" },
+      { source: "/peteros/:path*", destination: "https://peteros-rust.vercel.app/peteros/:path*" },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
