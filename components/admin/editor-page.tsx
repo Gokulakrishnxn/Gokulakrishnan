@@ -1,10 +1,11 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { PostEditor } from "@/components/admin/post-editor";
 import { adminEnabled, requireAdmin } from "@/lib/admin/auth";
 import { draftsEnabled, getDraft } from "@/lib/admin/drafts";
-import { canPublish, readPostSource, toHeader } from "@/lib/blog/publish";
+import { canPublish, explainGitHubError, readPostSource, toHeader } from "@/lib/blog/publish";
 
 type Load = { kind: "new" } | { kind: "draft"; id: string; notice?: string } | { kind: "post"; slug: string };
 
@@ -41,7 +42,20 @@ async function Editor({ load }: { load: Promise<Load> }) {
   }
 
   if (what.kind === "post") {
-    const source = canPublish() ? await readPostSource(what.slug) : null;
+    let source: Awaited<ReturnType<typeof readPostSource>> = null;
+    try {
+      source = canPublish() ? await readPostSource(what.slug) : null;
+    } catch (err) {
+      console.error(err);
+      return (
+        <p role="alert" className="text-[0.8125rem] text-red-600 dark:text-red-400">
+          {explainGitHubError(err) ?? "Couldn't read this post from GitHub."}{" "}
+          <Link href="/admin" className="link">
+            Back to posts
+          </Link>
+        </p>
+      );
+    }
     if (!source) notFound();
     const { post, body } = source;
     return (

@@ -9,6 +9,7 @@ import { isAdmin, signIn, signOut } from "@/lib/admin/auth";
 import { putDraft, removeDraft } from "@/lib/admin/drafts";
 import {
   deletePost,
+  explainGitHubError,
   imagePreviewUrl,
   parseHeader,
   PublishError,
@@ -26,9 +27,8 @@ export type Result = { error?: string; savedAt?: string };
 const SIGNED_OUT = { error: "You've been signed out. Log in again in another tab, then retry." };
 
 function problem(err: unknown): Result {
-  if (err instanceof PublishError) return { error: err.message };
-  console.error(err);
-  return { error: "Something went wrong saving to GitHub. Try again." };
+  if (!(err instanceof PublishError)) console.error(err);
+  return { error: explainGitHubError(err) ?? "Something went wrong saving to GitHub. Try again." };
 }
 
 function readFields(header: string, body: string): Fields {

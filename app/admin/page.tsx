@@ -7,7 +7,7 @@ import { AdminHeader } from "@/components/admin/admin-header";
 import { LoginForm } from "@/components/admin/login-form";
 import { adminEnabled, isAdmin } from "@/lib/admin/auth";
 import { draftsEnabled, listDrafts } from "@/lib/admin/drafts";
-import { canPublish, readPublishedPosts } from "@/lib/blog/publish";
+import { canPublish, explainGitHubError, readPublishedPosts } from "@/lib/blog/publish";
 import { formatShortDate } from "@/lib/site";
 
 const NOTICES: Record<string, string> = {
@@ -32,10 +32,21 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/admin">["searc
   if (!(await isAdmin())) return <LoginForm />;
 
   const { done, post } = await searchParams;
+  // the repo is the source of truth; the built list stands in until a token works
+  const problems: string[] = [];
   const [published, drafts] = await Promise.all([
-    // the repo is the source of truth; the built list stands in until a token is set
-    canPublish() ? readPublishedPosts() : Promise.resolve(builtPosts),
-    listDrafts(),
+    canPublish()
+      ? readPublishedPosts().catch((err) => {
+          console.error(err);
+          problems.push(explainGitHubError(err) ?? "Couldn't read the posts from GitHub.");
+          return builtPosts;
+        })
+      : builtPosts,
+    listDrafts().catch((err) => {
+      console.error(err);
+      problems.push("Couldn't read drafts from Redis.");
+      return [];
+    }),
   ]);
   const notice = typeof done === "string" ? NOTICES[done] : undefined;
 
@@ -56,6 +67,12 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/admin">["searc
           )}
         </p>
       )}
+
+      {problems.map((problem) => (
+        <p key={problem} role="alert" className="mt-6 rounded-lg bg-red-500/10 px-3 py-2 text-[0.8125rem] text-red-600 dark:text-red-400">
+          {problem}
+        </p>
+      ))}
 
       {!canPublish() && (
         <p className="mt-6 text-[0.8125rem] text-muted-foreground">

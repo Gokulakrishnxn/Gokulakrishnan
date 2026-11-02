@@ -18,6 +18,25 @@ export type Draft = { title: string; slug: string; date: string; summary: string
 
 export class PublishError extends Error {}
 
+class GitHubError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+// what to tell the owner when GitHub says no, usually a token set up the wrong way
+export function explainGitHubError(err: unknown): string | null {
+  if (err instanceof PublishError) return err.message;
+  if (!(err instanceof GitHubError)) return null;
+  if (err.status === 401) return "GitHub rejected GITHUB_TOKEN. It may be mistyped or expired; make a new one and redeploy.";
+  if (err.status === 403) return "GITHUB_TOKEN can't write to the repo. Give it Contents: Read and write.";
+  if (err.status === 404) return `GITHUB_TOKEN can't see ${REPO}. Add this repository to the token's access.`;
+  return `GitHub answered ${err.status}. Try again in a minute.`;
+}
+
 export const canPublish = () => Boolean(process.env.GITHUB_TOKEN);
 
 export function toHeader(fields: Partial<Fields>) {
@@ -138,7 +157,7 @@ async function github<T>(path: string, init?: RequestInit): Promise<T> {
   });
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
-    throw new Error(`GitHub ${init?.method ?? "GET"} ${path} failed: ${res.status} ${detail.slice(0, 200)}`);
+    throw new GitHubError(res.status, `GitHub ${init?.method ?? "GET"} ${path} failed: ${res.status} ${detail.slice(0, 200)}`);
   }
   return res.json() as Promise<T>;
 }
@@ -209,8 +228,9 @@ async function commit(message: string, files: FileChange[]) {
       method: "PATCH",
       body: JSON.stringify({ sha: created.sha, force: false }),
     });
-  } catch {
-    throw new PublishError("The blog changed while saving. Try again.");
+  } catch (err) {
+    if (err instanceof GitHubError && err.status === 422) throw new PublishError("The blog changed while saving. Try again.");
+    throw err;
   }
   return created.sha;
 }
