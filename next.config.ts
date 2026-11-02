@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   // the PeterOS docs site is its own Vercel project, served under /peteros
   async rewrites() {
     return [
-      { source: "/peteros", destination: "https://peteros-rust.vercel.app/peteros/" },
+      { source: "/peteros", destination: "https://peteros-rust.vercel.app/peteros" },
       { source: "/peteros/:path*", destination: "https://peteros-rust.vercel.app/peteros/:path*" },
     ];
   },
