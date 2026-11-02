@@ -53,6 +53,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "peteros",
+    name: "PeterOS",
+    tagline: "A quieter phone. A conversation away.",
+    description:
+      "An open-source, chat-first Android OS concept with Peter, a personal AI assistant that runs on your phone.",
+    banner: "/works/peteros.png",
+    year: "2026",
+    status: "Open source · Design stage",
+    role: "Creator",
+    tags: ["Android", "On-device AI", "Privacy", "Open source"],
+    links: [
+      { kind: "github", href: "https://github.com/Gokulakrishnxn/Peteros" },
+      { kind: "website", href: "https://peteros-rust.vercel.app" },
+    ],
+    overview: [
+      "A phone home screen is a grid of apps asking for your attention. PeterOS asks a simpler question: what if it was just a conversation? Type a request, speak to Peter, or use a short /command, and Peter opens apps, calls, drafts messages and sets alarms.",
+      "The AI stays on the phone. Wake word, speech, one small language model and voice all run locally, with no cloud fallback. Messages wait for your confirmation, the microphone is always visible, and the interface stays calm and monochrome. It's in the planning and design stage, Apache 2.0, and open to contributors.",
+    ],
+  },
+  {
     slug: "quarix",
     name: "Quarix",
     tagline: "We design and build digital products.",

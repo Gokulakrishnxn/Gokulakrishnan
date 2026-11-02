@@ -1,9 +1,10 @@
-import { FinlioLogo, KivoLogo, QuarixLogo } from "@/components/icons";
+import { FinlioLogo, KivoLogo, PeterOSLogo, QuarixLogo } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 const MARKS: Record<string, React.ComponentType<{ className?: string }>> = {
   finlio: FinlioLogo,
   kivo: KivoLogo,
+  peteros: PeterOSLogo,
   quarix: QuarixLogo,
 };
 
