@@ -65,7 +65,7 @@ export const projects: Project[] = [
     tags: ["Android", "On-device AI", "Privacy", "Open source"],
     links: [
       { kind: "github", href: "https://github.com/Gokulakrishnxn/Peteros" },
-      { kind: "website", href: "https://peteros-rust.vercel.app" },
+      { kind: "website", href: "https://gokulakrishnan.dev/peteros" },
     ],
     overview: [
       "A phone home screen is a grid of apps asking for your attention. PeterOS asks a simpler question: what if it was just a conversation? Type a request, speak to Peter, or use a short /command, and Peter opens apps, calls, drafts messages and sets alarms.",
