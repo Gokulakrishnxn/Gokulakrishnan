@@ -29,7 +29,7 @@
 
 ## Pages
 - Works: https://gokulakrishnan.dev/works
-- Blog: https://gokulakrishnan.dev/blog
+- Blog: https://gokulakrishnan.dev/blog (RSS: https://gokulakrishnan.dev/rss.xml)
 - Resume: https://gokulakrishnan.dev/resume
 
 ## Contact

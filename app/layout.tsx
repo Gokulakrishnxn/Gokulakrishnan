@@ -34,6 +34,8 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary", creator: `@${site.handle}` },
+  // lets feed readers find the blog's RSS from any page
+  alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: `${site.name}'s blog` }] } },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
