@@ -17,6 +17,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // the page was called Works; keep old links (and their search ranking) pointing at it
+  async redirects() {
+    return [
+      { source: "/works", destination: "/projects", permanent: true },
+      // only the old project pages; /works/*.png still serves the home page's preview images
+      { source: "/works/:slug(finlio|kivo|peteros|quarix)", destination: "/projects#:slug", permanent: true },
+    ];
+  },
   // the PeterOS docs site is its own Vercel project, served under /peteros
   async rewrites() {
     return [

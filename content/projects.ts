@@ -1,4 +1,4 @@
-export type Work = {
+export type Project = {
   slug: "finlio" | "kivo" | "peteros" | "quarix";
   name: string;
   description: string;
@@ -10,7 +10,7 @@ export type Work = {
 };
 
 // stacks come from each project's repo; PeterOS lists its proposed stack
-export const works: Work[] = [
+export const projects: Project[] = [
   {
     slug: "finlio",
     name: "Finlio",
