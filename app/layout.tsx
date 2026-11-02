@@ -6,6 +6,7 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { PreviewClamp } from "@/components/preview-clamp";
 import { AnimatedFavicon } from "@/components/animated-favicon";
+import { alternates } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -22,19 +23,39 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s · ${site.name}` },
+  title: { default: `${site.name} · AI Engineer`, template: `%s · ${site.name}` },
   description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  keywords: [
+    site.name,
+    "Gokul",
+    "Gokulakrishnxn",
+    "AI Engineer",
+    "Bnry Labs",
+    "Quarix",
+    "Finlio",
+    "Kivo",
+    "PeterOS",
+    "Pondicherry",
+  ],
   openGraph: {
-    title: site.name,
+    title: `${site.name} · AI Engineer`,
     description: site.description,
     url: site.url,
     siteName: site.name,
-    images: ["/gokul.jpg"],
-    type: "website",
+    locale: "en_US",
+    type: "profile",
   },
-  twitter: { card: "summary", creator: `@${site.handle}` },
-  // lets feed readers find the blog's RSS from any page
-  alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: `${site.name}'s blog` }] } },
+  twitter: { card: "summary_large_image", creator: `@${site.handle}`, site: `@${site.handle}` },
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
+  // the code Google Search Console gives you (HTML tag method), set in Vercel
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
+  // canonical URL plus the blog's RSS, so feed readers find it from any page
+  alternates: alternates("/"),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternates } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { Section } from "@/components/section";
@@ -9,6 +10,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description: "Occasionally available for freelance: websites, AI agents, mobile apps and SaaS.",
+  alternates: alternates("/contact"),
 };
 
 const channels = [

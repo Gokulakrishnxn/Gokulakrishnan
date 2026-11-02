@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternates } from "@/lib/seo";
 import { ArrowUpRight, Download, FileText } from "lucide-react";
 import { Section } from "@/components/section";
 import { EmailLink } from "@/components/email-link";
@@ -7,6 +8,7 @@ import { resume } from "@/content/resume";
 export const metadata: Metadata = {
   title: "Resume",
   description: "Education, skills, experience, projects and publications.",
+  alternates: alternates("/resume"),
 };
 
 export default function ResumePage() {

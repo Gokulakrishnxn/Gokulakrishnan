@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternates } from "@/lib/seo";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,8 +20,9 @@ export async function generateMetadata({
   const project = getProject((await params).slug);
   if (!project) return {};
   return {
-    title: project.name,
+    title: `${project.name}: ${project.tagline}`,
     description: project.description,
+    alternates: alternates(`/works/${project.slug}`),
     openGraph: project.banner ? { images: [project.banner] } : undefined,
   };
 }

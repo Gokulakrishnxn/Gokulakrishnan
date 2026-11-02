@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternates } from "@/lib/seo";
 import Link from "next/link";
 import { Rss } from "lucide-react";
 import { posts } from "@/content/posts";
@@ -7,6 +8,7 @@ import { formatShortDate } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Blog",
   description: "Notes on building products, AI and design.",
+  alternates: alternates("/blog"),
 };
 
 // a plain list, newest first, the way bearblog.dev does it

@@ -7,7 +7,8 @@ import { PostReactions } from "@/components/post-reactions";
 import { PostToc } from "@/components/post-toc";
 import { getPost, posts } from "@/content/posts";
 import { getHeadings, getReadingMinutes } from "@/lib/headings";
-import { formatLongDate } from "@/lib/site";
+import { alternates, JsonLd, postGraph } from "@/lib/seo";
+import { formatLongDate, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -21,7 +22,16 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.summary,
-    openGraph: { title: post.title, description: post.summary, type: "article" },
+    alternates: alternates(`/blog/${post.slug}`),
+    openGraph: {
+      title: post.title,
+      description: post.summary,
+      type: "article",
+      url: `/blog/${post.slug}`,
+      publishedTime: post.date,
+      authors: [site.url],
+      section: post.category,
+    },
   };
 }
 
@@ -48,6 +58,7 @@ async function Post({ params }: { params: PageProps<"/blog/[slug]">["params"] })
 
   return (
     <div className="relative">
+      <JsonLd data={postGraph(post)} />
       <PostToc items={headings} />
 
       <article>

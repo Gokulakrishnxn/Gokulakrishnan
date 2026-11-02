@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { alternates } from "@/lib/seo";
 import { Section } from "@/components/section";
 import { EmailLink } from "@/components/email-link";
 
 export const metadata: Metadata = {
   title: "Privacy",
   description: "What this site stores about you.",
+  alternates: alternates("/privacy"),
 };
 
 export default function PrivacyPage() {

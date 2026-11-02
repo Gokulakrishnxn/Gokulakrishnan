@@ -11,11 +11,13 @@ import { ContributionGraph } from "@/components/contribution-graph";
 import { PreviewLink } from "@/components/preview-link";
 import { Section } from "@/components/section";
 import { StackList } from "@/components/stack-list";
+import { homeGraph, JsonLd } from "@/lib/seo";
 import { formatLongDate, site } from "@/lib/site";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeGraph()} />
       <Section>
         <div className="flex items-center gap-3.5">
           <Image

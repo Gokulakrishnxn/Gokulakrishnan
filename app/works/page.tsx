@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternates } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProjectBanner } from "@/components/project-banner";
@@ -10,6 +11,7 @@ import { projects } from "@/content/projects";
 export const metadata: Metadata = {
   title: "Works",
   description: "Products, tools and a studio I've built and am building.",
+  alternates: alternates("/works"),
 };
 
 export default function WorksPage() {
