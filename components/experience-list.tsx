@@ -2,20 +2,16 @@ import { HindustanLogo } from "@/components/hindustan-logo";
 import { BnryLogo, QuarixLogo } from "@/components/icons";
 import { experience } from "@/content/experience";
 
-// A plain list like the blog: years on the left (above on phones), then the role and what it was
+// A plain list: the place and role on the left, the years on the right, what it was below
 export function ExperienceList() {
   return (
     <ol className="space-y-7">
       {experience.map((item) => {
         const current = item.end === "Present";
         return (
-          <li key={item.org} className="flex flex-col gap-1 sm:flex-row sm:gap-8">
-            <span className="shrink-0 font-mono sm:w-24 text-[0.8125rem] leading-6 text-muted-foreground tabular-nums">
-              {item.start} – {current ? "Now" : item.end}
-            </span>
-
-            <div className="min-w-0">
-              <p className="flex items-start gap-2 leading-6">
+          <li key={item.org}>
+            <div className="flex items-start justify-between gap-4">
+              <p className="flex min-w-0 items-start gap-2 leading-6">
                 <span aria-hidden className="flex h-6 w-4 shrink-0 items-center justify-center text-foreground">
                   <Mark name={item.mark} />
                 </span>
@@ -27,6 +23,12 @@ export function ExperienceList() {
                   <span>{item.org}</span>
                 )}
               </p>
+              <span className="shrink-0 font-mono text-[0.8125rem] leading-6 text-muted-foreground tabular-nums">
+                {item.start} – {current ? "Now" : item.end}
+              </span>
+            </div>
+
+            <div className="pl-6">
               <p className="text-muted-foreground">{item.role}</p>
               <ul className="mt-2 space-y-1 text-[0.8125rem] leading-relaxed text-muted-foreground">
                 {item.lines.map((line) => (
