@@ -25,10 +25,15 @@ export async function getUmamiPageviews(path: string): Promise<number | null> {
       headers: { "x-umami-api-key": key, accept: "application/json" },
       next: { revalidate: 300 },
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      // shows up in the Vercel logs; the counter falls back to Redis meanwhile
+      console.warn(`Umami stats failed: ${res.status} ${(await res.text()).slice(0, 200)}`);
+      return null;
+    }
     const data = (await res.json()) as { pageviews?: Metric };
     return read(data.pageviews);
-  } catch {
+  } catch (err) {
+    console.warn("Umami stats failed:", err);
     return null;
   }
 }
