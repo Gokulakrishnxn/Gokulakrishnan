@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { FinlioLogo, KivoLogo, PeterOSLogo, QuarixLogo } from "@/components/icons";
+import { TechIcon } from "@/components/tech-icon";
 import { projects, type Project } from "@/content/projects";
 import { cn } from "@/lib/utils";
 
@@ -79,10 +80,17 @@ export function ProjectList() {
                     <p className="mt-1 text-muted-foreground">{project.why}</p>
                   </div>
 
-                  <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-1.5 text-[0.8125rem]">
+                  <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-2 text-[0.8125rem]">
                     <dt className="text-faint">{project.stack.label}</dt>
-                    <dd className="font-mono text-[0.75rem] leading-5 text-muted-foreground">
-                      {project.stack.items.join(" · ")}
+                    <dd>
+                      <ul className="flex flex-wrap gap-x-3.5 gap-y-1.5">
+                        {project.stack.items.map((name) => (
+                          <li key={name} className="inline-flex items-center gap-1.5 text-foreground/85">
+                            <TechIcon name={name} />
+                            {name}
+                          </li>
+                        ))}
+                      </ul>
                     </dd>
                     <dt className="text-faint">Status</dt>
                     <dd className="text-muted-foreground">{project.status}</dd>
