@@ -1,8 +1,8 @@
 import type { Post } from "@/content/posts";
 import { site } from "@/lib/site";
 
-// Publishes a post by committing it straight to GitHub; Vercel deploys the push.
-// One commit adds the MDX file and its entry in content/posts.json.
+// Publishes posts by committing straight to GitHub; Vercel deploys the push.
+// Every change is one commit that touches the MDX file and its entry in content/posts.json.
 
 const REPO = process.env.GITHUB_REPO ?? "Gokulakrishnxn/gokulakrishnan";
 const BRANCH = process.env.GITHUB_BRANCH ?? "main";
@@ -10,27 +10,56 @@ const AUTHOR = { name: "Gokulakrishnan", email: "Gokulakrishnxn@gmail.com" };
 
 export const CATEGORIES = ["Design", "Product", "AI", "Life", "Engineering"];
 
-export type Draft = { title: string; summary: string; category: string; body: string };
+// what the editor holds: Bear-style attributes plus the Markdown body
+export type Fields = { title: string; link: string; date: string; category: string; summary: string; body: string };
+export const ATTRIBUTES = ["title", "link", "date", "category", "summary"] as const;
+
+export type Draft = { title: string; slug: string; date: string; summary: string; category: string; body: string };
 
 export class PublishError extends Error {}
 
-export function validateDraft(input: Record<string, unknown>): Draft {
-  const text = (key: string, max: number) => {
-    const value = input[key];
-    if (typeof value !== "string" || !value.trim()) throw new PublishError(`"${key}" is required.`);
-    if (value.length > max) throw new PublishError(`"${key}" is longer than ${max} characters.`);
-    return value.trim();
+export const canPublish = () => Boolean(process.env.GITHUB_TOKEN);
+
+export function toHeader(fields: Partial<Fields>) {
+  return ATTRIBUTES.map((key) => `${key}: ${fields[key] ?? ""}`).join("\n");
+}
+
+// "key: value" lines, like the attribute box above a Bear post
+export function parseHeader(header: string): Omit<Fields, "body"> {
+  const fields = { title: "", link: "", date: "", category: "", summary: "" };
+  for (const raw of header.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    const match = line.match(/^([a-z_]+)\s*:\s*(.*)$/i);
+    const key = match?.[1].toLowerCase() as (typeof ATTRIBUTES)[number] | undefined;
+    if (!match || !key || !ATTRIBUTES.includes(key)) {
+      throw new PublishError(`"${line.slice(0, 40)}" isn't an attribute. Use ${ATTRIBUTES.join(", ")}.`);
+    }
+    fields[key] = match[2].trim();
+  }
+  return fields;
+}
+
+export function validateDraft(fields: Fields, { isNew }: { isNew: boolean }): Draft {
+  const text = (key: keyof Fields, max: number) => {
+    const value = fields[key].trim();
+    if (!value) throw new PublishError(`Add a ${key} before publishing.`);
+    if (value.length > max) throw new PublishError(`The ${key} is longer than ${max} characters.`);
+    return value;
   };
-  const draft = {
-    title: text("title", 120),
-    summary: text("summary", 240),
-    category: text("category", 30),
-    body: text("body", 40_000),
-  };
-  const category = CATEGORIES.find((c) => c.toLowerCase() === draft.category.toLowerCase());
-  if (!category) throw new PublishError(`"category" must be one of ${CATEGORIES.join(", ")}.`);
-  if (draft.body.split(/\s+/).length < 80) throw new PublishError("The body is too short for a post.");
-  return { ...draft, category };
+  const title = text("title", 120);
+  const summary = text("summary", 240);
+  const body = text("body", 60_000);
+  const category = CATEGORIES.find((c) => c.toLowerCase() === fields.category.trim().toLowerCase());
+  if (!category) throw new PublishError(`The category must be one of ${CATEGORIES.join(", ")}.`);
+
+  const date = fields.date.trim() || today();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
+    throw new PublishError("The date should look like 2026-11-03.");
+  }
+  // a published post keeps its link, so old URLs never break
+  const slug = isNew ? slugify(fields.link.trim() || title) : fields.link.trim();
+  return { title, slug, date, summary, category, body };
 }
 
 export function slugify(title: string) {
@@ -73,6 +102,27 @@ export function toSafeMdx(markdown: string, title: string) {
   return lines.join("\n") + "\n";
 }
 
+// the reverse of toSafeMdx, so the editor shows what was typed
+export function fromSafeMdx(mdx: string) {
+  let inFence = false;
+  return mdx
+    .split("\n")
+    .map((line) => {
+      if (/^\s*(```|~~~)/.test(line)) {
+        inFence = !inFence;
+        return line;
+      }
+      if (inFence) return line;
+      return line
+        .split(/(`[^`\n]*`)/)
+        .map((part, i) => (i % 2 ? part : part.replace(/\\([{}<])/g, "$1")))
+        .join("")
+        .replace(/^(\s*)&#(105|101);(mport|xport)\b/, (_, space, code, rest) => space + String.fromCharCode(Number(code)) + rest);
+    })
+    .join("\n")
+    .trim();
+}
+
 async function github<T>(path: string, init?: RequestInit): Promise<T> {
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new PublishError("Publishing isn't set up: GITHUB_TOKEN is missing.");
@@ -93,9 +143,19 @@ async function github<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+async function readFile(path: string) {
+  const file = await github<{ content: string }>(`/contents/${path}?ref=${BRANCH}`);
+  return Buffer.from(file.content, "base64").toString("utf8");
+}
+
 export async function readPublishedPosts(): Promise<Post[]> {
-  const file = await github<{ content: string }>(`/contents/content/posts.json?ref=${BRANCH}`);
-  return JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+  return JSON.parse(await readFile("content/posts.json"));
+}
+
+export async function readPostSource(slug: string) {
+  const post = (await readPublishedPosts()).find((p) => p.slug === slug);
+  if (!post) return null;
+  return { post, body: fromSafeMdx(await readFile(`content/blog/${slug}.mdx`)) };
 }
 
 function today() {
@@ -103,33 +163,21 @@ function today() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: site.location.timeZone }).format(new Date());
 }
 
-export async function publishPost(draft: Draft) {
+// content null deletes the file
+async function commit(message: string, files: { path: string; content: string | null }[]) {
   const ref = await github<{ object: { sha: string } }>(`/git/ref/heads/${BRANCH}`);
   const parent = ref.object.sha;
-  const commit = await github<{ tree: { sha: string } }>(`/git/commits/${parent}`);
-  const existing = await readPublishedPosts();
-
-  const base = slugify(draft.title);
-  let slug = base;
-  for (let n = 2; existing.some((p) => p.slug === slug); n++) slug = `${base}-${n}`;
-
-  const post: Post = {
-    slug,
-    title: draft.title,
-    date: today(),
-    summary: draft.summary,
-    category: draft.category,
-  };
-  const posts = [post, ...existing].sort((a, b) => b.date.localeCompare(a.date));
+  const head = await github<{ tree: { sha: string } }>(`/git/commits/${parent}`);
 
   const tree = await github<{ sha: string }>("/git/trees", {
     method: "POST",
     body: JSON.stringify({
-      base_tree: commit.tree.sha,
-      tree: [
-        { path: `content/blog/${slug}.mdx`, mode: "100644", type: "blob", content: toSafeMdx(draft.body, draft.title) },
-        { path: "content/posts.json", mode: "100644", type: "blob", content: JSON.stringify(posts, null, 2) + "\n" },
-      ],
+      base_tree: head.tree.sha,
+      tree: files.map(({ path, content }) =>
+        content === null
+          ? { path, mode: "100644", type: "blob", sha: null }
+          : { path, mode: "100644", type: "blob", content },
+      ),
     }),
   });
 
@@ -137,7 +185,7 @@ export async function publishPost(draft: Draft) {
   const created = await github<{ sha: string }>("/git/commits", {
     method: "POST",
     body: JSON.stringify({
-      message: `post: ${draft.title.toLowerCase()}`,
+      message,
       tree: tree.sha,
       parents: [parent],
       author: { ...AUTHOR, date: now },
@@ -146,10 +194,46 @@ export async function publishPost(draft: Draft) {
   });
 
   // not forced: if main moved meanwhile this fails and nothing is overwritten
-  await github(`/git/refs/heads/${BRANCH}`, {
-    method: "PATCH",
-    body: JSON.stringify({ sha: created.sha, force: false }),
-  });
+  try {
+    await github(`/git/refs/heads/${BRANCH}`, {
+      method: "PATCH",
+      body: JSON.stringify({ sha: created.sha, force: false }),
+    });
+  } catch {
+    throw new PublishError("The blog changed while saving. Try again.");
+  }
+  return created.sha;
+}
 
-  return { slug, url: `${site.url}/blog/${slug}`, commit: created.sha };
+const postsFile = (posts: Post[]) => ({
+  path: "content/posts.json",
+  content: JSON.stringify([...posts].sort((a, b) => b.date.localeCompare(a.date)), null, 2) + "\n",
+});
+
+// a new post when `existingSlug` is missing, otherwise an edit of that post
+export async function savePost(draft: Draft, existingSlug?: string) {
+  const existing = await readPublishedPosts();
+  let slug = existingSlug ?? draft.slug;
+  if (existingSlug) {
+    if (!existing.some((p) => p.slug === existingSlug)) throw new PublishError("That post isn't published anymore.");
+  } else {
+    for (let n = 2; existing.some((p) => p.slug === slug); n++) slug = `${draft.slug}-${n}`;
+  }
+
+  const post: Post = { slug, title: draft.title, date: draft.date, summary: draft.summary, category: draft.category };
+  await commit(`post: ${existingSlug ? "edit" : "add"} ${draft.title.toLowerCase()}`, [
+    { path: `content/blog/${slug}.mdx`, content: toSafeMdx(draft.body, draft.title) },
+    postsFile([post, ...existing.filter((p) => p.slug !== slug)]),
+  ]);
+  return { slug, url: `${site.url}/blog/${slug}` };
+}
+
+export async function deletePost(slug: string) {
+  const existing = await readPublishedPosts();
+  const post = existing.find((p) => p.slug === slug);
+  if (!post) throw new PublishError("That post isn't published anymore.");
+  await commit(`post: remove ${post.title.toLowerCase()}`, [
+    { path: `content/blog/${slug}.mdx`, content: null },
+    postsFile(existing.filter((p) => p.slug !== slug)),
+  ]);
 }
