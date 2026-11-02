@@ -30,9 +30,11 @@ export function ExperienceList() {
 
             <div className="pl-6">
               <p className="text-muted-foreground">{item.role}</p>
-              <ul className="mt-2 space-y-1 text-[0.8125rem] leading-relaxed text-muted-foreground">
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-[0.8125rem] leading-relaxed text-muted-foreground marker:text-faint">
                 {item.lines.map((line) => (
-                  <li key={line}>{line}</li>
+                  <li key={line} className="pl-1">
+                    {line}
+                  </li>
                 ))}
               </ul>
             </div>
