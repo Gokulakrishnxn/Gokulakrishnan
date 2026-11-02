@@ -8,7 +8,7 @@ export type Post = {
   category: string;
 };
 
-// the list lives in posts.json so the Gemini publisher can append to it in a commit
+// the list lives in posts.json so the admin panel can rewrite it in a commit
 export const posts: Post[] = data;
 
 export function getPost(slug: string) {

@@ -1,6 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 
-const components: MDXComponents = {
+export const mdxComponents: MDXComponents = {
   a: ({ href = "", ...props }) =>
     /^https?:/.test(href) ? (
       <a href={href} target="_blank" rel="noreferrer" {...props} />
@@ -10,5 +10,5 @@ const components: MDXComponents = {
 };
 
 export function useMDXComponents(): MDXComponents {
-  return components;
+  return mdxComponents;
 }
