@@ -79,7 +79,7 @@ export default function Home() {
           </PreviewLink>
           , which tells you why your money moved, not just that it did. And{" "}
           <PreviewLink
-            href="/works/kivo"
+            href="https://github.com/Gokulakrishnxn/Kivo"
             icon={<KivoLogo />}
             preview={{ kind: "banner", image: "/works/kivo.svg", title: "Kivo", note: "On-device dictation for macOS." }}
           >

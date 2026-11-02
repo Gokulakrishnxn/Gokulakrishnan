@@ -65,16 +65,6 @@ export function FinlioLogo(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-// simplified from the Peter orb: a ring holding a wave
-export function PeterOSLogo(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
-      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M3.06 13C6 10.5 9 15 12 12.5S18 10.5 20.99 12.5A9 9 0 0 1 3.06 13Z" />
-    </svg>
-  );
-}
-
 // simplified from the BNRY "B" mark
 export function BnryLogo(props: SVGProps<SVGSVGElement>) {
   return (

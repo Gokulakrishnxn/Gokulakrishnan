@@ -330,35 +330,6 @@
   }
 }
 
-/* Works banner card: image eases in, CTA rises on hover */
-.work-card .banner-media {
-  transition: transform 600ms var(--ease-smooth);
-}
-.work-card:hover .banner-media {
-  transform: scale(1.025);
-}
-.work-card-cta {
-  opacity: 0;
-  transform: translateY(6px);
-  filter: blur(2px);
-  transition:
-    opacity var(--duration-quick) ease-out,
-    transform var(--duration-fast) var(--ease-smooth-out),
-    filter var(--duration-quick) ease-out;
-}
-.work-card:hover .work-card-cta,
-.work-card:focus-within .work-card-cta {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-}
-/* the whole card is the tap target on touch, so the CTA would only cover the banner */
-@media (hover: none) {
-  .work-card-cta {
-    display: none;
-  }
-}
-
 /* transitions.dev "Accordion": grid rows tween 0fr → 1fr */
 .accordion-panel {
   display: grid;
@@ -722,8 +693,6 @@
   .t-backdrop,
   .t-icon-swap .t-icon,
   .preview-card,
-  .work-card .banner-media,
-  .work-card-cta,
   .rail-sheet,
   .accordion-panel,
   .link-ico {

@@ -7,7 +7,6 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 ## Features
 
 - **Home**: an About section with inline logos and hover previews, a GitHub contribution graph (7d / 30d / 90d / 1y), the tech stack, an expandable Experience timeline, and Publications. A Certifications section appears once it has entries.
-- **Works**: banner cards for each project, with GitHub and website icons, plus a detail page with its role, status, stack and links.
 - **Blog**: MDX posts with a filterable grid, a reading-progress bar and a paper-plane table of contents. The table of contents is a sidebar on desktop and a floating pill on phones. Posts also have emoji reactions with counts and a copy-link button.
 - **Resume**: the résumé as a page, with View PDF and Download PDF buttons. It prints cleanly.
 - **Contact**: a short project-brief form. If no inbox is set up, it opens the visitor's mail app instead.
@@ -74,7 +73,6 @@ Most changes are a single file in `content/` or `lib/site.ts`.
 | Tech stack | `content/stack.ts` |
 | Experience timeline | `content/experience.ts` |
 | Publications, honors, certifications | `content/achievements.ts` |
-| Projects (Works) | `content/projects.ts`, with banners in `public/works/` |
 | Résumé | `content/resume.ts` and `public/resume.pdf` |
 | Machine-readable profile | `public/llm.txt` |
 
@@ -93,14 +91,14 @@ Add an entry to `certifications` in `content/achievements.ts`. The Certification
 ## Project structure
 
 ```
-app/                 routes: home, works, blog, resume, contact, privacy
-  api/               reactions, views, contact (route handlers)
+app/                 routes: home, blog, resume, contact, privacy
+  api/               reactions, views, contact, mcp (Gemini Spark publisher)
+  rss.xml/           the blog's RSS feed
 components/          UI: nav, footer, ⌘K menu, lists, logos, animations
   ui/                rare-ui components (rail-toc, emoji-reaction)
-  blog-grid/         the filterable blog grid
 content/             site content as data, and MDX posts in content/blog
-lib/                 site config, Redis, Umami, GK logo animation
-public/              images, logos, blog covers, résumé PDF, llm.txt
+lib/                 site config, Redis, Umami, SEO, share images, blog publisher
+public/              images, logos, résumé PDF, llm.txt
 ```
 
 ## Deploying
