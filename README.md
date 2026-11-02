@@ -92,7 +92,7 @@ Add an entry to `certifications` in `content/achievements.ts`. The Certification
 
 ```
 app/                 routes: home, projects, blog, resume, contact, privacy
-  api/               reactions, views, contact, mcp (Gemini Spark publisher)
+  api/               reactions, views, contact
   rss.xml/           the blog's RSS feed
 components/          UI: nav, footer, ⌘K menu, lists, logos, animations
   ui/                rare-ui components (rail-toc, emoji-reaction)
