@@ -7,7 +7,17 @@ import rehypeSlug from "rehype-slug";
 import { mdxComponents } from "@/mdx-components";
 import { isAdmin, signIn, signOut } from "@/lib/admin/auth";
 import { putDraft, removeDraft } from "@/lib/admin/drafts";
-import { deletePost, parseHeader, PublishError, savePost, toSafeMdx, validateDraft, type Fields } from "@/lib/blog/publish";
+import {
+  deletePost,
+  imagePreviewUrl,
+  parseHeader,
+  PublishError,
+  savePost,
+  toSafeMdx,
+  uploadImage,
+  validateDraft,
+  type Fields,
+} from "@/lib/blog/publish";
 
 // which post the editor holds: a draft in Redis, a published post, or neither (new)
 export type Target = { draftId?: string; slug?: string };
@@ -88,5 +98,25 @@ export async function previewAction(header: string, body: string) {
   if (!(await isAdmin())) return null;
   const title = header.match(/^\s*title\s*:\s*(.*)$/im)?.[1].trim() ?? "";
   const { default: Content } = await evaluate(toSafeMdx(body, title), { ...runtime, rehypePlugins: [rehypeSlug] });
-  return <Content components={mdxComponents} />;
+  return (
+    <Content
+      components={{
+        ...mdxComponents,
+        // eslint-disable-next-line @next/next/no-img-element -- same markup the blog renders
+        img: ({ src, alt }) => <img src={imagePreviewUrl(String(src ?? ""))} alt={alt ?? ""} />,
+      }}
+    />
+  );
+}
+
+export async function uploadImageAction(form: FormData): Promise<Result & { markdown?: string }> {
+  if (!(await isAdmin())) return SIGNED_OUT;
+  const file = form.get("image");
+  if (!(file instanceof File)) return { error: "Pick an image." };
+  try {
+    const { src, alt } = await uploadImage(new Uint8Array(await file.arrayBuffer()), file.name);
+    return { markdown: `![${alt.replace(/[[\]]/g, "")}](${src})` };
+  } catch (err) {
+    return problem(err);
+  }
 }

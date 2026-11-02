@@ -163,8 +163,10 @@ function today() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: site.location.timeZone }).format(new Date());
 }
 
-// content null deletes the file
-async function commit(message: string, files: { path: string; content: string | null }[]) {
+// content null deletes the file; base64 adds a binary one (an image)
+type FileChange = { path: string; content: string | null } | { path: string; base64: string };
+
+async function commit(message: string, files: FileChange[]) {
   const ref = await github<{ object: { sha: string } }>(`/git/ref/heads/${BRANCH}`);
   const parent = ref.object.sha;
   const head = await github<{ tree: { sha: string } }>(`/git/commits/${parent}`);
@@ -173,10 +175,18 @@ async function commit(message: string, files: { path: string; content: string | 
     method: "POST",
     body: JSON.stringify({
       base_tree: head.tree.sha,
-      tree: files.map(({ path, content }) =>
-        content === null
-          ? { path, mode: "100644", type: "blob", sha: null }
-          : { path, mode: "100644", type: "blob", content },
+      tree: await Promise.all(
+        files.map(async (file) => {
+          const entry = { path: file.path, mode: "100644", type: "blob" };
+          if ("base64" in file) {
+            const blob = await github<{ sha: string }>("/git/blobs", {
+              method: "POST",
+              body: JSON.stringify({ content: file.base64, encoding: "base64" }),
+            });
+            return { ...entry, sha: blob.sha };
+          }
+          return file.content === null ? { ...entry, sha: null } : { ...entry, content: file.content };
+        }),
       ),
     }),
   });
@@ -236,4 +246,45 @@ export async function deletePost(slug: string) {
     { path: `content/blog/${slug}.mdx`, content: null },
     postsFile(existing.filter((p) => p.slug !== slug)),
   ]);
+}
+
+// Images live in public/blog/images, committed like posts. Only raster formats:
+// an SVG served from the site could carry script.
+const IMAGE_TYPES = [
+  { ext: "jpg", magic: [0xff, 0xd8, 0xff] },
+  { ext: "png", magic: [0x89, 0x50, 0x4e, 0x47] },
+  { ext: "gif", magic: [0x47, 0x49, 0x46, 0x38] },
+  { ext: "webp", magic: [0x52, 0x49, 0x46, 0x46], tail: [0x57, 0x45, 0x42, 0x50] },
+];
+export const IMAGE_MAX_BYTES = 3.5 * 1024 * 1024;
+export const IMAGE_DIR = "/blog/images";
+
+export async function uploadImage(bytes: Uint8Array, name: string) {
+  if (bytes.length > IMAGE_MAX_BYTES) throw new PublishError("That image is over 3.5 MB.");
+  const type = IMAGE_TYPES.find(
+    (t) => t.magic.every((b, i) => bytes[i] === b) && (!t.tail || t.tail.every((b, i) => bytes[8 + i] === b)),
+  );
+  if (!type) throw new PublishError("Use a JPEG, PNG, GIF or WebP image.");
+
+  const base = slugify(name.replace(/\.[a-z0-9]+$/i, "")).slice(0, 40);
+  const file = `${today()}-${base}-${crypto.randomUUID().slice(0, 4)}.${type.ext}`;
+  await commit(`post: add image ${file}`, [
+    { path: `public${IMAGE_DIR}/${file}`, base64: Buffer.from(bytes).toString("base64") },
+  ]);
+  return { src: `${IMAGE_DIR}/${file}`, alt: name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim() };
+}
+
+// the raw media type, since the JSON form leaves out files over 1 MB
+export async function readImage(file: string) {
+  const res = await fetch(`https://api.github.com/repos/${REPO}/contents/public${IMAGE_DIR}/${file}?ref=${BRANCH}`, {
+    headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: "application/vnd.github.raw" },
+    cache: "no-store",
+  });
+  if (!res.ok) return null;
+  return Buffer.from(await res.arrayBuffer());
+}
+
+// a just-uploaded image isn't deployed yet, so the preview reads it through the dashboard
+export function imagePreviewUrl(src: string) {
+  return src.startsWith(`${IMAGE_DIR}/`) ? `/admin/images/${src.slice(IMAGE_DIR.length + 1)}` : src;
 }

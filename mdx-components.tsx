@@ -7,6 +7,9 @@ export const mdxComponents: MDXComponents = {
     ) : (
       <a href={href} {...props} />
     ),
+  // post images: plain, lazy, sized by CSS
+  // eslint-disable-next-line @next/next/no-img-element -- images come from Markdown with no known size
+  img: ({ src, alt }) => <img src={src} alt={alt ?? ""} loading="lazy" decoding="async" />,
 };
 
 export function useMDXComponents(): MDXComponents {

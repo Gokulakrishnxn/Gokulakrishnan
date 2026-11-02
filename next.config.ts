@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
       { source: "/peteros/:path*", destination: "https://peteros-rust.vercel.app/peteros/:path*" },
     ];
   },
+  // room for an image uploaded from the blog dashboard (Vercel caps requests at 4.5 MB)
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   cacheComponents: true,
   partialPrefetching: true,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
