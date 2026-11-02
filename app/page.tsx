@@ -133,7 +133,7 @@ export default function Home() {
         <ContributionGraph />
       </Section>
 
-      <Section title="Tech stack that I love" delay={150}>
+      <Section title="Tech stack and tools that I love" delay={150}>
         <StackList />
         <div className="mt-6 space-y-4">
           <p>

@@ -12,9 +12,11 @@ export function StackList() {
             viewBox="0 0 24 24"
             aria-hidden
             className="size-3.5 shrink-0"
-            fill={tech.color ?? "currentColor"}
+            {...(tech.outline
+              ? { fill: "none", stroke: tech.color ?? "currentColor", strokeWidth: 2, strokeLinecap: "round" as const }
+              : { fill: tech.color ?? "currentColor" })}
           >
-            <path d={tech.icon.path} />
+            <path d={tech.path} />
           </svg>
           {tech.name}
         </li>

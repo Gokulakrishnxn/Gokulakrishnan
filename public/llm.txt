@@ -8,7 +8,8 @@
 - Building Finlio, which tells you why your money moved, and Kivo, dictation that runs entirely on your Mac.
 - Studied Computer Science (AI & Data Science) at Hindustan Institute of Technology and Science.
 - Believes software should feel simple, even when it isn't.
-- Stack: Rust, Python, TypeScript, React, Next.js, React Native, Swift, SwiftUI, Tailwind, Postgres. Picks whatever ships the best product.
+- Stack: Rust, Python, TypeScript, React, Next.js, React Native, Swift, SwiftUI, Tailwind, Postgres.
+- Tools: Claude, Gemini, Vercel, Cloudflare, Name.com. Picks whatever ships the best product.
 - Takes on a few freelance projects a year.
 
 ## Publications
