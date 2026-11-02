@@ -27,6 +27,13 @@ export function formatLongDate(date: string) {
   });
 }
 
+// "22 Oct 2026", for the blog list
+export function formatShortDate(date: string) {
+  const [y, m, d] = date.split("-");
+  const month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[Number(m) - 1];
+  return `${d} ${month} ${y}`;
+}
+
 export function formatDayMonth(date: string) {
   const [, m, d] = date.split("-");
   return `${d}/${m}`;

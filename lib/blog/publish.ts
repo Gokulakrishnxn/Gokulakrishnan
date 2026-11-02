@@ -2,7 +2,7 @@ import type { Post } from "@/content/posts";
 import { site } from "@/lib/site";
 
 // Publishes a post by committing it straight to GitHub; Vercel deploys the push.
-// One commit adds the MDX file, the cover, and the entry in content/posts.json.
+// One commit adds the MDX file and its entry in content/posts.json.
 
 const REPO = process.env.GITHUB_REPO ?? "Gokulakrishnxn/gokulakrishnan";
 const BRANCH = process.env.GITHUB_BRANCH ?? "main";
@@ -73,39 +73,6 @@ export function toSafeMdx(markdown: string, title: string) {
   return lines.join("\n") + "\n";
 }
 
-const xml = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-function wrap(text: string, width: number, maxLines: number) {
-  const lines: string[] = [];
-  for (const word of text.split(/\s+/)) {
-    const last = lines[lines.length - 1];
-    if (last !== undefined && (last + " " + word).length <= width) lines[lines.length - 1] = `${last} ${word}`;
-    else lines.push(word);
-  }
-  if (lines.length > maxLines) {
-    lines.length = maxLines;
-    lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, "") + "…";
-  }
-  return lines;
-}
-
-// A plain dark cover with the title, matching the hand-made ones
-export function coverSvg(title: string, category: string) {
-  const lines = wrap(title, 24, 3);
-  const top = 315 - ((lines.length - 1) * 76) / 2;
-  const text = lines
-    .map((line, i) => `<text x="96" y="${top + i * 76}" font-size="64" font-weight="600" letter-spacing="-1.5" fill="#ECECEC">${xml(line)}</text>`)
-    .join("\n  ");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif">
-  <rect width="1200" height="630" fill="#0D0D0E"/>
-  <text x="96" y="110" font-size="22" fill="#ECECEC" fill-opacity="0.45">${xml(category)}</text>
-  ${text}
-  <text x="96" y="550" font-size="22" fill="#ECECEC" fill-opacity="0.45">${xml(new URL(site.url).host)}</text>
-</svg>
-`;
-}
-
 async function github<T>(path: string, init?: RequestInit): Promise<T> {
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new PublishError("Publishing isn't set up: GITHUB_TOKEN is missing.");
@@ -152,7 +119,6 @@ export async function publishPost(draft: Draft) {
     date: today(),
     summary: draft.summary,
     category: draft.category,
-    cover: `/blog/${slug}.svg`,
   };
   const posts = [post, ...existing].sort((a, b) => b.date.localeCompare(a.date));
 
@@ -162,7 +128,6 @@ export async function publishPost(draft: Draft) {
       base_tree: commit.tree.sha,
       tree: [
         { path: `content/blog/${slug}.mdx`, mode: "100644", type: "blob", content: toSafeMdx(draft.body, draft.title) },
-        { path: `public/blog/${slug}.svg`, mode: "100644", type: "blob", content: coverSvg(draft.title, draft.category) },
         { path: "content/posts.json", mode: "100644", type: "blob", content: JSON.stringify(posts, null, 2) + "\n" },
       ],
     }),
