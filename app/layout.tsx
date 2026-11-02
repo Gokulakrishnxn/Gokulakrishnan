@@ -69,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="mx-auto flex min-h-dvh max-w-[36.375rem] flex-col px-4 pt-8 pb-10 md:px-4">
             <Nav />
-            <main className="flex-1 pt-14 md:pt-20">{children}</main>
+            <main className="flex-1 pt-10 md:pt-14">{children}</main>
             <Footer />
           </div>
           <PreviewClamp />
