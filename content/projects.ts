@@ -6,7 +6,7 @@ export type Project = {
   year: string;
   description: string;
   why: string;
-  status: string;
+  status?: string;
   /** what it's built with; "Planned" when it isn't built yet */
   stack: { label: string; items: string[] };
   links: { kind: "github" | "website"; href: string }[];
@@ -32,7 +32,6 @@ export const projects: Project[] = [
     year: "2026",
     description: "On-device dictation for macOS. Hold a key, speak, and clean punctuated text appears at your cursor, in any app.",
     why: "I speak at about 150 words a minute and type at 50. Dictation should have replaced the keyboard years ago, but the output needs editing and the accurate options stream your microphone to a server. I wanted clean text at my cursor, without my voice leaving my Mac.",
-    status: "Open source",
     stack: { label: "Stack", items: ["Rust", "Tauri", "React", "TypeScript"] },
     links: [{ kind: "website", href: "https://www.trykivo.space/" }],
   },

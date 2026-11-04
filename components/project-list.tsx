@@ -92,8 +92,12 @@ export function ProjectList() {
                         ))}
                       </ul>
                     </dd>
-                    <dt className="text-faint">Status</dt>
-                    <dd className="text-muted-foreground">{project.status}</dd>
+                    {project.status && (
+                      <>
+                        <dt className="text-faint">Status</dt>
+                        <dd className="text-muted-foreground">{project.status}</dd>
+                      </>
+                    )}
                     <dt className="text-faint">Links</dt>
                     <dd className="flex flex-wrap gap-x-4">
                       {project.links.map((link) => (
