@@ -18,7 +18,7 @@
 
 ## Projects
 - [Finlio](https://www.finlio.app): A personal finance teammate. One view of your money and a brief before the market opens.
-- [Kivo](https://github.com/Gokulakrishnxn/Kivo): On-device dictation for macOS. Rust, Tauri, MIT licensed.
+- [Kivo](https://www.trykivo.space/): On-device dictation for macOS. Rust, Tauri, MIT licensed.
 - [PeterOS](https://github.com/Gokulakrishnxn/Peteros): An open-source, chat-first Android OS concept with on-device AI. In design, Apache 2.0.
 - [Quarix](https://www.quarix.one): Design and AI engineering studio.
 

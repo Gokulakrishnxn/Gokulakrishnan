@@ -34,10 +34,7 @@ export const projects: Project[] = [
     why: "I speak at about 150 words a minute and type at 50. Dictation should have replaced the keyboard years ago, but the output needs editing and the accurate options stream your microphone to a server. I wanted clean text at my cursor, without my voice leaving my Mac.",
     status: "Open source",
     stack: { label: "Stack", items: ["Rust", "Tauri", "React", "TypeScript"] },
-    links: [
-      { kind: "github", href: "https://github.com/Gokulakrishnxn/Kivo" },
-      { kind: "website", href: "https://gokulakrishnxn.github.io/Kivo/" },
-    ],
+    links: [{ kind: "website", href: "https://www.trykivo.space/" }],
   },
   {
     slug: "peteros",
