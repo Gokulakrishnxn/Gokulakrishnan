@@ -10,7 +10,7 @@ export type Source = {
   /** a plain black mark that would vanish on the dark theme, so it is drawn white there */
   invertInDark?: boolean;
   /** groups the list; topics show in the order they first appear here */
-  topic: "Learning" | "YouTube" | "Research" | "Inspiration" | "Components" | "Motion" | "Sound" | "Engineering";
+  topic: "Learning" | "YouTube" | "Research" | "Inspiration" | "Components" | "Skills" | "Motion" | "Sound" | "Engineering";
   /** set when it isn't in English */
   language?: "Tamil";
 };
@@ -257,6 +257,23 @@ export const sources: Source[] = [
     href: "https://bencho.dev",
     icon: "/knowledge/bencho.png",
     topic: "Components",
+  },
+
+  // Skills
+  {
+    title: "AI UX Playground",
+    description: "180+ handpicked SKILL.md files for UX, writing, accessibility and design systems, ready for Claude Code or Cursor.",
+    href: "https://aiuxplayground.com/skills",
+    icon: "/knowledge/aiuxplayground.png",
+    topic: "Skills",
+  },
+  {
+    title: "Stageshow",
+    description: "Benji Taylor's skill for faux UI: your agent builds a product demo, films it and fixes what it finds, as a plain React component.",
+    href: "https://benji.org/stageshow",
+    icon: "/knowledge/benji.png",
+    invertInDark: true,
+    topic: "Skills",
   },
 
   // Motion
