@@ -32,6 +32,7 @@
 - Projects: https://www.gokulakrishnan.dev/projects
 - Blog: https://www.gokulakrishnan.dev/blog (RSS: https://www.gokulakrishnan.dev/rss.xml)
 - Resume: https://www.gokulakrishnan.dev/resume
+- Knowledge base: https://www.gokulakrishnan.dev/knowledge
 
 ## Contact
 - Contact: https://www.gokulakrishnan.dev/contact

@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/blog", priority: 0.9, lastModified: latestPost },
     { path: "/projects", priority: 0.8, lastModified: site.updated },
     { path: "/resume", priority: 0.7, lastModified: site.updated },
+    { path: "/knowledge", priority: 0.5, lastModified: site.updated },
     { path: "/contact", priority: 0.5, lastModified: site.updated },
     { path: "/privacy", priority: 0.2, lastModified: site.updated },
   ].map(({ path, priority, lastModified }) => ({ url: `${site.url}${path}`, lastModified, priority }));
