@@ -35,8 +35,11 @@ export default function KnowledgePage() {
       <ul className="mt-10 border-t border-border">
         {[...topics].map(([topic, group]) => (
           <li key={topic} className="flex gap-5 border-b border-border py-2 sm:gap-8">
-            <h2 className="w-20 shrink-0 py-3 font-mono text-[0.8125rem] leading-6 text-muted-foreground sm:w-24">
+            <h2 className="w-24 shrink-0 py-3 font-mono text-[0.8125rem] leading-6 text-muted-foreground">
               {topic}
+              <span aria-hidden className="block text-xs leading-5 text-muted-foreground/60 tabular-nums">
+                {group.length}
+              </span>
             </h2>
             <ul className="min-w-0 flex-1">
               {group.map((source) => {
