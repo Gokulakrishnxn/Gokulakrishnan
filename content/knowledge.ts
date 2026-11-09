@@ -23,6 +23,14 @@ export const sources: Source[] = [
     icon: "/knowledge/claude-academy.png",
     topic: "Learning",
   },
+  {
+    title: "Prompt Engineering Guide",
+    description: "An open guide to prompting LLMs, from zero-shot and few-shot to chain-of-thought, with examples for each technique.",
+    href: "https://www.promptingguide.ai",
+    icon: "/knowledge/promptingguide.png",
+    iconDark: "/knowledge/promptingguide-dark.png",
+    topic: "Learning",
+  },
 
   // Inspiration
   {
