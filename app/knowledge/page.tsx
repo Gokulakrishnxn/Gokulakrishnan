@@ -13,13 +13,22 @@ export const metadata: Metadata = {
   alternates: alternates("/knowledge"),
 };
 
+// the domain on the right; a YouTube channel shows its @handle instead
 function hostname(href: string) {
-  return new URL(href).hostname.replace(/^www\./, "");
+  const url = new URL(href);
+  const host = url.hostname.replace(/^www\./, "");
+  if (host === "youtube.com" && url.pathname.startsWith("/@")) return url.pathname.slice(1);
+  return host;
 }
 
 // the site's own icon, served from public/knowledge; a dark variant swaps in when one exists
 function SourceIcon({ source }: { source: Source }) {
-  const className = cn("size-4 shrink-0 rounded-[4px]", source.invertInDark && "dark:invert");
+  // channel avatars are round on YouTube, so they stay round here
+  const className = cn(
+    "size-4 shrink-0",
+    source.topic === "YouTube" ? "rounded-full" : "rounded-[4px]",
+    source.invertInDark && "dark:invert",
+  );
   if (!source.iconDark) {
     return <Image src={source.icon} alt="" width={16} height={16} className={className} />;
   }
@@ -68,19 +77,29 @@ export default function KnowledgePage() {
                       rel="noreferrer"
                       className="group block py-3"
                     >
-                      <span className="flex items-baseline justify-between gap-4">
-                        <span className="inline-flex items-center gap-1 leading-6">
-                          <SourceIcon source={source} />
-                          <span className="ml-1.5 border-b border-transparent transition-colors duration-150 group-hover:border-current">
-                            {source.title}
+                      <span className="flex items-start justify-between gap-4">
+                        {/* icon in its own column, so a long title wraps beside it, not under it */}
+                        <span className="flex min-w-0 items-start gap-2.5">
+                          <span className="flex h-6 shrink-0 items-center">
+                            <SourceIcon source={source} />
                           </span>
-                          <ArrowUpRight
-                            className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-px group-hover:-translate-y-px group-hover:text-foreground"
-                            aria-hidden
-                          />
+                          <span className="leading-6">
+                            <span className="border-b border-transparent transition-colors duration-150 group-hover:border-current">
+                              {source.title}
+                            </span>
+                            <ArrowUpRight
+                              className="ml-1 inline size-3.5 align-[-0.125em] text-muted-foreground transition-transform duration-150 group-hover:translate-x-px group-hover:-translate-y-px group-hover:text-foreground"
+                              aria-hidden
+                            />
+                            {source.language && (
+                              <span className="ml-1.5 inline-block rounded border border-border px-1 align-[0.0625em] font-mono text-[0.6875rem] leading-4 text-muted-foreground">
+                                {source.language}
+                              </span>
+                            )}
+                          </span>
                         </span>
                         {host !== source.title.toLowerCase() && (
-                          <span className="hidden shrink-0 font-mono text-xs text-muted-foreground sm:inline">
+                          <span className="hidden shrink-0 font-mono text-xs leading-6 text-muted-foreground sm:inline">
                             {host}
                           </span>
                         )}
