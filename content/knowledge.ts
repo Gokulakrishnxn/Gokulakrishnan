@@ -10,7 +10,7 @@ export type Source = {
   /** a plain black mark that would vanish on the dark theme, so it is drawn white there */
   invertInDark?: boolean;
   /** groups the list; topics show in the order they first appear here */
-  topic: "Learning" | "YouTube" | "Inspiration" | "Components" | "Motion" | "Sound" | "Engineering";
+  topic: "Learning" | "YouTube" | "Research" | "Inspiration" | "Components" | "Motion" | "Sound" | "Engineering";
   /** set when it isn't in English */
   language?: "Tamil";
 };
@@ -115,6 +115,23 @@ export const sources: Source[] = [
     icon: "/knowledge/yt-finance-boosan.jpg",
     language: "Tamil",
     topic: "YouTube",
+  },
+
+  // Research
+  {
+    title: "Hacker Papers",
+    description: "The arXiv papers Hacker News keeps bringing up, ranked by how long they have stayed in the conversation.",
+    href: "https://academy.dair.ai/papers/collections/hacker-papers",
+    icon: "/knowledge/dair.png",
+    invertInDark: true,
+    topic: "Research",
+  },
+  {
+    title: "alphaXiv",
+    description: "Read and discuss arXiv papers, see what is trending, and follow the researchers behind them.",
+    href: "https://www.alphaxiv.org",
+    icon: "/knowledge/alphaxiv.png",
+    topic: "Research",
   },
 
   // Inspiration
