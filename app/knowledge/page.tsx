@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { alternates } from "@/lib/seo";
 import { sources, type Source } from "@/content/knowledge";
+import { cn } from "@/lib/utils";
 
 const description = "The links I learn from, and what each one taught me.";
 
@@ -13,6 +15,20 @@ export const metadata: Metadata = {
 
 function hostname(href: string) {
   return new URL(href).hostname.replace(/^www\./, "");
+}
+
+// the site's own icon, served from public/knowledge; a dark variant swaps in when one exists
+function SourceIcon({ source }: { source: Source }) {
+  const className = cn("size-4 shrink-0 rounded-[4px]", source.invertInDark && "dark:invert");
+  if (!source.iconDark) {
+    return <Image src={source.icon} alt="" width={16} height={16} className={className} />;
+  }
+  return (
+    <>
+      <Image src={source.icon} alt="" width={16} height={16} className={cn(className, "dark:hidden")} />
+      <Image src={source.iconDark} alt="" width={16} height={16} className={cn(className, "hidden dark:block")} />
+    </>
+  );
 }
 
 // the blog's layout: a mono label column on the left, grouped by topic
@@ -54,7 +70,8 @@ export default function KnowledgePage() {
                     >
                       <span className="flex items-baseline justify-between gap-4">
                         <span className="inline-flex items-center gap-1 leading-6">
-                          <span className="border-b border-transparent transition-colors duration-150 group-hover:border-current">
+                          <SourceIcon source={source} />
+                          <span className="ml-1.5 border-b border-transparent transition-colors duration-150 group-hover:border-current">
                             {source.title}
                           </span>
                           <ArrowUpRight
