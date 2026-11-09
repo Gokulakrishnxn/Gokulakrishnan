@@ -6,6 +6,7 @@ import { PageViews } from "@/components/page-views";
 import { site } from "@/lib/site";
 
 const links = [
+  { href: "/knowledge", label: "Knowledge" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
   { href: "/llm.txt", label: "llm.txt" },
