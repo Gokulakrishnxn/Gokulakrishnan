@@ -31,6 +31,14 @@ export const sources: Source[] = [
     iconDark: "/knowledge/promptingguide-dark.png",
     topic: "Learning",
   },
+  {
+    title: "AI Hero",
+    description: "Matt Pocock's posts and videos on AI engineering, for developers who want to build with AI without dropping the fundamentals.",
+    href: "https://www.aihero.dev",
+    icon: "/knowledge/aihero.png",
+    invertInDark: true,
+    topic: "Learning",
+  },
 
   // Inspiration
   {
