@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BookOpen } from "lucide-react";
 import { FooterPet } from "@/components/footer-pet";
 import { LocalTime } from "@/components/local-time";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -6,7 +7,6 @@ import { PageViews } from "@/components/page-views";
 import { site } from "@/lib/site";
 
 const links = [
-  { href: "/knowledge", label: "Knowledge" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
   { href: "/llm.txt", label: "llm.txt" },
@@ -34,7 +34,17 @@ export function Footer() {
               {link.label}
             </Link>
           ))}
-          <ThemeToggle />
+          <span className="inline-flex items-center">
+            <Link
+              href="/knowledge"
+              aria-label="Knowledge base"
+              title="Knowledge base"
+              className="inline-flex size-8 items-center justify-center rounded-md transition-colors duration-150 hover:text-foreground"
+            >
+              <BookOpen className="size-3.5" aria-hidden />
+            </Link>
+            <ThemeToggle />
+          </span>
         </div>
       </div>
     </footer>
