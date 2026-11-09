@@ -10,7 +10,9 @@ export type Source = {
   /** a plain black mark that would vanish on the dark theme, so it is drawn white there */
   invertInDark?: boolean;
   /** groups the list; topics show in the order they first appear here */
-  topic: "Learning" | "Inspiration" | "Components" | "Motion" | "Sound" | "Engineering";
+  topic: "Learning" | "YouTube" | "Inspiration" | "Components" | "Motion" | "Sound" | "Engineering";
+  /** set when it isn't in English */
+  language?: "Tamil";
 };
 
 // the places I learn from. Add one by appending an entry under its topic
@@ -38,6 +40,81 @@ export const sources: Source[] = [
     icon: "/knowledge/aihero.png",
     invertInDark: true,
     topic: "Learning",
+  },
+
+  // YouTube
+  {
+    title: "Theo",
+    description: "Creator of T3 Code, on AI coding tools, the labs behind them, and what is changing for developers.",
+    href: "https://www.youtube.com/@theo",
+    icon: "/knowledge/yt-theo.jpg",
+    topic: "YouTube",
+  },
+  {
+    title: "ByteMonk",
+    description: "Breakdowns of how real systems work, like Uber's driver tracking, and how teams run AI agents at scale.",
+    href: "https://www.youtube.com/@ByteMonk",
+    icon: "/knowledge/yt-bytemonk.jpg",
+    topic: "YouTube",
+  },
+  {
+    title: "Prompt Engineering",
+    description: "An ML PhD and Google Developer Expert on evals, model training and agents, without the hype.",
+    href: "https://www.youtube.com/@engineerprompt",
+    icon: "/knowledge/yt-engineerprompt.jpg",
+    topic: "YouTube",
+  },
+  {
+    title: "AI Engineer",
+    description: "Free talks from the AI Engineer conferences, where the people building with AI show how they do it.",
+    href: "https://www.youtube.com/@aiDotEngineer",
+    icon: "/knowledge/yt-aidotengineer.jpg",
+    topic: "YouTube",
+  },
+  {
+    title: "Programming with Mosh",
+    description: "Clear, practical coding tutorials from a software engineer with over 20 years of experience.",
+    href: "https://www.youtube.com/@programmingwithmosh",
+    icon: "/knowledge/yt-programmingwithmosh.jpg",
+    topic: "YouTube",
+  },
+  {
+    title: "1littlecoder",
+    description: "Practical AI news and quick hands-on tests of new models as they ship.",
+    href: "https://www.youtube.com/@1littlecoder",
+    icon: "/knowledge/yt-1littlecoder.jpg",
+    topic: "YouTube",
+  },
+  {
+    title: "Silicon Valley Girl",
+    description: "Marina Mogilko's weekly podcast with the founders and CEOs building AI.",
+    href: "https://www.youtube.com/@SiliconValleyGirl",
+    icon: "/knowledge/yt-siliconvalleygirl.jpg",
+    topic: "YouTube",
+  },
+  {
+    title: "Applied with AI",
+    description: "An enterprise cloud architect building real AI systems step by step: agents, memory and context engineering.",
+    href: "https://www.youtube.com/@appliedwithai",
+    icon: "/knowledge/yt-appliedwithai.jpg",
+    language: "Tamil",
+    topic: "YouTube",
+  },
+  {
+    title: "Data Science with Keerthi",
+    description: "LLMs, transformers and AI agents explained from scratch, for beginners.",
+    href: "https://www.youtube.com/@ds_with_keerthi",
+    icon: "/knowledge/yt-ds_with_keerthi.jpg",
+    language: "Tamil",
+    topic: "YouTube",
+  },
+  {
+    title: "Finance Boosan",
+    description: "Investing, the Indian stock market and personal finance, made simple.",
+    href: "https://www.youtube.com/@finance.boosan",
+    icon: "/knowledge/yt-finance-boosan.jpg",
+    language: "Tamil",
+    topic: "YouTube",
   },
 
   // Inspiration
