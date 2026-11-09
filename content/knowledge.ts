@@ -10,11 +10,20 @@ export type Source = {
   /** a plain black mark that would vanish on the dark theme, so it is drawn white there */
   invertInDark?: boolean;
   /** groups the list; topics show in the order they first appear here */
-  topic: "Inspiration" | "Components" | "Motion" | "Sound" | "Engineering";
+  topic: "Learning" | "Inspiration" | "Components" | "Motion" | "Sound" | "Engineering";
 };
 
 // the places I learn from. Add one by appending an entry under its topic
 export const sources: Source[] = [
+  // Learning
+  {
+    title: "Claude Academy",
+    description: "Anthropic's free courses on Claude Code, the Claude API, MCP and AI fluency. Finish one and you earn a certificate.",
+    href: "https://academy.claude.com",
+    icon: "/knowledge/claude-academy.png",
+    topic: "Learning",
+  },
+
   // Inspiration
   {
     title: "Refero",
