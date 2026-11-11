@@ -15,15 +15,17 @@ const links = [
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-border pt-6 text-[0.8125rem] text-muted-foreground">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <p className="flex items-center gap-2">
-          <span>
+      {/* one line from sm up: the place name truncates before anything wraps; on phones the
+          links drop to their own row */}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 sm:flex-nowrap">
+        <p className="flex min-w-0 items-center gap-2">
+          <span className="truncate">
             <LocalTime timeZone={site.location.timeZone} /> in {site.location.city},{" "}
             {site.location.country}
           </span>
           <FooterPet timeZone={site.location.timeZone} />
         </p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:shrink-0">
           <PageViews />
           {links.map((link) => (
             <Link

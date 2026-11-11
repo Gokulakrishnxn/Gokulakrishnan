@@ -42,16 +42,14 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
     return () => window.clearInterval(id);
   }, [night, step]);
 
-  // the box is wide enough for the blaster and its shot in every pose, so the footer
-  // never reflows or overlaps when the activity changes, on any screen width
-  if (night === null) return <span className="inline-block h-8 w-[3.2rem] shrink-0" aria-hidden />;
+  if (night === null) return <span className="inline-block size-8 shrink-0" aria-hidden />;
 
   const activity: Activity = ACTIVITIES[step % ACTIVITIES.length];
   const label = night ? "A bunny, asleep" : LABELS[activity];
 
   return (
     <span
-      className="pet inline-block h-8 w-[3.2rem] shrink-0 -translate-y-1.5 text-muted-foreground"
+      className="pet inline-block size-8 shrink-0 -translate-y-1.5 text-muted-foreground"
       data-state={night ? "asleep" : "awake"}
       data-activity={night ? undefined : activity}
       role="img"
@@ -60,7 +58,7 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
       onClick={night ? undefined : () => setStep((s) => s + 1)}
     >
       <svg
-        viewBox="0 0 64 40"
+        viewBox="0 0 40 40"
         className="size-full overflow-visible"
         fill="currentColor"
         fontFamily='ui-monospace, "SF Mono", Menlo, monospace'
@@ -122,7 +120,8 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
         {activity === "blaster" && !night && (
           <>
             {/* ﾉ︻╦╤─ : a raised arm and the blaster. textLength pins the gun to one width,
-                whatever font a device falls back to for these characters */}
+                whatever font a device falls back to for these characters. It reaches about
+                19px past the pet's box, into the footer's 24px gap, so the row never grows */}
             <g className="pet-blaster">
               <text x="32" y="30" fontSize="9">
                 ﾉ
