@@ -82,9 +82,9 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
           {activity === "music" && !night && (
             // headphones: a band over the head, a cup at each side
             <g fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
-              <path d="M5 26 C5 14, 27 14, 27 26" />
+              <path d="M5 26 C5 14, 31 14, 31 26" />
               <rect x="3.6" y="24" width="3" height="5" rx="1.2" fill="currentColor" />
-              <rect x="25.4" y="24" width="3" height="5" rx="1.2" fill="currentColor" />
+              <rect x="29.4" y="24" width="3" height="5" rx="1.2" fill="currentColor" />
             </g>
           )}
         </g>
@@ -107,12 +107,12 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
           <>
             {/* a small mug with a handle; it lifts for a sip now and then */}
             <g className="pet-mug" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round">
-              <path d="M31 25 h6 v4.5 a2 2 0 0 1 -2 2 h-2 a2 2 0 0 1 -2 -2 Z" fill="currentColor" fillOpacity="0.25" />
-              <path d="M37 26.2 h1 a1.6 1.6 0 0 1 0 3.2 h-1" />
+              <path d="M34 25 h6 v4.5 a2 2 0 0 1 -2 2 h-2 a2 2 0 0 1 -2 -2 Z" fill="currentColor" fillOpacity="0.25" />
+              <path d="M40 26.2 h1 a1.6 1.6 0 0 1 0 3.2 h-1" />
             </g>
             <g fill="none" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round">
-              <path className="pet-steam" d="M33 22.5 c-1 -1.2 1 -2 0 -3.4" />
-              <path className="pet-steam pet-steam-2" d="M35.4 22.5 c-1 -1.2 1 -2 0 -3.4" />
+              <path className="pet-steam" d="M36 22.5 c-1 -1.2 1 -2 0 -3.4" />
+              <path className="pet-steam pet-steam-2" d="M38.4 22.5 c-1 -1.2 1 -2 0 -3.4" />
             </g>
           </>
         )}
@@ -136,10 +136,10 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
 
         {activity === "music" && !night && (
           <>
-            <text className="pet-note" x="29" y="22" fontSize="7">
+            <text className="pet-note" x="33" y="22" fontSize="7">
               ♪
             </text>
-            <text className="pet-note pet-note-2" x="31" y="17" fontSize="6">
+            <text className="pet-note pet-note-2" x="35" y="17" fontSize="6">
               ♫
             </text>
           </>
