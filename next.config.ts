@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       { source: "/works", destination: "/projects", permanent: true },
       // only the old project pages; /works/*.png still serves the home page's preview images
       { source: "/works/:slug(finlio|kivo|peteros|quarix)", destination: "/projects#:slug", permanent: true },
+      // a removed post; old links land on the blog instead of a 404
+      { source: "/blog/aria", destination: "/blog", permanent: true },
     ];
   },
   // the PeterOS docs site is its own Vercel project, served under /peteros
