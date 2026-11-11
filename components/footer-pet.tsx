@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-// A tiny text-glyph bunny beside the clock: asleep "(- -)" at night in Pondicherry.
+// A tiny text-glyph bunny beside the clock: asleep "(- -)" from 10pm to 10am in Pondicherry.
 // By day it drifts between blinking, sipping coffee and bobbing to music; a click skips ahead.
 // Drawn from type characters and a few strokes, like a kaomoji.
 function isNight(timeZone: string) {
   const hour = Number(
     new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone }).format(new Date()),
   );
-  return hour >= 23 || hour < 7;
+  return hour >= 22 || hour < 10;
 }
 
 const ACTIVITIES = ["idle", "coffee", "music"] as const;
