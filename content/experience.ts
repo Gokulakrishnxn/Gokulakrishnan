@@ -6,6 +6,8 @@ export type Experience = {
   start: string;
   end: string;
   lines: string[];
+  /** pills under the entry; always visible, even when the entry is closed */
+  tags?: string[];
 };
 
 export const experience: Experience[] = [
@@ -18,6 +20,7 @@ export const experience: Experience[] = [
     lines: [
       "Own retrieval and grounding: how a question is understood, how context is gathered, how answers stay tied to evidence.",
     ],
+    tags: ["Retrieval", "Grounding", "LLMs"],
   },
   {
     org: "Quarix",
@@ -30,6 +33,7 @@ export const experience: Experience[] = [
       "A design and AI engineering studio building websites, AI agents and mobile apps for businesses.",
       "Started as freelance work, 50+ clients so far.",
     ],
+    tags: ["Design", "Websites", "AI agents", "Mobile apps"],
   },
   {
     org: "Hindustan Institute of Technology and Science",
@@ -42,5 +46,6 @@ export const experience: Experience[] = [
       "Member of Blue Screen Programming Club.",
       "Best Paper Award for research work.",
     ],
+    tags: ["AI & Data Science", "Python", "Machine learning", "Federated learning"],
   },
 ];
