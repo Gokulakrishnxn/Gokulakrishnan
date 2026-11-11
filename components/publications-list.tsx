@@ -1,6 +1,7 @@
 import { FileText } from "lucide-react";
-import { siIeee, siResearchgate } from "simple-icons";
-import { AchievementList, Marker } from "@/components/achievement-list";
+import { siIeee } from "simple-icons";
+import { Marker } from "@/components/achievement-list";
+import { TimelineList } from "@/components/timeline-list";
 import { publications } from "@/content/achievements";
 
 export function IeeeMark({ className }: { className?: string }) {
@@ -16,41 +17,28 @@ const ieee = (
   <IeeeMark className="inline h-[9px] w-auto align-[0px] text-[#00629B] dark:text-[#5aa9dc]" />
 );
 
+// Each paper: when and where it was presented, its details (open and close), its topics,
+// and a paperclip to read it
 export function PublicationsList() {
   return (
-    <AchievementList
+    <TimelineList
       items={publications.map((paper) => ({
         key: paper.title,
-        icon: <FileText className="text-[#00629B] dark:text-[#5aa9dc]" strokeWidth={2} />,
+        icon: <FileText className="size-3.5 text-[#00629B] dark:text-[#5aa9dc]" strokeWidth={2} />,
         title: paper.title,
-        href: paper.href,
-        date: paper.date,
-        meta: (
-          <>
-            {paper.authors} · {ieee} {paper.venue.replace(/^IEEE\s*/, "")}
-            {paper.place && ` · ${paper.place}`}
-            {paper.award && (
-              <>
-                {" · "}
-                <Marker>{paper.award}</Marker>
-              </>
-            )}
-          </>
-        ),
+        meta: [
+          paper.date,
+          <span key="venue">
+            {ieee} {paper.venue.replace(/^IEEE\s*/, "")}
+          </span>,
+          ...(paper.place ? [paper.place] : []),
+        ],
+        details: [
+          `Authors: ${paper.authors}`,
+          ...(paper.award ? [<Marker key="award">{paper.award}</Marker>] : []),
+        ],
         tags: paper.topics,
-        extra: paper.href ? (
-          <a
-            href={paper.href}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <svg viewBox="0 0 24 24" fill="#00CCBB" aria-hidden className="size-3.5">
-              <path d={siResearchgate.path} />
-            </svg>
-            Read on ResearchGate
-          </a>
-        ) : undefined,
+        link: paper.href ? { href: paper.href, label: "Read on ResearchGate", kind: "paper" } : undefined,
       }))}
     />
   );
