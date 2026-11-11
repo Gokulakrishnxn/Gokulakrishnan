@@ -10,6 +10,7 @@ import { certifications } from "@/content/achievements";
 import { ContributionGraph } from "@/components/contribution-graph";
 import { PreviewLink } from "@/components/preview-link";
 import { Section } from "@/components/section";
+import { StackHeader } from "@/components/stack-header";
 import { StackList } from "@/components/stack-list";
 import { homeGraph, JsonLd } from "@/lib/seo";
 import { formatLongDate, site } from "@/lib/site";
@@ -124,7 +125,8 @@ export default function Home() {
         <ContributionGraph />
       </Section>
 
-      <Section title="Tech stack and tools that I love" delay={150}>
+      <Section delay={150}>
+        <StackHeader title="Stack" />
         <StackList />
         <div className="mt-6 space-y-4">
           <p>
