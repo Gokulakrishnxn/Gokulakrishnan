@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Mail } from "lucide-react";
 import { HindustanLogo } from "@/components/hindustan-logo";
-import { BnryLogo, FinlioLogo, GitHubIcon, KivoLogo, QuarixLogo, VerifiedBadge, XIcon } from "@/components/icons";
+import { FinlioLogo, GitHubIcon, KivoLogo, QuarixLogo, VerifiedBadge, XIcon } from "@/components/icons";
 import Link from "next/link";
 import { ExperienceList } from "@/components/experience-list";
 import { CertificationsList } from "@/components/certifications-list";
@@ -44,18 +44,7 @@ export default function Home() {
 
       <Section delay={50} className="mt-10 space-y-4">
         <p className="text-foreground">I build things that think.</p>
-        <p>
-          At Bnry Labs, I&apos;m an AI Engineer. I&apos;m building{" "}
-          <PreviewLink
-            href="/blog/aria"
-            icon={<BnryLogo />}
-            preview={{ kind: "banner", image: "/blog/aria.svg", title: "ARIA", note: "A research assistant that answers with sources." }}
-          >
-            ARIA
-          </PreviewLink>{" "}
-          for The Binary Holdings: a research assistant that doesn&apos;t guess, it shows
-          you where every answer comes from.
-        </p>
+        <p>At Bnry Labs, I&apos;m an AI Engineer.</p>
         <p>
           I run{" "}
           <PreviewLink

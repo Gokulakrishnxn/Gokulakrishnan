@@ -16,8 +16,7 @@ export const experience: Experience[] = [
     start: "2026",
     end: "Present",
     lines: [
-      "Work on ARIA, a research assistant that answers with sources.",
-      "Own the retrieval and grounding side: how a question is understood, how context is gathered, how answers stay tied to evidence.",
+      "Own retrieval and grounding: how a question is understood, how context is gathered, how answers stay tied to evidence.",
     ],
   },
   {

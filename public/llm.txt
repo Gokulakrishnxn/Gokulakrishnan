@@ -3,7 +3,7 @@
 > AI Engineer at Bnry Labs (The Binary Holdings) and founder of Quarix. I build things that think.
 
 ## About
-- AI Engineer at Bnry Labs, building ARIA for The Binary Holdings: a research assistant that shows where every answer comes from.
+- AI Engineer at Bnry Labs (The Binary Holdings).
 - Runs Quarix (https://www.quarix.one), a small studio that designs and builds websites, AI agents and mobile apps. 50+ clients.
 - Building Finlio, which tells you why your money moved, and Kivo, dictation that runs entirely on your Mac.
 - Studied Computer Science (AI & Data Science) at Hindustan Institute of Technology and Science.
@@ -26,7 +26,6 @@
 - [How I designed this portfolio](https://www.gokulakrishnan.dev/blog/designing-this-portfolio)
 - [How I design websites using AI](https://www.gokulakrishnan.dev/blog/design-websites-ai)
 - [Finlio](https://www.gokulakrishnan.dev/blog/finlio)
-- [ARIA](https://www.gokulakrishnan.dev/blog/aria)
 
 ## Pages
 - Projects: https://www.gokulakrishnan.dev/projects
