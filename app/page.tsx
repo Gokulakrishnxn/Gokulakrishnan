@@ -1,19 +1,45 @@
 import Image from "next/image";
 import { Mail } from "lucide-react";
 import { HindustanLogo } from "@/components/hindustan-logo";
-import { FinlioLogo, GitHubIcon, KivoLogo, QuarixLogo, VerifiedBadge, XIcon } from "@/components/icons";
+import { siResearchgate } from "simple-icons";
+import { BnryLogo, FinlioLogo, GitHubIcon, KivoLogo, QuarixLogo, VerifiedBadge, XIcon } from "@/components/icons";
 import Link from "next/link";
 import { ExperienceList } from "@/components/experience-list";
 import { CertificationsList } from "@/components/certifications-list";
-import { PublicationsList } from "@/components/publications-list";
+import { IeeeMark, PublicationsList } from "@/components/publications-list";
 import { certifications } from "@/content/achievements";
+import { stack } from "@/content/stack";
 import { ContributionGraph } from "@/components/contribution-graph";
 import { PreviewLink } from "@/components/preview-link";
 import { Section } from "@/components/section";
-import { StackHeader } from "@/components/stack-header";
+import { SectionHeader, type HeaderChip } from "@/components/section-header";
 import { StackList } from "@/components/stack-list";
+import { TechIcon } from "@/components/tech-icon";
 import { homeGraph, JsonLd } from "@/lib/seo";
 import { formatLongDate, site } from "@/lib/site";
+
+// the icons in each section header; Stack shows six and counts the rest in a +N pill
+const stackChips: HeaderChip[] = ["React", "TypeScript", "Next.js", "Tailwind", "Vercel", "Rust"]
+  .filter((name) => stack.includes(name))
+  .map((name) => ({ label: name, icon: <TechIcon name={name} className="size-3.5" /> }));
+
+const experienceChips: HeaderChip[] = [
+  { label: "Bnry Labs", icon: <BnryLogo className="size-3.5" /> },
+  { label: "Quarix", icon: <QuarixLogo className="size-3.5" /> },
+  { label: "Hindustan Institute of Technology and Science", icon: <HindustanLogo className="size-4" /> },
+];
+
+const publicationChips: HeaderChip[] = [
+  { label: "IEEE", icon: <IeeeMark className="h-[7px] w-auto text-[#00629B] dark:text-[#5aa9dc]" />, wide: true },
+  {
+    label: "ResearchGate",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="#00CCBB" className="size-3.5">
+        <path d={siResearchgate.path} />
+      </svg>
+    ),
+  },
+];
 
 export default function Home() {
   return (
@@ -126,7 +152,7 @@ export default function Home() {
       </Section>
 
       <Section delay={150}>
-        <StackHeader title="Stack" />
+        <SectionHeader title="Stack" note="what I use" chips={stackChips} rest={stack.length - stackChips.length} />
         <StackList />
         <div className="mt-6 space-y-4">
           <p>
@@ -144,11 +170,13 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section title="Experience" delay={200}>
+      <Section delay={200}>
+        <SectionHeader title="Experience" note="where I've been" chips={experienceChips} />
         <ExperienceList />
       </Section>
 
-      <Section title="Publications" delay={250}>
+      <Section delay={250}>
+        <SectionHeader title="Publications" note="what I've published" chips={publicationChips} />
         <PublicationsList />
       </Section>
 
