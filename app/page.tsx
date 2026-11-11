@@ -176,7 +176,7 @@ export default function Home() {
       </Section>
 
       <Section delay={250}>
-        <SectionHeader title="Publications" note="what I've published" chips={publicationChips} />
+        <SectionHeader title="Publications" note="what I've published" chips={publicationChips} side="right" />
         <PublicationsList />
       </Section>
 

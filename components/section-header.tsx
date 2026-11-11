@@ -24,12 +24,16 @@ export function SectionHeader({
   note,
   chips,
   rest = 0,
+  side = "left",
 }: {
   title: string;
   note: string;
   chips: HeaderChip[];
   rest?: number;
+  /** which margin the note sits in on wide screens; on the right its arrow is mirrored */
+  side?: "left" | "right";
 }) {
+  const right = side === "right";
   return (
     <div className="relative mb-4 flex items-center justify-between gap-4 border-b border-border pb-2.5">
       <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground">
@@ -47,10 +51,24 @@ export function SectionHeader({
       {/* lg and up: a margin note, like a scribble beside the page */}
       <span
         aria-hidden
-        className={cn(hand.className, "absolute right-[calc(100%+0.75rem)] bottom-2 hidden w-max text-muted-foreground lg:block")}
+        className={cn(
+          hand.className,
+          "absolute bottom-2 hidden w-max text-muted-foreground lg:block",
+          right ? "left-[calc(100%+0.75rem)]" : "right-[calc(100%+0.75rem)]",
+        )}
       >
-        <span className="block -rotate-6 pl-1 text-[1.4rem] leading-none whitespace-nowrap">{note}</span>
-        <svg viewBox="0 0 72 36" className="stack-arrow mt-1 ml-auto h-9 w-[4.5rem]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <span className={cn("block text-[1.4rem] leading-none whitespace-nowrap", right ? "rotate-3 pr-1 text-right" : "-rotate-6 pl-1")}>
+          {note}
+        </span>
+        <svg
+          viewBox="0 0 72 36"
+          className={cn("stack-arrow mt-1 h-9 w-[4.5rem]", right ? "mr-auto -scale-x-100" : "ml-auto")}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <path pathLength="1" d="M10 2 C 8 20, 30 32, 66 20" />
           <path className="stack-arrow-head" pathLength="1" d="M57.1 18.5 L66 20 L59.8 26.6" />
         </svg>
