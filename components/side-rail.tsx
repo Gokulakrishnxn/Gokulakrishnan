@@ -14,7 +14,7 @@ export function SideRail({ items, title, offset = 120 }: SideRailProps) {
   if (items.length === 0) return null;
   return (
     <>
-      <aside className="absolute top-0 right-[calc(100%+2.5rem)] hidden h-full w-44 lg:block xl:right-[calc(100%+3.5rem)] xl:w-52">
+      <aside className="absolute top-0 right-[calc(100%+2.5rem)] hidden h-full w-44 lg:block 2xl:right-[calc(100%+3.5rem)] 2xl:w-52">
         <div className="sticky top-24">
           <RailToc items={items} offset={offset} title={title} className="rail w-full!" />
         </div>
