@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 
 // A tiny text-glyph bunny beside the clock: asleep "(- -)" from 10pm to 10am in Pondicherry.
-// By day it drifts between blinking, sipping coffee and bobbing to music; a click skips ahead.
-// Drawn from type characters and a few strokes, like a kaomoji.
+// By day it drifts between blinking, sipping coffee, bobbing to music and firing a toy
+// blaster "(• •)ﾉ︻╦╤─"; a click skips ahead. Drawn from type characters and a few strokes,
+// like a kaomoji.
 function isNight(timeZone: string) {
   const hour = Number(
     new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone }).format(new Date()),
@@ -12,14 +13,15 @@ function isNight(timeZone: string) {
   return hour >= 22 || hour < 10;
 }
 
-const ACTIVITIES = ["idle", "coffee", "music"] as const;
+const ACTIVITIES = ["idle", "coffee", "music", "blaster"] as const;
 type Activity = (typeof ACTIVITIES)[number];
 
-const EYES: Record<Activity, string> = { idle: "• •", coffee: "^ ^", music: "- -" };
+const EYES: Record<Activity, string> = { idle: "• •", coffee: "^ ^", music: "- -", blaster: "• •" };
 const LABELS: Record<Activity, string> = {
   idle: "A bunny, awake",
   coffee: "A bunny, sipping coffee",
   music: "A bunny, listening to music",
+  blaster: "A bunny, with a toy blaster",
 };
 const ACTIVITY_MS = 9_000;
 
@@ -40,14 +42,16 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
     return () => window.clearInterval(id);
   }, [night, step]);
 
-  if (night === null) return <span className="inline-block size-8" aria-hidden />;
+  // the box is wide enough for the blaster and its shot in every pose, so the footer
+  // never reflows or overlaps when the activity changes, on any screen width
+  if (night === null) return <span className="inline-block h-8 w-[3.2rem] shrink-0" aria-hidden />;
 
   const activity: Activity = ACTIVITIES[step % ACTIVITIES.length];
   const label = night ? "A bunny, asleep" : LABELS[activity];
 
   return (
     <span
-      className="pet inline-block size-8 shrink-0 -translate-y-1.5 text-muted-foreground"
+      className="pet inline-block h-8 w-[3.2rem] shrink-0 -translate-y-1.5 text-muted-foreground"
       data-state={night ? "asleep" : "awake"}
       data-activity={night ? undefined : activity}
       role="img"
@@ -56,7 +60,7 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
       onClick={night ? undefined : () => setStep((s) => s + 1)}
     >
       <svg
-        viewBox="0 0 40 40"
+        viewBox="0 0 64 40"
         className="size-full overflow-visible"
         fill="currentColor"
         fontFamily='ui-monospace, "SF Mono", Menlo, monospace'
@@ -112,6 +116,22 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
               <path className="pet-steam" d="M33 22.5 c-1 -1.2 1 -2 0 -3.4" />
               <path className="pet-steam pet-steam-2" d="M35.4 22.5 c-1 -1.2 1 -2 0 -3.4" />
             </g>
+          </>
+        )}
+
+        {activity === "blaster" && !night && (
+          <>
+            {/* ﾉ︻╦╤─ : a raised arm and the blaster. textLength pins the gun to one width,
+                whatever font a device falls back to for these characters */}
+            <g className="pet-blaster">
+              <text x="32" y="30" fontSize="9">
+                ﾉ
+              </text>
+              <text x="36.5" y="28.5" fontSize="8" textLength="18" lengthAdjust="spacingAndGlyphs">
+                ︻╦╤─
+              </text>
+            </g>
+            <circle className="pet-shot" cx="56.5" cy="26.2" r="1.1" />
           </>
         )}
 

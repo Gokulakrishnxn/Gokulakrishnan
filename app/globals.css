@@ -504,6 +504,22 @@
   15% { opacity: 1; }
   100% { transform: translate(6px, -12px) rotate(15deg); opacity: 0; }
 }
+/* toy blaster: it kicks back and a shot flies off to the right, inside the pet's own box */
+.pet-blaster {
+  transform-box: fill-box;
+  transform-origin: 0% 60%;
+  animation: pet-recoil 1.8s ease-out infinite;
+}
+.pet-shot { opacity: 0; animation: pet-shot 1.8s linear infinite; }
+@keyframes pet-recoil {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  6% { transform: translate(-0.8px, 0) rotate(-6deg); }
+  22% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes pet-shot {
+  0% { transform: translateX(0); opacity: 1; }
+  45%, 100% { transform: translateX(6px); opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .pet *,
   .pet-z {
@@ -511,7 +527,8 @@
   }
   .pet-z,
   .pet-steam,
-  .pet-note { opacity: 1; }
+  .pet-note,
+  .pet-shot { opacity: 1; }
 }
 
 /* GK logo loop (keep in sync with gkFrame in lib/gk-mark.ts) */
