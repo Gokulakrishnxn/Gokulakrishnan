@@ -68,8 +68,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="mx-auto flex min-h-dvh max-w-[36.375rem] flex-col px-4 pt-8 pb-10 md:px-4">
-            {/* the assistant orb shows once its API key is set (always in dev, to work on it) */}
-            <Nav ask={!!process.env.ANTHROPIC_API_KEY || process.env.NODE_ENV !== "production"} />
+            {/* the assistant orb is hidden for now; to bring it back, pass
+                ask={!!process.env.ANTHROPIC_API_KEY || process.env.NODE_ENV !== "production"} */}
+            <Nav />
             <main className="flex-1 pt-10 md:pt-14">{children}</main>
             <Footer />
           </div>
