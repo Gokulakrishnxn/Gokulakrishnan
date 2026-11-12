@@ -41,6 +41,11 @@ export default function PrivacyPage() {
           when you press play, from YouTube&apos;s privacy-enhanced domain.
         </p>
         <p>
+          If you ask the orb in the corner a question, it&apos;s sent to Anthropic&apos;s Claude to
+          write the answer, and isn&apos;t saved on this site. To stop abuse, a scrambled version
+          of your IP address counts your questions for an hour, then it&apos;s deleted.
+        </p>
+        <p>
           If you use the contact form, what you write is stored so I can reply, and is never
           shared or used for anything else.
         </p>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { GitHubIcon, GKLogo } from "@/components/icons";
+import { AskOrb } from "@/components/ask-orb";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,7 @@ const items = [
   { href: "/resume", label: "Resume" },
 ];
 
-export function Nav() {
+export function Nav({ ask = false }: { ask?: boolean }) {
   const pathname = usePathname();
   const isActive = (href: string) => pathname.startsWith(href);
 
@@ -43,6 +44,8 @@ export function Nav() {
           </Link>
         ))}
 
+
+        {ask && <AskOrb />}
 
         <a
           href={site.links.github}
