@@ -122,11 +122,11 @@
     text-rendering: optimizeLegibility;
   }
   /* laptops and up: everything is sized in rem, so a larger root scales the whole page
-     (column ~690px, body text 17.5px) while phones and tablets keep the compact layout.
+     (column ~660px, body text 16.8px) while phones and tablets keep the compact layout.
      xl, not lg: below 1280px the margin notes wouldn't fit beside the wider column */
   @media (min-width: 80rem) {
     html {
-      font-size: 125%;
+      font-size: 120%;
     }
   }
   body {
