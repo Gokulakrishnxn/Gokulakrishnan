@@ -36,6 +36,14 @@ export function GKLogo({ animated, className, ...props }: SVGProps<SVGSVGElement
 
 // Single-colour marks for inline links; they take the text colour
 
+export function ClipyLogo(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="2 0 14 18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
+      <path d="M5 16.2V6.6A4 4 0 0 1 13 6.6V10.4A2 2 0 0 1 9 10.4V6.8" />
+    </svg>
+  );
+}
+
 export function QuarixLogo(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="10 10 90 90" fill="currentColor" aria-hidden {...props}>

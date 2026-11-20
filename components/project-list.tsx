@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { FinlioLogo, KivoLogo, PeterOSLogo, QuarixLogo } from "@/components/icons";
+import { ClipyLogo, FinlioLogo, KivoLogo, PeterOSLogo, QuarixLogo } from "@/components/icons";
 import { TechIcon } from "@/components/tech-icon";
 import { projects, type Project } from "@/content/projects";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 const LOGOS: Record<Project["slug"], React.ComponentType<{ className?: string }>> = {
   finlio: FinlioLogo,
   kivo: KivoLogo,
+  clipy: ClipyLogo,
   peteros: PeterOSLogo,
   quarix: QuarixLogo,
 };

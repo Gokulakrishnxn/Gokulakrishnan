@@ -1,5 +1,5 @@
 export type Project = {
-  slug: "finlio" | "kivo" | "peteros" | "quarix";
+  slug: "finlio" | "kivo" | "clipy" | "peteros" | "quarix";
   name: string;
   /** the short line in the list row */
   tagline: string;
@@ -34,6 +34,20 @@ export const projects: Project[] = [
     why: "I speak at about 150 words a minute and type at 50. Dictation should have replaced the keyboard years ago, but the output needs editing and the accurate options stream your microphone to a server. I wanted clean text at my cursor, without my voice leaving my Mac.",
     stack: { label: "Stack", items: ["Rust", "Tauri", "React", "TypeScript"] },
     links: [{ kind: "website", href: "https://www.trykivo.space/" }],
+  },
+  {
+    slug: "clipy",
+    name: "Clipy",
+    tagline: "Your clipboard, sorted.",
+    year: "2026",
+    description: "A native macOS clipboard manager. Text, images and links in their own tabs, and smart actions that work offline.",
+    why: "My clipboard history was one long list where a screenshot, a repo link and a note all looked the same. I wanted to find things by what they are, and to stop fixing the same links and JSON by hand.",
+    status: "v0.3",
+    stack: { label: "Stack", items: ["Swift", "SwiftUI", "Rust"] },
+    links: [
+      { kind: "github", href: "https://github.com/Gokulakrishnxn/Clipy" },
+      { kind: "website", href: "https://www.gokulakrishnan.dev/projects/clipy" },
+    ],
   },
   {
     slug: "peteros",
