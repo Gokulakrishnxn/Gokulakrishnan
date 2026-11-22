@@ -43,7 +43,7 @@ const actions: [string, string, string][] = [
 export default function ClipyPage() {
   return (
     <article className={styles.page}>
-      <Link className="link text-xs text-muted-foreground" href="/projects">← Projects</Link>
+      <Link className="link text-xs text-muted-foreground" href="/#building">← Building</Link>
 
       <header className={styles.hero}>
         <Image className={styles.icon} src="/clipy/icon.svg" width={76} height={76} alt="" priority unoptimized />

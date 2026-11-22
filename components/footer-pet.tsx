@@ -1,8 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { BunnyChat } from "@/components/bunny-chat";
 
-// A tiny text-glyph bunny beside the clock: asleep "(- -)" from 10pm to 10am in Pondicherry.
+// A tiny text-glyph bunny beside the clock: asleep "(- -)" from 10pm to 10am in India.
+// It behaves like a little companion: it breathes, its eyes follow the cursor, it perks up
+// (or peeks, if asleep) on hover, and a click gets hearts and a line in a speech bubble.
 // By day it drifts between blinking, sipping coffee, bobbing to music and firing a toy
 // blaster "(• •)ﾉ︻╦╤─"; a click skips ahead. Drawn from type characters and a few strokes,
 // like a kaomoji.
@@ -25,6 +29,14 @@ const LABELS: Record<Activity, string> = {
 };
 const ACTIVITY_MS = 9_000;
 
+// what it says on a click, or now and then on its own; swap these for your own lines
+const DAY_LINES = ["hi!", "ship it", "*wiggles ears*", "nice to meet you", "one more commit?", "you're doing great", "boop"];
+const NIGHT_LINES = ["zzz… 5 more minutes", "*snores softly*", "it's late, go to bed", "mmh… tomorrow"];
+const IDLE_LINE_MS = 24_000;
+const BUBBLE_MS = 2_600;
+
+const pick = (lines: string[]) => lines[Math.floor(Math.random() * lines.length)];
+
 export function FooterPet({ timeZone }: { timeZone: string }) {
   const [night, setNight] = useState<boolean | null>(null);
   const [step, setStep] = useState(0);
@@ -42,7 +54,87 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
     return () => window.clearInterval(id);
   }, [night, step]);
 
+  const reduced = useReducedMotion();
+  const root = useRef<HTMLSpanElement>(null);
+  const [hover, setHover] = useState(false);
+  const [look, setLook] = useState({ x: 0, y: 0 });
+  const [bubble, setBubble] = useState<{ id: number; text: string } | null>(null);
+  const [hearts, setHearts] = useState<number[]>([]);
+  const [onScreen, setOnScreen] = useState(false);
+  // where the bunny sits on the page (not the screen), captured once when the chat opens
+  const [chat, setChat] = useState<{ left: number; top: number } | null>(null);
+  const clickTimer = useRef<number | null>(null);
+
+  const say = (text: string) => setBubble({ id: Date.now(), text });
+
+  // the bubble fades out on its own
+  useEffect(() => {
+    if (!bubble) return;
+    const id = window.setTimeout(() => setBubble(null), BUBBLE_MS);
+    return () => window.clearTimeout(id);
+  }, [bubble]);
+
+  // only chatter while it's visible
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [night]);
+
+  useEffect(() => {
+    if (!onScreen || night === null) return;
+    const id = window.setInterval(() => say(pick(night ? NIGHT_LINES : DAY_LINES)), IDLE_LINE_MS);
+    return () => window.clearInterval(id);
+  }, [onScreen, night]);
+
+  // eyes follow the cursor while awake
+  useEffect(() => {
+    if (night !== false || reduced) return;
+    const onMove = (e: PointerEvent) => {
+      const r = root.current?.getBoundingClientRect();
+      if (!r) return;
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      const d = Math.max(1, Math.hypot(dx, dy));
+      const k = Math.min(1, d / 160) * 1.4;
+      setLook({ x: (dx / d) * k, y: (dy / d) * k });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [night, reduced]);
+
   if (night === null) return <span className="inline-block size-8 shrink-0" aria-hidden />;
+
+  // a single click waits a beat, so a double-click opens the chat without also poking
+  function onClick(e: React.MouseEvent) {
+    // clicks inside the chat (a portal) still bubble here through React; ignore them
+    if (!e.currentTarget.contains(e.target as Node)) return;
+    if (clickTimer.current) window.clearTimeout(clickTimer.current);
+    clickTimer.current = window.setTimeout(() => {
+      clickTimer.current = null;
+      poke();
+    }, 240);
+  }
+  function openChat(e: React.MouseEvent) {
+    if (!e.currentTarget.contains(e.target as Node)) return;
+    if (clickTimer.current) window.clearTimeout(clickTimer.current);
+    clickTimer.current = null;
+    setBubble(null);
+    const r = root.current?.getBoundingClientRect();
+    setChat(r ? { left: r.left + window.scrollX, top: r.top + window.scrollY } : null);
+  }
+
+  function poke() {
+    if (!night) setStep((s) => s + 1);
+    say(pick(night ? NIGHT_LINES : DAY_LINES));
+    if (!reduced) {
+      const id = Date.now();
+      setHearts((h) => [...h, id]);
+      window.setTimeout(() => setHearts((h) => h.filter((x) => x !== id)), 1400);
+    }
+  }
 
   const activity: Activity = ACTIVITIES[step % ACTIVITIES.length];
   const label = night ? "A bunny, asleep" : LABELS[activity];
@@ -54,10 +146,53 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
       data-activity={night ? undefined : activity}
       role="img"
       aria-label={label}
-      title={night ? "Shh, it's night in Pondicherry" : label.replace("A bunny, ", "")}
-      onClick={night ? undefined : () => setStep((s) => s + 1)}
+      title={`${night ? "Shh, it's night in India" : label.replace("A bunny, ", "")} · double-click to chat`}
+      ref={root}
+      onClick={onClick}
+      onDoubleClick={openChat}
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
+      style={{ position: "relative", cursor: "pointer" }}
     >
-      <svg
+      {/* speech bubble */}
+      <AnimatePresence>
+        {bubble && (
+          <motion.span
+            key={bubble.id}
+            role="status"
+            initial={{ opacity: 0, y: 6, scale: 0.9, filter: "blur(4px)" }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -4, filter: "blur(4px)" }}
+            transition={{ type: "spring", stiffness: 420, damping: 28 }}
+            className="pointer-events-none absolute bottom-[calc(100%+2px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-border bg-surface px-2 py-1 font-mono text-[0.6875rem] text-foreground shadow-[0_6px_20px_-8px_rgba(0,0,0,0.35)]"
+            style={{ originY: 1 }}
+          >
+            {bubble.text}
+            <span className="absolute top-full left-1/2 -mt-[5px] size-2 -translate-x-1/2 rotate-45 border-r border-b border-border bg-surface" />
+          </motion.span>
+        )}
+      </AnimatePresence>
+
+      {/* hearts on a click */}
+      <AnimatePresence>
+        {hearts.map((id, i) => (
+          <motion.span
+            key={id}
+            aria-hidden
+            initial={{ opacity: 0, y: 0, x: 0, scale: 0.5 }}
+            animate={{ opacity: [0, 1, 1, 0], y: -26, x: i % 2 ? 7 : -5, scale: 1 }}
+            transition={{ duration: 1.3, ease: "easeOut" }}
+            className="pointer-events-none absolute top-0 left-1/2 text-[0.625rem] text-[var(--mk-accent)]"
+          >
+            ♥
+          </motion.span>
+        ))}
+      </AnimatePresence>
+
+      <motion.svg
+        animate={reduced ? undefined : { y: night ? [0, -0.8, 0] : [0, -1.5, 0], scaleY: night ? [1, 1.03, 1] : [1, 1.015, 1] }}
+        transition={{ duration: night ? 3.6 : 1.8, repeat: Infinity, ease: "easeInOut" }}
+        style={{ originY: 1 }}
         viewBox="0 0 40 40"
         className="size-full overflow-visible"
         fill="currentColor"
@@ -75,9 +210,9 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
             </text>
           </g>
           {/* face */}
-          <text x="5.5" y="31" fontSize="10" letterSpacing="-0.5">
+          <text x="5.5" y="31" fontSize="10" letterSpacing="-0.5" style={{ transform: `translate(${look.x}px, ${look.y}px)`, transition: "transform 150ms ease-out" }}>
             (
-            <tspan className="pet-eyes">{night ? "- -" : EYES[activity]}</tspan>)
+            <tspan className="pet-eyes">{chat ? "• •" : night ? (hover ? "- •" : "- -") : hover ? "^ ^" : EYES[activity]}</tspan>)
           </text>
           {activity === "music" && !night && (
             // headphones: a band over the head, a cup at each side
@@ -89,7 +224,7 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
           )}
         </g>
 
-        {night && (
+        {night && !hover && !chat && (
           <>
             <text className="pet-z pet-z1" x="27" y="15" fontSize="5.5">
               z
@@ -144,7 +279,9 @@ export function FooterPet({ timeZone }: { timeZone: string }) {
             </text>
           </>
         )}
-      </svg>
+      </motion.svg>
+
+      <BunnyChat open={!!chat} anchor={chat} onClose={() => setChat(null)} />
     </span>
   );
 }

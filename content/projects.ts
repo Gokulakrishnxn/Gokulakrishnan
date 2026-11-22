@@ -46,7 +46,7 @@ export const projects: Project[] = [
     stack: { label: "Stack", items: ["Swift", "SwiftUI", "Rust"] },
     links: [
       { kind: "github", href: "https://github.com/Gokulakrishnxn/Clipy" },
-      { kind: "website", href: "https://www.gokulakrishnan.dev/projects/clipy" },
+      { kind: "website", href: "/projects/clipy" },
     ],
   },
   {

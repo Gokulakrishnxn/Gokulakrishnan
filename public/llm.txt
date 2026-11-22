@@ -28,7 +28,7 @@
 - [Finlio](https://www.gokulakrishnan.dev/blog/finlio)
 
 ## Pages
-- Projects: https://www.gokulakrishnan.dev/projects
+- Projects: https://www.gokulakrishnan.dev/#building
 - Blog: https://www.gokulakrishnan.dev/blog (RSS: https://www.gokulakrishnan.dev/rss.xml)
 - Resume: https://www.gokulakrishnan.dev/resume
 - Knowledge base: https://www.gokulakrishnan.dev/knowledge

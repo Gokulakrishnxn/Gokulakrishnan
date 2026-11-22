@@ -8,6 +8,32 @@ export function GitHubIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+// LinkedIn "in" mark in brand blue
+export function LinkedInLogo(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+      <rect width="24" height="24" rx="4" fill="#0A66C2" />
+      <path
+        fill="#fff"
+        d="M7.1 9.3h-2.6V19h2.6V9.3ZM5.8 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm13.7 8.3c0-2.6-.6-4.3-3.5-4.3-1.4 0-2.4.8-2.8 1.5V9.3h-2.5V19h2.6v-4.8c0-1.3.2-2.5 1.8-2.5s1.6 1.5 1.6 2.6V19h2.8v-5.7Z"
+      />
+    </svg>
+  );
+}
+
+// Gmail's four-colour M (2020 mark)
+export function GmailLogo(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="52 42 88 66" aria-hidden {...props}>
+      <path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6" />
+      <path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15" />
+      <path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2" />
+      <path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92" />
+      <path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2" />
+    </svg>
+  );
+}
+
 export function XIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
