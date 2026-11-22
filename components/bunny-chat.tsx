@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 type Turn = { role: "user" | "assistant"; content: string };
 
 const SUGGESTIONS = ["How can I work with him?"];
-const PANEL_W = 420;
 
 /** The footer bunny's face, ears and all, drawn the same way (type characters in an SVG). */
 function BunnyGlyph({ className }: { className?: string }) {
@@ -123,14 +122,16 @@ export function BunnyChat({
     ask(question);
   }
 
-  // Pinned to the page just above the bunny on every screen size, so it never covers the
-  // footer and moves with the page as you scroll. Phones get the full width (up to 420px).
+  // Pinned to the page just above the bunny, as wide as the page column (lined up with the
+  // footer), so it never covers the footer and moves with the page as you scroll.
   const frame: React.CSSProperties = (() => {
     if (!anchor || typeof window === "undefined") return { position: "fixed", left: 12, right: 12, bottom: 12, zIndex: 50 };
+    const column = document.querySelector("footer")?.getBoundingClientRect();
+    if (column) {
+      return { position: "absolute", left: column.left + window.scrollX, top: anchor.top - 12, width: column.width, zIndex: 50 };
+    }
     const vw = document.documentElement.clientWidth;
-    const width = Math.min(PANEL_W, vw - 24);
-    const left = Math.min(Math.max(window.scrollX + 12, anchor.left - 12), window.scrollX + vw - width - 12);
-    return { position: "absolute", left, top: anchor.top - 12, width, zIndex: 50 };
+    return { position: "absolute", left: window.scrollX + 12, top: anchor.top - 12, width: vw - 24, zIndex: 50 };
   })();
   const wide = !!anchor;
 
@@ -157,7 +158,7 @@ export function BunnyChat({
             <div
               ref={scroller}
               data-lenis-prevent
-              className="flex max-h-[min(50vh,340px)] flex-col gap-1.5 overflow-y-auto overscroll-contain px-1 [mask-image:linear-gradient(to_bottom,transparent,#000_18px)]"
+              className="flex max-h-[min(50vh,340px)] flex-col gap-1.5 overflow-y-auto overscroll-contain rounded-2xl bg-gradient-to-b from-background/0 via-background/85 to-background px-1 [mask-image:linear-gradient(to_bottom,transparent,#000_18px)]"
             >
               {turns.length === 0 ? (
                 <div className="flex flex-wrap justify-start gap-1.5 pt-4">
@@ -169,7 +170,7 @@ export function BunnyChat({
                       initial={reduced ? false : { opacity: 0, y: 10, scale: 0.9, filter: "blur(4px)" }}
                       animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                       transition={{ ...SPRING, delay: 0.3 + 0.07 * i }}
-                      className="liquid-glass rounded-full px-3 py-1 text-[0.75rem] text-foreground/80 transition-colors hover:text-foreground"
+                      className="rounded-full border border-border bg-background px-3 py-1 text-[0.75rem] text-foreground/80 shadow-[0_6px_18px_-8px_rgba(0,0,0,0.35)] transition-colors hover:bg-muted hover:text-foreground"
                     >
                       {q}
                     </motion.button>
@@ -185,8 +186,8 @@ export function BunnyChat({
                       className={cn(
                         "max-w-[85%] rounded-2xl px-3 py-1.5 text-[0.8125rem] leading-relaxed",
                         t.role === "user"
-                          ? "self-end rounded-br-md bg-foreground text-background"
-                          : "liquid-glass self-start rounded-bl-md text-foreground",
+                          ? "self-end rounded-br-md bg-foreground text-background shadow-[0_6px_18px_-8px_rgba(0,0,0,0.35)]"
+                          : "self-start rounded-bl-md border border-border bg-background text-foreground shadow-[0_6px_18px_-8px_rgba(0,0,0,0.35)]",
                       )}
                     >
                       {t.content || (
