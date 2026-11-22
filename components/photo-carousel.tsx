@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import Image from "next/image";
 
 // width/height are the files' real pixel sizes, so each photo keeps its own shape
@@ -24,15 +25,56 @@ const MIN_RATIO = 2 / 3;
 const LOOP_SECONDS = 60;
 
 /**
- * Auto-scrolling strip of photos, moving right to left. Every photo has the same height
- * and its own width. Pauses on hover or focus; with reduced motion it becomes a plain
- * horizontal scroller.
+ * Auto-scrolling strip of photos, moving right to left in an endless loop. Every photo has
+ * the same height and its own width. Pauses on hover or focus; with reduced motion it
+ * becomes a plain horizontal scroller.
  */
 export function PhotoCarousel() {
   // two copies of the set so the loop has no seam
   const loop = [...photos, ...photos];
   // stop while the pointer is over the strip (or it has keyboard focus)
   const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
+  const track = useRef<HTMLUListElement>(null);
+  const anim = useRef<Animation | null>(null);
+
+  // A true loop: slide exactly one set of photos (measured in pixels, gap included), then
+  // the second copy sits where the first began and the animation repeats without a seam.
+  // Re-measured on resize (the photos are 200px tall on phones, 220px above), keeping the
+  // current position so nothing jumps.
+  useLayoutEffect(() => {
+    const el = track.current;
+    if (!el || reduce) return;
+    const start = () => {
+      const items = el.children;
+      // fractional pixels: photo widths come from aspect ratios, so whole-pixel offsets
+      // would leave a sub-pixel hitch at the seam
+      const distance = items[photos.length].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
+      if (distance <= 0) return;
+      const progress = anim.current?.effect?.getComputedTiming().progress ?? 0;
+      anim.current?.cancel();
+      const a = el.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-distance}px)` }], {
+        duration: LOOP_SECONDS * 1000,
+        iterations: Infinity,
+        easing: "linear",
+      });
+      a.currentTime = (progress ?? 0) * LOOP_SECONDS * 1000;
+      anim.current = a;
+    };
+    start();
+    const ro = new ResizeObserver(start);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      anim.current?.cancel();
+      anim.current = null;
+    };
+  }, [reduce]);
+
+  useEffect(() => {
+    if (paused) anim.current?.pause();
+    else anim.current?.play();
+  }, [paused]);
 
   return (
     <div
@@ -44,10 +86,7 @@ export function PhotoCarousel() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <ul
-        style={{ animationDuration: `${LOOP_SECONDS}s`, animationPlayState: paused ? "paused" : "running" }}
-        className="carousel-track flex w-max gap-3"
-      >
+      <ul ref={track} className="flex w-max gap-3 will-change-transform">
         {loop.map((p, i) => {
           const copy = i >= photos.length;
           return (

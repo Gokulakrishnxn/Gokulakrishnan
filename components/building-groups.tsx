@@ -6,6 +6,7 @@ export type BuildingItem = {
   name: string;
   /** app icon in /public */
   icon: string;
+  /** the product's own page */
   href?: string;
   tagline?: string;
 };
@@ -30,7 +31,7 @@ function Tile({ item, className }: { item: BuildingItem; className?: string }) {
 
 /**
  * "Building": one row per group. A small mono label on the left, then each item as an
- * app-icon tile and its name, wrapping. Long rows collapse into a "+N" pill.
+ * app-icon tile and its name, linking to the product's own page.
  */
 export function BuildingGroups({ groups }: { groups: BuildingGroup[] }) {
   return (
@@ -45,7 +46,6 @@ export function BuildingGroups({ groups }: { groups: BuildingGroup[] }) {
             </dt>
             <dd className="m-0 flex flex-wrap items-center gap-x-5 gap-y-2.5">
               {shown.map((item) => {
-                const external = item.href?.startsWith("http");
                 const inner = (
                   <>
                     <Tile
@@ -55,16 +55,9 @@ export function BuildingGroups({ groups }: { groups: BuildingGroup[] }) {
                     <span className="transition-colors duration-150 group-hover:text-foreground">{item.name}</span>
                   </>
                 );
-                const cls =
-                  "group inline-flex items-center gap-2 text-[0.875rem] text-foreground/75 outline-offset-4";
+                const cls = "group inline-flex items-center gap-2 text-[0.875rem] text-foreground/75 outline-offset-4";
                 return item.href ? (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    title={item.tagline}
-                    className={cls}
-                    {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  >
+                  <Link key={item.name} href={item.href} title={item.tagline} className={cls}>
                     {inner}
                   </Link>
                 ) : (
@@ -77,7 +70,7 @@ export function BuildingGroups({ groups }: { groups: BuildingGroup[] }) {
               {rest.length > 0 && (
                 <span
                   title={rest.map((r) => r.name).join(", ")}
-                  className="group inline-flex items-center gap-2 rounded-full border border-border py-1 pr-3 pl-1 text-[0.875rem] text-muted-foreground transition-colors hover:text-foreground"
+                  className="inline-flex items-center gap-2 rounded-full border border-border py-1 pr-3 pl-1 text-[0.875rem] text-muted-foreground"
                 >
                   <span className="flex -space-x-1.5">
                     {rest.slice(0, 3).map((r) => (

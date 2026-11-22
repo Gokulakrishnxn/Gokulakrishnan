@@ -1,6 +1,7 @@
 import { posts } from "@/content/posts";
 import { redis } from "@/lib/redis";
 import { site } from "@/lib/site";
+import { landingSlugs } from "@/lib/project-media";
 import { getUmamiPageviews } from "@/lib/umami";
 
 // only real pages get a counter, so nobody can fill Redis with made-up keys
@@ -11,6 +12,7 @@ const PAGES = new Set([
   "/contact",
   "/privacy",
   ...posts.map((post) => `/blog/${post.slug}`),
+  ...[...landingSlugs, "clipy"].map((slug) => `/projects/${slug}`),
 ]);
 
 // a new key per reset date, so moving site.viewsSince starts every counter at 0

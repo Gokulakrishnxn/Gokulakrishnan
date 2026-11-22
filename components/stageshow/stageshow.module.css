@@ -1,0 +1,11 @@
+/* Shared Stageshow frame. The stage is a screen, so it keeps its own colours in both site themes. */
+.wrap{position:relative;left:50%;transform:translateX(-50%);width:min(960px,calc(100vw - 32px));margin:40px 0 30px}
+.frame{position:relative;width:100%;overflow:hidden;border-radius:22px;border:1px solid var(--border);box-shadow:0 18px 60px -30px #1c233a66;background:#0e1016}
+.stage{position:absolute;top:0;left:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,0,.2,1);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;color:#f4f4f6}
+.keys{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);padding:8px 16px;border-radius:12px;font-size:17px;font-weight:600;letter-spacing:.04em;color:#fff;background:#0d0f16cc;backdrop-filter:blur(12px);box-shadow:0 0 0 .5px #ffffff30;white-space:nowrap}
+.cursor{position:absolute;left:0;top:0;margin:-2px 0 0 -2px;pointer-events:none;filter:drop-shadow(0 2px 3px #0006);z-index:20}
+.caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px 0;font-size:12.5px;color:var(--muted-foreground)}
+.pause{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--border);color:var(--foreground);cursor:pointer}
+.pause:hover{background:var(--muted)}
+.pause:focus-visible{outline:2px solid #488bf5;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.stage{transition:none}}

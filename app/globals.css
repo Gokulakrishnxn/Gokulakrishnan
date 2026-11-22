@@ -846,15 +846,10 @@
   .pill-blink { animation: none; }
 }
 
-/* work carousel: drifts right to left; the track holds two copies, so 0 -> -50% loops seamlessly */
-@keyframes carousel-rtl {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 0.375rem)); }
-}
-.carousel-track { animation: carousel-rtl 60s linear infinite; }
+/* photo carousel: the loop itself runs from the component (exact pixel distance);
+   with reduced motion it stays still and scrolls by hand */
 @media (prefers-reduced-motion: reduce) {
   .carousel { overflow-x: auto; mask-image: none; }
-  .carousel-track { animation: none; }
 }
 
 /* ===================== v2 home (mockup look) ===================== */

@@ -19,6 +19,7 @@
 ## Projects
 - [Finlio](https://www.finlio.app): A personal finance teammate. One view of your money and a brief before the market opens.
 - [Kivo](https://www.trykivo.space/): On-device dictation for macOS. Rust, Tauri.
+- [Jobs](https://github.com/Gokulakrishnxn/Jobs): An interactive treemap of India's labour market, 367 occupations by pay, growth outlook, education and AI exposure. Built from NCO-2015, Census 2011 and PLFS 2023-24, with growth and AI exposure estimated by Gemini. Python, open data. Adapted from Andrej Karpathy's US Job Market Visualizer.
 - [PeterOS](https://github.com/Gokulakrishnxn/Peteros): An open-source, chat-first Android OS concept with on-device AI. In design, Apache 2.0.
 - [Quarix](https://www.quarix.one): Design and AI engineering studio.
 

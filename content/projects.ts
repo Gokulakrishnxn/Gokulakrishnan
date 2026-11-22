@@ -1,5 +1,5 @@
 export type Project = {
-  slug: "finlio" | "kivo" | "clipy" | "peteros" | "quarix";
+  slug: "finlio" | "kivo" | "clipy" | "jobs" | "peteros" | "quarix";
   name: string;
   /** the short line in the list row */
   tagline: string;
@@ -48,6 +48,18 @@ export const projects: Project[] = [
       { kind: "github", href: "https://github.com/Gokulakrishnxn/Clipy" },
       { kind: "website", href: "/projects/clipy" },
     ],
+  },
+  {
+    slug: "jobs",
+    name: "Jobs",
+    tagline: "India's job market, at a glance.",
+    year: "2026",
+    description:
+      "An interactive treemap of India's labour market: 367 occupations and about 362.5M workers, coloured by pay, growth outlook, education or AI exposure. Built from NCO-2015, Census 2011 and PLFS 2023-24, and open about which layers are official and which are estimated.",
+    why: "The US has one handbook that puts pay, growth and education side by side for every job. India has none. So I pulled the closest official source for each layer into one view, marked plainly where Gemini fills the gaps. Adapted from Andrej Karpathy's US Job Market Visualizer.",
+    status: "Open data",
+    stack: { label: "Stack", items: ["Python", "HTML", "Gemini"] },
+    links: [{ kind: "github", href: "https://github.com/Gokulakrishnxn/Jobs" }],
   },
   {
     slug: "peteros",

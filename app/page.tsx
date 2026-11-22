@@ -27,6 +27,7 @@ import { posts } from "@/content/posts";
 import { projects } from "@/content/projects";
 import { stack } from "@/content/stack";
 import { homeGraph, JsonLd } from "@/lib/seo";
+import { projectHref, projectIcon } from "@/lib/project-media";
 import { site } from "@/lib/site";
 
 const orgLogo = {
@@ -34,13 +35,6 @@ const orgLogo = {
   quarix: <QuarixLogo />,
   hits: <HindustanLogo />,
 } as const;
-
-const appIcon: Record<string, string> = {
-  finlio: "/logos/apps/finlio.png",
-  kivo: "/logos/apps/kivo.svg",
-  clipy: "/clipy/icon.svg",
-  quarix: "/logos/apps/quarix.svg",
-};
 
 // Products are shipped apps, Open source has a public repo, Studio is Quarix
 const groupOf = (p: (typeof projects)[number]) =>
@@ -55,9 +49,9 @@ const buildingGroups: BuildingGroup[] = ["Products", "Open source"]
       .filter((p) => p.slug !== "peteros" && groupOf(p) === label)
       .map((p) => ({
         name: p.name,
-        icon: appIcon[p.slug],
+        icon: projectIcon[p.slug],
         tagline: p.tagline,
-        href: (p.links.find((l) => l.kind === "website") ?? p.links[0])?.href,
+        href: projectHref(p.slug),
       })),
   }))
   .filter((g) => g.items.length > 0);
