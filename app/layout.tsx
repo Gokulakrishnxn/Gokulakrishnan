@@ -6,6 +6,7 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { PreviewClamp } from "@/components/preview-clamp";
 import { AnimatedFavicon } from "@/components/animated-favicon";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { alternates } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <PreviewClamp />
           <AnimatedFavicon />
+          <SmoothScroll />
           {/* Umami analytics (cookieless). Production builds only, so local dev isn't counted */}
           {process.env.NODE_ENV === "production" && (
             <Script

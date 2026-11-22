@@ -1,7 +1,7 @@
 // Mirrors the résumé on the previous gokulakrishnan.dev and /resume.pdf
 export const resume = {
   name: "Gokulakrishnan",
-  location: "Pondicherry, India",
+  location: "India",
   phone: "+91 7418232796",
   links: [
     { label: "github.com/Gokulakrishnxn", href: "https://github.com/Gokulakrishnxn" },

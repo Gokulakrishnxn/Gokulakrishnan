@@ -121,12 +121,18 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
-  /* laptops and up: everything is sized in rem, so a larger root scales the whole page
-     (column ~660px, body text 16.8px) while phones and tablets keep the compact layout.
-     xl, not lg: below 1280px the margin notes wouldn't fit beside the wider column */
+  /* Everything is sized in rem, so the root size scales the whole page. Phones and
+     tablets stay at 100% (body text 14px); larger screens step up gently rather than the
+     old single 120% jump, which made laptops look oversized.
+     xl (1280px) is where the margin notes fit beside the wider column. */
   @media (min-width: 80rem) {
     html {
-      font-size: 120%;
+      font-size: 106%;
+    }
+  }
+  @media (min-width: 100rem) {
+    html {
+      font-size: 110%;
     }
   }
   body {
@@ -828,4 +834,143 @@
   .link-ico {
     transition: none !important;
   }
+}
+
+/* pill nav: the buddy blinks every few seconds */
+@keyframes pill-blink {
+  0%, 92%, 100% { scale: 1 1; }
+  95% { scale: 1 0.1; }
+}
+.pill-blink { animation: pill-blink 4.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .pill-blink { animation: none; }
+}
+
+/* photo carousel: the loop itself runs from the component (exact pixel distance);
+   with reduced motion it stays still and scrolls by hand */
+@media (prefers-reduced-motion: reduce) {
+  .carousel { overflow-x: auto; mask-image: none; }
+}
+
+/* ===================== v2 home (mockup look) ===================== */
+:root { --mk-accent: #e5489a; --mk-ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dark { --mk-accent: #f472b6; }
+
+/* soft pink glow drifting behind the header */
+.mk-glow {
+  position: fixed;
+  inset: -20vh -20vw auto;
+  height: 60vh;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(40% 50% at 50% 0%, color-mix(in srgb, var(--mk-accent) 10%, transparent), transparent 70%);
+  animation: mk-drift 14s ease-in-out infinite alternate;
+}
+@keyframes mk-drift { to { transform: translateX(8vw); } }
+
+/* fade + un-blur when scrolled into view */
+.mk-reveal {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(10px);
+  transition: opacity 0.7s var(--mk-ease), filter 0.7s var(--mk-ease), transform 0.7s var(--mk-ease);
+}
+.mk-reveal.in { opacity: 1; filter: none; transform: none; }
+
+/* headline: words arrive one by one, "think." keeps a shine */
+.mk-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(6px);
+  animation: mk-word 0.6s var(--mk-ease) forwards;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+@keyframes mk-word { to { opacity: 1; filter: none; transform: none; } }
+.mk-shine {
+  background: linear-gradient(90deg, var(--foreground) 0%, var(--foreground) 40%, var(--mk-accent) 50%, var(--foreground) 60%, var(--foreground) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: mk-word 0.6s var(--mk-ease) forwards, mk-shine 3.5s 1.2s ease-in-out infinite;
+}
+@keyframes mk-shine { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-glow, .mk-word, .mk-shine { animation: none !important; }
+  .mk-reveal, .mk-word { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
+  .mk-shine { color: var(--foreground); }
+}
+
+/* ===================== liquid glass (pill nav) =====================
+   Frosted, see-through surface: heavy blur + saturation pulls colour from what's
+   behind it, a bright rim on the top edge, a specular sheen and a soft inner glow. */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.38));
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 0 18px rgba(255, 255, 255, 0.35),
+    0 0 0 0.5px rgba(0, 0, 0, 0.06),
+    0 12px 32px -10px rgba(0, 0, 0, 0.22),
+    0 2px 6px -2px rgba(0, 0, 0, 0.08);
+}
+/* specular sheen across the top */
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(120% 70% at 30% -10%, rgba(255, 255, 255, 0.75), transparent 55%),
+    radial-gradient(80% 60% at 100% 120%, rgba(255, 255, 255, 0.25), transparent 60%);
+  opacity: 0.8;
+}
+/* thin bright rim that fades down the sides */
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1) 45%, rgba(255, 255, 255, 0.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.dark .liquid-glass {
+  background: linear-gradient(180deg, rgba(60, 60, 66, 0.55), rgba(28, 28, 32, 0.42));
+  -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(0.95);
+  backdrop-filter: blur(22px) saturate(170%) brightness(0.95);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+    inset 0 0 18px rgba(255, 255, 255, 0.05),
+    0 0 0 0.5px rgba(0, 0, 0, 0.5),
+    0 14px 36px -10px rgba(0, 0, 0, 0.6);
+}
+.dark .liquid-glass::before {
+  background:
+    radial-gradient(120% 70% at 30% -10%, rgba(255, 255, 255, 0.18), transparent 55%),
+    radial-gradient(80% 60% at 100% 120%, rgba(255, 255, 255, 0.06), transparent 60%);
+}
+.dark .liquid-glass::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.12));
+}
+
+/* no backdrop-filter support: fall back to a solid surface so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass { background: #fff; }
+  .dark .liquid-glass { background: #1c1c20; }
 }

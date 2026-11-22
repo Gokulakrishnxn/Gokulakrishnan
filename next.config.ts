@@ -17,12 +17,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
-  // the page was called Works; keep old links (and their search ranking) pointing at it
+  // the Works page became Projects, and Projects is now the home page's Building section;
+  // keep old links (and their search ranking) landing there. /projects/clipy still exists.
   async redirects() {
     return [
-      { source: "/works", destination: "/projects", permanent: true },
+      { source: "/projects", destination: "/#building", permanent: true },
+      { source: "/works", destination: "/#building", permanent: true },
       // only the old project pages; /works/*.png still serves the home page's preview images
-      { source: "/works/:slug(finlio|kivo|peteros|quarix)", destination: "/projects#:slug", permanent: true },
+      { source: "/works/:slug(finlio|kivo|peteros|quarix)", destination: "/#building", permanent: true },
       // a removed post; old links land on the blog instead of a 404
       { source: "/blog/aria", destination: "/blog", permanent: true },
     ];
@@ -35,7 +37,11 @@ const nextConfig: NextConfig = {
     ];
   },
   // room for an image uploaded from the blog dashboard (Vercel caps requests at 4.5 MB)
-  experimental: { serverActions: { bodySizeLimit: "4mb" } },
+  experimental: {
+    serverActions: { bodySizeLimit: "4mb" },
+    // marks this app as upgraded by the Next.js security agent (16.4.2 -> 16.4.6)
+    agentUpgrade: "security",
+  },
   cacheComponents: true,
   partialPrefetching: true,
   pageExtensions: ["ts", "tsx", "md", "mdx"],

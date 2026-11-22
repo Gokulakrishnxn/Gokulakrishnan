@@ -8,7 +8,6 @@ import { site } from "@/lib/site";
 
 const links = [
   { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy" },
   { href: "/llm.txt", label: "llm.txt" },
 ];
 
@@ -20,8 +19,7 @@ export function Footer() {
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 sm:flex-nowrap">
         <p className="flex min-w-0 items-center gap-2">
           <span className="truncate">
-            <LocalTime timeZone={site.location.timeZone} /> in {site.location.city},{" "}
-            {site.location.country}
+            <LocalTime timeZone={site.location.timeZone} /> in {site.location.country}
           </span>
           <FooterPet timeZone={site.location.timeZone} />
         </p>

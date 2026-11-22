@@ -9,6 +9,8 @@ export type YearListItem = {
   meta?: string;
   right?: string;
   external?: boolean;
+  /** small accent label after the title, like benji.org's "New" */
+  badge?: string;
 };
 
 // benji.org writing list: year column, title, dd/mm on the right
@@ -23,7 +25,7 @@ export function YearList({ items }: { items: YearListItem[] }) {
     <ul>
       {[...groups].map(([year, group]) => (
         <li key={year} className="flex border-b border-border last:border-b-0">
-          <span className="w-[4.5rem] shrink-0 py-3 text-sm text-muted-foreground sm:w-[9rem]">
+          <span className="w-[3.25rem] shrink-0 py-3 text-sm text-muted-foreground sm:w-[9rem]">
             {year}
           </span>
           <ul className="min-w-0 flex-1">
@@ -34,8 +36,11 @@ export function YearList({ items }: { items: YearListItem[] }) {
                   {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
                   className="group flex items-baseline justify-between gap-4 py-3 text-sm"
                 >
-                  <span className="truncate transition-opacity duration-150 group-hover:opacity-60">
+                  <span className="min-w-0 transition-opacity duration-150 group-hover:opacity-60 sm:truncate">
                     {item.title}
+                    {item.badge && (
+                      <span className="ml-2 text-[0.8125rem] text-[var(--mk-accent)]">{item.badge}</span>
+                    )}
                     {item.meta && (
                       <span className="ml-2 hidden text-muted-foreground sm:inline">
                         {item.meta}
