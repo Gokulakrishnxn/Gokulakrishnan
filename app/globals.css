@@ -55,6 +55,11 @@
   --gh-3: #30a14e;
   --gh-4: #216e39;
 
+  --cc-1: #f6d7c6;
+  --cc-2: #eeaa86;
+  --cc-3: #d97750;
+  --cc-4: #a8481f;
+
   /* motion tokens (benji.org + transitions.dev) */
   --ease-snappy: cubic-bezier(0.175, 0.885, 0.32, 1.1);
   --ease-smooth: cubic-bezier(0.19, 1, 0.22, 1);
@@ -111,6 +116,11 @@
   --gh-2: #006d32;
   --gh-3: #26a641;
   --gh-4: #39d353;
+
+  --cc-1: #4a2a1d;
+  --cc-2: #7a3c22;
+  --cc-3: #c0643a;
+  --cc-4: #f0a27a;
 }
 
 @layer base {
@@ -377,6 +387,11 @@
 .heat-l2 { fill: var(--gh-2); stroke: var(--gh-2); }
 .heat-l3 { fill: var(--gh-3); stroke: var(--gh-3); }
 .heat-l4 { fill: var(--gh-4); stroke: var(--gh-4); }
+/* Claude Code footer heatmap: same geometry, clay ramp */
+.heat-cc .heat-l1 { fill: var(--cc-1); stroke: var(--cc-1); }
+.heat-cc .heat-l2 { fill: var(--cc-2); stroke: var(--cc-2); }
+.heat-cc .heat-l3 { fill: var(--cc-3); stroke: var(--cc-3); }
+.heat-cc .heat-l4 { fill: var(--cc-4); stroke: var(--cc-4); }
 .heat-out {
   opacity: 0.25;
   transition: opacity 0.2s;

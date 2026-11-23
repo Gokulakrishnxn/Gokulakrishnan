@@ -1,0 +1,101 @@
+{
+  "updated": "2026-11-23",
+  "days": [
+    {
+      "date": "2026-11-05",
+      "tokens": 39690,
+      "requests": 32,
+      "sessions": 1
+    },
+    {
+      "date": "2026-11-06",
+      "tokens": 605466,
+      "requests": 407,
+      "sessions": 3
+    },
+    {
+      "date": "2026-11-08",
+      "tokens": 0,
+      "requests": 1,
+      "sessions": 1
+    },
+    {
+      "date": "2026-11-09",
+      "tokens": 256,
+      "requests": 3,
+      "sessions": 1
+    },
+    {
+      "date": "2026-11-10",
+      "tokens": 429513,
+      "requests": 141,
+      "sessions": 2
+    },
+    {
+      "date": "2026-11-11",
+      "tokens": 375703,
+      "requests": 240,
+      "sessions": 6
+    },
+    {
+      "date": "2026-11-12",
+      "tokens": 23065,
+      "requests": 43,
+      "sessions": 1
+    },
+    {
+      "date": "2026-11-13",
+      "tokens": 55734,
+      "requests": 44,
+      "sessions": 2
+    },
+    {
+      "date": "2026-11-16",
+      "tokens": 115247,
+      "requests": 37,
+      "sessions": 2
+    },
+    {
+      "date": "2026-11-17",
+      "tokens": 465057,
+      "requests": 434,
+      "sessions": 4
+    },
+    {
+      "date": "2026-11-18",
+      "tokens": 187779,
+      "requests": 367,
+      "sessions": 5
+    },
+    {
+      "date": "2026-11-19",
+      "tokens": 32295,
+      "requests": 61,
+      "sessions": 3
+    },
+    {
+      "date": "2026-11-20",
+      "tokens": 854210,
+      "requests": 939,
+      "sessions": 20
+    },
+    {
+      "date": "2026-11-21",
+      "tokens": 173513,
+      "requests": 311,
+      "sessions": 5
+    },
+    {
+      "date": "2026-11-22",
+      "tokens": 26427,
+      "requests": 78,
+      "sessions": 2
+    },
+    {
+      "date": "2026-11-23",
+      "tokens": 327965,
+      "requests": 443,
+      "sessions": 3
+    }
+  ]
+}

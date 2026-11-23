@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
+import { ClaudeUsage } from "@/components/claude-usage";
 import { FooterPet } from "@/components/footer-pet";
 import { LocalTime } from "@/components/local-time";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -14,6 +15,9 @@ const links = [
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-border pt-6 text-[0.8125rem] text-muted-foreground">
+      <section aria-label="Claude Code activity" className="mb-6">
+        <ClaudeUsage />
+      </section>
       {/* one line from sm up: the place name truncates before anything wraps; on phones the
           links drop to their own row */}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 sm:flex-nowrap">
