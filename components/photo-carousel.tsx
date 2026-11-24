@@ -12,8 +12,6 @@ const photos = [
   { src: "/photos/coding.webp", alt: "A laptop with code open beside an iced coffee", width: 736, height: 981 },
   { src: "/photos/sunset.webp", alt: "Gokulakrishnan on the rocks by a stream at sunset", width: 720, height: 1278 },
   { src: "/photos/snow-valley.jpg", alt: "Lying back in the snow in a mountain valley under a clear blue sky", width: 784, height: 1184 },
-  { src: "/photos/class-selfie.webp", alt: "A class selfie with friends in signed white shirts", width: 1350, height: 899 },
-  { src: "/photos/friends.jpg", alt: "Five friends sitting together, smiling, one giving a thumbs up", width: 1688, height: 2000 },
   { src: "/photos/campus.webp", alt: "A selfie with friends on campus", width: 720, height: 1200 },
 ];
 
