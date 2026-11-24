@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Newsreader } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { PreviewClamp } from "@/components/preview-clamp";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PreviewClamp />
           <AnimatedFavicon />
           <SmoothScroll />
+          <Analytics />
           {/* Umami analytics (cookieless). Production builds only, so local dev isn't counted */}
           {process.env.NODE_ENV === "production" && (
             <Script
