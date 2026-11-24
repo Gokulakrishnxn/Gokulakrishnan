@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Eye } from "lucide-react";
+import { BarChart3, Eye } from "lucide-react";
 import { AnimatedNumber } from "@/components/animated-number";
 import { cn } from "@/lib/utils";
 
@@ -44,21 +45,39 @@ export function PageViews({ className }: { className?: string }) {
     };
   }, [pathname, home]);
 
-  if (!home) return null;
+  const count = home && views && views.path === pathname ? views.count : null;
 
-  const count = views && views.path === pathname ? views.count : null;
-
-  const title = count === null ? "Page views" : `${count.toLocaleString("en-US")} views of the home page`;
+  const title = !home
+    ? "Site analytics"
+    : count === null
+      ? "Page views"
+      : `${count.toLocaleString("en-US")} views of the home page`;
 
   return (
-    <span title={title} className={cn("inline-flex items-center gap-1.5 text-muted-foreground tabular-nums", className)}>
-      <Eye className="size-3.5" aria-hidden />
-      {count === null ? (
-        <span aria-hidden className="inline-block h-[0.7em] w-5 animate-pulse rounded-sm bg-muted" />
-      ) : (
-        <AnimatedNumber value={count} />
-      )}
-      <span className="sr-only">views</span>
-    </span>
+    <Link
+        href="/analytics"
+        title={`${title} · see all analytics`}
+        className={cn(
+          "inline-flex min-h-8 items-center gap-1.5 rounded-md text-muted-foreground tabular-nums transition-colors duration-150 hover:text-foreground",
+          className,
+        )}
+      >
+        {home ? (
+          <>
+            <Eye className="size-3.5" aria-hidden />
+            {count === null ? (
+              <span aria-hidden className="inline-block h-[0.7em] w-5 animate-pulse rounded-sm bg-muted" />
+            ) : (
+              <AnimatedNumber value={count} />
+            )}
+            <span className="sr-only">views, see all analytics</span>
+          </>
+        ) : (
+          <>
+            <BarChart3 className="size-3.5" aria-hidden />
+            <span className="sr-only">Open site analytics</span>
+          </>
+        )}
+    </Link>
   );
 }

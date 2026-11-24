@@ -14,7 +14,7 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
   - The GK logo animates in a loop in the nav and the browser-tab icon.
   - A bunny beside the clock in the footer sleeps at night in Pondicherry and blinks during the day.
   - A blue verified tick sits next to the name.
-  - Each page has a view count with an eye icon.
+  - The home page shows a view count with an eye icon. Tap it (or the chart icon on other pages) to open the public `/analytics` page: views, visitors, people online now, a daily chart, and top countries, pages, referrers, browsers, systems and devices. It is anonymous and aggregate-only.
 - **Responsive**: tested from 280px to 1440px. Phones get a menu button, and every tap target is at least 32px. Every animation respects reduced motion.
 
 ## Stack
@@ -27,7 +27,31 @@ The post [How I designed this portfolio](content/blog/designing-this-portfolio.m
 | Components | `shadcn` CLI and `cn`, rare-ui `rail-toc` and `emoji-reaction` |
 | Motion | `motion`, [transitions.dev](https://transitions.dev) CSS snippets |
 | Icons and logos | `lucide-react`, `simple-icons`, `react-apple-emojis`, hand-drawn SVG marks in `components/icons.tsx` |
-| Data | `@upstash/redis`, [Umami](https://umami.is) analytics, the GitHub contributions API, Resend for contact emails (optional) |
+| Data | `@upstash/redis`, [Umami](https://umami.is) analytics (powers the public analytics panel), [Vercel Analytics](https://vercel.com/docs/analytics) (`@vercel/analytics`, private dashboard), the GitHub contributions API, Resend for contact emails (optional) |
+
+### Design inspiration and resources
+
+The sites and component libraries that shaped the design. They are also collected on the site's [Knowledge page](content/knowledge.ts).
+
+| Resource | What it is |
+| --- | --- |
+| [transitions.dev](https://transitions.dev) | UI transition snippets (used for the number pop-in and other motion) |
+| [21st](https://21st.dev) | Community-made React UI components |
+| [Beautiful UI](https://beautifului.dev) | Primitives for AI-native interfaces |
+| [Rare UI](https://www.rareui.com) | Components (`rail-toc`, `emoji-reaction` come from here) |
+| [Arc UI](https://uiarc.dev) | React UI library for AI agents |
+| [23rd](https://23rd.dev) | Opinionated UI components |
+| [useLayouts](https://uselayouts.com) | Animated React components |
+| [EasyUI](https://easyui.site) | Components |
+| [ObsidianUI](https://obsidianui.dev) | React and Tailwind components |
+| [Bencho](https://bencho.dev) | Interactive components and micro-interactions |
+| [animos](https://animos.app) | Motion templates |
+| [Amicro](https://amicro.dev) | Small motion details |
+| [Cuelume](https://cuelume.dev) | Interaction sounds for the web |
+| [Refero](https://refero.design) | UI and UX design references |
+| [Mobbin](https://mobbin.com) | iOS and web app design patterns |
+| [before.click](https://before.click) | App Store screenshot inspiration |
+| [Vibrant Design](https://vibrant.design) | Best of the internet |
 
 ## Getting started
 
@@ -55,7 +79,7 @@ All of them are optional. Without them the site still works: counts show 0, and 
 | Variable | Used for |
 | --- | --- |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Post reactions, page views when Umami isn't set, and saving contact messages |
-| `UMAMI_API_KEY` | Per-page view counts in the footer, read from Umami (Umami → Settings → API keys) |
+| `UMAMI_API_KEY` | Footer view counts and the public analytics panel, read from Umami (Umami → Settings → API keys). Server-side only; it is never sent to the browser. |
 | `RESEND_API_KEY` | Emailing contact messages |
 | `CONTACT_FROM`, `CONTACT_TO` | Sender and recipient for those emails. `CONTACT_TO` defaults to the site email. |
 
@@ -92,7 +116,7 @@ Add an entry to `certifications` in `content/achievements.ts`. The Certification
 
 ```
 app/                 routes: home, projects, blog, resume, contact, privacy
-  api/               reactions, views, contact
+  api/               reactions, views, analytics, contact
   rss.xml/           the blog's RSS feed
 components/          UI: nav, footer, ⌘K menu, lists, logos, animations
   ui/                rare-ui components (rail-toc, emoji-reaction)

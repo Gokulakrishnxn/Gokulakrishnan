@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/knowledge", priority: 0.5, lastModified: site.updated },
     { path: "/contact", priority: 0.5, lastModified: site.updated },
     { path: "/privacy", priority: 0.2, lastModified: site.updated },
+    { path: "/analytics", priority: 0.2, lastModified: site.updated },
   ].map(({ path, priority, lastModified }) => ({ url: `${site.url}${path}`, lastModified, priority }));
   const blog = posts.map((post) => ({
     url: `${site.url}/blog/${post.slug}`,
