@@ -5,6 +5,7 @@ export const projectIcon: Record<Project["slug"], string> = {
   finlio: "/logos/apps/finlio.png",
   kivo: "/logos/apps/kivo.svg",
   clipy: "/clipy/icon.svg",
+  tidy: "/logos/apps/tidy.png",
   jobs: "/logos/apps/jobs.svg",
   peteros: "/logos/apps/kivo.svg", // not shown anywhere yet; PeterOS has its own site
   quarix: "/logos/apps/quarix.svg",
@@ -18,7 +19,7 @@ export const projectBanner: Partial<Record<Project["slug"], string>> = {
 };
 
 // Projects that get the shared landing page. Clipy has its own page; PeterOS has its own site.
-export const landingSlugs: Project["slug"][] = ["finlio", "kivo", "jobs", "quarix"];
+export const landingSlugs: Project["slug"][] = ["finlio", "kivo", "tidy", "jobs", "quarix"];
 
 /** Where a project's name links to from the home page */
 export function projectHref(slug: Project["slug"]) {

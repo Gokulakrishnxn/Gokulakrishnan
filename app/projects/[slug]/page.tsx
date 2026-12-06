@@ -6,6 +6,7 @@ import { ProductLanding, type LandingAction } from "@/components/product-landing
 import { FinlioStage } from "@/components/stages/finlio-stage";
 import { JobsStage } from "@/components/stages/jobs-stage";
 import { KivoStage } from "@/components/stages/kivo-stage";
+import { TidyStage } from "@/components/stages/tidy-stage";
 import { projects, type Project } from "@/content/projects";
 import { landingSlugs, projectIcon } from "@/lib/project-media";
 import { alternates } from "@/lib/seo";
@@ -51,6 +52,29 @@ const LANDINGS: Partial<Record<Project["slug"], Landing>> = {
       { title: "Never leaves your Mac", body: "Transcription runs on-device. Your microphone isn't streamed to a server." },
       { title: "Three times your typing", body: "Most people speak around 150 words a minute and type around 50. Kivo closes that gap." },
       { title: "Light and native", body: "A small Rust and Tauri app that stays out of the way until you hold the key." },
+    ],
+  },
+  tidy: {
+    lead: "Find caches, large files, duplicates and app leftovers, then clean them up safely. Free, open source and native to your Mac.",
+    actions: [
+      // a fixed asset name on the latest release, so this always fetches the newest build
+      { label: "Download for Mac", href: "https://github.com/Gokulakrishnxn/Tidy/releases/latest/download/Tidy.dmg", kind: "primary" },
+      { label: "GitHub", href: "https://github.com/Gokulakrishnxn/Tidy", kind: "github" },
+    ],
+    note: "Free and open source · macOS 14 Sonoma or later · Apple Silicon and Intel",
+    stage: <TidyStage />,
+    command: {
+      title: "Or build it yourself",
+      command: "git clone https://github.com/Gokulakrishnxn/Tidy.git && cd Tidy && ./scripts/build-release.sh",
+      note: "Needs Xcode and XcodeGen (brew install xcodegen). The first time you open a downloaded copy, right-click Tidy and choose Open: it's free, so it isn't notarized with a paid Apple account.",
+    },
+    features: [
+      { title: "Smart Scan", body: "One click checks caches, logs and developer junk, measures the Trash and shows system health at a glance." },
+      { title: "Nothing lost by mistake", body: "Results come first and cleaned items go to the Trash, so anything can be put back. Large files and duplicates start unselected." },
+      { title: "Uninstall completely", body: "Removes an app together with the support files, caches, preferences and containers it leaves in your Library." },
+      { title: "Duplicates, byte for byte", body: "Matches files by size, then by SHA-256, and always keeps at least one copy of everything." },
+      { title: "See what starts at login", body: "Lists the launch agents running in the background and lets you stop and remove your own." },
+      { title: "Live performance", body: "CPU, memory and disk gauges with two-minute history charts, plus a menu bar monitor and a list of the apps using the most memory." },
     ],
   },
   jobs: {

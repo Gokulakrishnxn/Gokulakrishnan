@@ -1,5 +1,5 @@
 export type Project = {
-  slug: "finlio" | "kivo" | "clipy" | "jobs" | "peteros" | "quarix";
+  slug: "finlio" | "kivo" | "clipy" | "tidy" | "jobs" | "peteros" | "quarix";
   name: string;
   /** the short line in the list row */
   tagline: string;
@@ -48,6 +48,18 @@ export const projects: Project[] = [
       { kind: "github", href: "https://github.com/Gokulakrishnxn/Clipy" },
       { kind: "website", href: "/projects/clipy" },
     ],
+  },
+  {
+    slug: "tidy",
+    name: "Tidy",
+    tagline: "A cleaner Mac, safely.",
+    year: "2026",
+    description: "A free, open-source Mac cleaner and system monitor. Finds junk, large files, duplicates and app leftovers, and moves them to the Trash only after you review them.",
+    why: "Cleaner apps either cost a subscription or ask you to trust a black box with your files. I wanted one I could read: native, free, open source, and careful enough that nothing leaves my Mac's Trash until I've looked at it.",
+    status: "v0.1",
+    stack: { label: "Stack", items: ["Swift", "SwiftUI", "Swift Charts", "CryptoKit"] },
+    // the GitHub link lives on the landing page, so Tidy sits under Products on the home page
+    links: [{ kind: "website", href: "/projects/tidy" }],
   },
   {
     slug: "jobs",
