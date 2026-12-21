@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BrandTile } from "@/components/brand-tile";
-import { BuildingGroups, type BuildingGroup } from "@/components/building-groups";
 import { ContributionGraph } from "@/components/contribution-graph";
 import { HindustanLogo } from "@/components/hindustan-logo";
 import {
@@ -35,25 +35,16 @@ const orgLogo = {
   hits: <HindustanLogo />,
 } as const;
 
-// Products are shipped apps, Open source has a public repo, Studio is Quarix
-const groupOf = (p: (typeof projects)[number]) =>
-  p.slug === "quarix" ? "Studio" : p.links.some((l) => l.kind === "github") ? "Open source" : "Products";
-
-// Studio (Quarix) is left out of Building; Quarix is still in the bio and Experience
-const buildingGroups: BuildingGroup[] = ["Products", "Open source"]
-  .map((label) => ({
-    label,
-    items: projects
-      // PeterOS is hidden from the home page for now
-      .filter((p) => p.slug !== "peteros" && groupOf(p) === label)
-      .map((p) => ({
-        name: p.name,
-        icon: projectIcon[p.slug],
-        tagline: p.tagline,
-        href: projectHref(p.slug),
-      })),
-  }))
-  .filter((g) => g.items.length > 0);
+// every app, Quarix (the studio) left out; it is still in the bio and Experience
+const products = projects
+  // PeterOS is hidden from the home page for now
+  .filter((p) => p.slug !== "peteros" && p.slug !== "quarix")
+  .map((p) => ({
+    name: p.name,
+    tagline: p.tagline,
+    icon: projectIcon[p.slug],
+    href: projectHref(p.slug),
+  }));
 
 // year | logo + title + note | meta, with a nudge on hover
 const row =
@@ -209,10 +200,24 @@ export default function Home() {
         <ContributionGraph />
       </Reveal>
 
-      {/* building: grouped rows of app icons, mono labels on the left */}
-      <Reveal nav="Building" className="mt-13">
-        <Heading>Building</Heading>
-        <BuildingGroups groups={buildingGroups} />
+      {/* products I build: every app in one list */}
+      <Reveal nav="Products" className="mt-13">
+        <Heading>Products that I build</Heading>
+        <ul className="space-y-3.5">
+          {products.map((item) => (
+            <li key={item.name}>
+              <Link href={item.href} className="group flex items-center gap-3">
+                <span className="relative size-8 shrink-0 overflow-hidden rounded-[8px] bg-muted ring-1 ring-black/10 dark:ring-white/12">
+                  <Image src={item.icon} alt="" fill sizes="32px" className="object-cover" />
+                </span>
+                <span className="min-w-0 leading-tight">
+                  <span className="block text-foreground transition-opacity group-hover:opacity-60">{item.name}</span>
+                  <span className="mt-0.5 block text-[0.8125rem] text-muted-foreground">{item.tagline}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Reveal>
 
       {/* articles: benji.org-style writing list, newest first */}
