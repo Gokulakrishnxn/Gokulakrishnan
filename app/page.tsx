@@ -44,6 +44,8 @@ const products = projects
     tagline: p.tagline,
     icon: projectIcon[p.slug],
     href: projectHref(p.slug),
+    // Tidy is open source too; its GitHub link lives on its landing page
+    openSource: p.slug === "tidy" || p.links.some((l) => l.kind === "github"),
   }));
 
 // year | logo + title + note | meta, with a nudge on hover
@@ -214,6 +216,11 @@ export default function Home() {
                   <span className="block text-foreground transition-opacity group-hover:opacity-60">{item.name}</span>
                   <span className="mt-0.5 block text-[0.8125rem] text-muted-foreground">{item.tagline}</span>
                 </span>
+                {item.openSource && (
+                  <span className="ml-auto shrink-0 rounded-full border border-border px-2 py-0.5 text-[0.6875rem] text-muted-foreground">
+                    Open source
+                  </span>
+                )}
               </Link>
             </li>
           ))}
