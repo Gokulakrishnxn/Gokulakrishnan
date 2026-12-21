@@ -20,7 +20,6 @@ import { Reveal } from "@/components/reveal";
 import { TechIcon } from "@/components/tech-icon";
 import { YearList } from "@/components/year-list";
 import { ResumePill } from "@/components/resume-pill";
-import { PhotoCarousel } from "@/components/photo-carousel";
 import { publications } from "@/content/achievements";
 import { experience } from "@/content/experience";
 import { posts } from "@/content/posts";
@@ -203,11 +202,6 @@ export default function Home() {
           </PreviewLink>
           .
         </p>
-      </Reveal>
-
-      {/* photos */}
-      <Reveal nav="Photos" className="mt-9">
-        <PhotoCarousel />
       </Reveal>
 
       {/* github heatmap: the same graph as the live site */}
