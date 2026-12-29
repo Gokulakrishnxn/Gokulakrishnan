@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Footer } from "@/components/footer";
 import { Heatmap } from "@/components/heatmap";
 import { LinkPreviews } from "@/components/link-previews";
+import { Platforms } from "@/components/platforms";
 import { Profile } from "@/components/profile";
 import { Row } from "@/components/row";
 import { Work } from "@/components/work";
@@ -44,7 +45,7 @@ export default async function Home() {
       <Group label="GitHub" i={4}><Heatmap days={github.days} total={github.total} /></Group>
 
       <Group label="Building" i={5}>
-        <ul>{projects.map((p) => <Row key={p.slug} logo={p.logo} name={p.name} desc={p.line} href={`/${p.slug}`} meta={p.platform} isNew={p.isNew} />)}</ul>
+        <ul>{projects.map((p) => <Row key={p.slug} logo={p.logo} name={p.name} desc={p.line} href={`/${p.slug}`} meta={<Platforms on={p.platforms} />} isNew={p.isNew} />)}</ul>
       </Group>
 
       <Group label="Work" i={6}><Work /></Group>

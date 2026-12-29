@@ -8,6 +8,7 @@ import { KivoDemo } from "@/components/demos/kivo";
 import { TidyDemo } from "@/components/demos/tidy";
 import { VisorDemo } from "@/components/demos/visor";
 import { WalkieDemo } from "@/components/demos/walkie";
+import type { Platform } from "@/components/platforms";
 
 export type Project = {
   slug: string;
@@ -15,7 +16,8 @@ export type Project = {
   logo: string;
   name: string;
   line: string;
-  platform: string;
+  /** Where it runs. The symbols are in components/platforms.tsx. */
+  platforms: Platform[];
   date: string;
   isNew?: boolean;
   intro: ReactNode;
@@ -29,7 +31,7 @@ export const projects: Project[] = [
     logo: "/logos/finlio.png",
     name: "Finlio",
     line: "tells you why your money moved",
-    platform: "Web",
+    platforms: ["Web"],
     date: "2026-08-05",
     intro: <p>Finlio puts everything you own and owe on one page, then writes you a short note before the market opens. It is made for India, where savings sit in a bank, SIPs in an app, and EPF in a portal you visit twice a year.</p>,
     Demo: FinlioDemo,
@@ -62,7 +64,7 @@ export const projects: Project[] = [
     logo: "/logos/kivo.svg",
     name: "Kivo",
     line: "dictation that stays on your machine",
-    platform: "macOS, iOS",
+    platforms: ["macOS", "iOS"],
     date: "2026-08-26",
     intro: <p>Hold a key, speak, and clean punctuated text appears at your cursor. Kivo works in any app that takes text, and your voice never leaves the machine.</p>,
     Demo: KivoDemo,
@@ -95,7 +97,7 @@ export const projects: Project[] = [
     logo: "/logos/tidy.png",
     name: "Tidy",
     line: "a Mac cleaner you can read",
-    platform: "macOS",
+    platforms: ["macOS"],
     date: "2026-12-06",
     isNew: true,
     intro: <p>Tidy finds caches, large files, duplicates and app leftovers on your Mac, and clears them out safely. It is free, native and open source.</p>,
@@ -131,7 +133,7 @@ export const projects: Project[] = [
     logo: "/logos/clipy.svg",
     name: "Clipy",
     line: "a clipboard that sorts itself",
-    platform: "macOS",
+    platforms: ["macOS"],
     date: "2026-11-20",
     intro: <p>Clipy keeps your clipboard history and sorts it by what things are. Text, images, links and files each get a tab, and small fixes are one key away.</p>,
     Demo: ClipyDemo,
@@ -166,7 +168,7 @@ export const projects: Project[] = [
     logo: "/logos/visor.svg",
     name: "V.I.S.O.R.",
     line: "x-ray vision for coding agents",
-    platform: "macOS, CLI",
+    platforms: ["macOS", "CLI"],
     date: "2026-11-19",
     intro: <p>V.I.S.O.R. shows you what a coding agent is doing while it does it. You can watch each step, stop a risky one before it runs, and see what the whole thing cost.</p>,
     Demo: VisorDemo,
@@ -201,7 +203,7 @@ export const projects: Project[] = [
     logo: "/logos/haven.png",
     name: "Haven",
     line: "call an agent from any app",
-    platform: "macOS",
+    platforms: ["macOS"],
     date: "2026-10-24",
     intro: <p>Press ⌥Space in any app and Haven opens with what you were looking at already attached. Say what you want, press return, and go back to work.</p>,
     Demo: HavenDemo,
@@ -233,7 +235,7 @@ export const projects: Project[] = [
     logo: "/logos/walkie.svg",
     name: "Walkie",
     line: "push-to-talk for family and friends",
-    platform: "iOS",
+    platforms: ["iOS"],
     date: "2026-12-03",
     intro: <p>Hold one button, talk, let go. The people on your channel hear you right away, like a walkie-talkie that works anywhere your phone has a signal.</p>,
     Demo: WalkieDemo,
@@ -262,7 +264,7 @@ export const projects: Project[] = [
     logo: "/logos/jobs.svg",
     name: "Jobs",
     line: "India's labour market on one screen",
-    platform: "Open data",
+    platforms: ["Open data"],
     date: "2026-09-11",
     intro: <p>Jobs draws every occupation in India as a tile, sized by how many people do it. There are 367 of them, covering about 362 million workers, and you can colour them by pay, growth, education or AI exposure.</p>,
     Demo: JobsDemo,
