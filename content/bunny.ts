@@ -19,6 +19,7 @@ const FACTS: Fact[] = [
   [/haven/i, { text: "Press ⌥Space in any app and Haven opens with what you were looking at already attached. It is an early build.", href: "/haven", link: "See Haven" }],
   [/walkie/i, { text: "Walkie is push-to-talk for family and friends. You hold one button, talk and let go. He built it to test his Swift.", href: "/walkie", link: "Hold the button" }],
   [/treemap|labou?r market|census|occupation|\bjobs\b(?!.*\b(had|have|done|before)\b)/i, { text: "Jobs draws 367 occupations in India as tiles, sized by how many people do them.", href: "/jobs", link: "See Jobs" }],
+  [/knowledge|resources?\b|you\s?tube|channels?\b|\blinks\b|ui components?/i, { text: "He keeps the links he learns from in one place: courses, YouTube channels, papers and UI components.", href: "/knowledge", link: "Open the knowledge base" }],
   [/quarix|studio|agency|client/i, { text: "Quarix is his studio. It designs and builds websites, agents and mobile apps. The first client was a local café, and there have been more than fifty since.", href: "https://www.quarix.one/", link: "Visit Quarix" }],
   [/dog.?ear|\bread(s|ing)\b|he read|\bbooks?\b|passage|essay/i, { text: "That's Dog-eared, his reading room. He folds the corner of a page when he wants to find it again. You can fold them too.", href: "/dog-eared", link: "Open Dog-eared" }],
 
