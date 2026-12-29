@@ -1,0 +1,30 @@
+.wk.hero { background: linear-gradient(115deg, #a6d8cc, #a99bd9 52%, #e6b8d2); }
+.wk-pair { inset: 0; display: flex; justify-content: center; gap: 46px; padding-top: 30px; }
+.wk-phone { width: 176px; height: 330px; border-radius: 36px; background: #0a0a0d; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 28px 44px -14px rgba(30, 10, 60, .6); display: flex; flex-direction: column; align-items: center; padding-top: 21px; }
+.wk-phone + .wk-phone { margin-top: 26px; }
+.wk-name { font-size: 19px; font-weight: 600; }
+.wk-wave { height: 40px; display: grid; place-items: center; color: #ddf2b0; opacity: .28; transition: opacity .3s; }
+.wk-phone[data-hear] .wk-wave { opacity: 1; }
+.wk-phone button { position: relative; width: 112px; height: 112px; margin: 14px 0 15px; border-radius: 50%; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.wk-phone button:focus-visible { outline-offset: 6px; border-radius: 50%; }
+.wk-phone u { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 36% 26%, #5a5a63, #26262b 48%, #131317); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .3), inset 0 -6px 12px rgba(0, 0, 0, .5), 0 9px 18px rgba(0, 0, 0, .7); transition: transform .16s, background .25s, opacity .3s; }
+.wk-phone[data-talk] u { transform: scale(.93); background: radial-gradient(circle at 36% 26%, #d8cdfa, #a99bd9 52%, #8573c2); }
+.wk-phone[data-hear] u { opacity: .42; }
+.wk-phone button i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #a99bd9; opacity: 0; }
+.wk-phone[data-talk] button i { animation: wk-ring 1.8s infinite cubic-bezier(.2, .6, .4, 1); }
+.wk-phone button i:nth-child(2) { animation-delay: .6s !important; }
+.wk-phone button i:nth-child(3) { animation-delay: 1.2s !important; }
+@keyframes wk-ring { from { scale: .95; opacity: .9; } to { scale: 1.65; opacity: 0; } }
+.wk-phone > span { font-size: 14px; color: #a5a5ad; }
+.wk-phone[data-talk] > span { color: #cfc3f5; }
+.wk-phone[data-hear] > span { color: #ddf2b0; }
+.wk.turns { background: #ddf2b0; }
+.wk-turns { inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 600; font-size: 16px; }
+.wk-turns span { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: rgba(20, 30, 0, .09); color: rgba(20, 30, 0, .45); transition: all .5s cubic-bezier(.3, 1.4, .5, 1); scale: .84; }
+.wk-turns span[data-on] { background: #0a0a0d; color: #ddf2b0; scale: 1.06; }
+.wk.voice { background: #0a0a0d; color: #e6b8d2; }
+.wk-voice { inset: 0; display: grid; place-items: center; }
+.wk-voice .wave { height: 86px; gap: 3.5px; }
+
+/* Dark theme: pale tiles go dark, coloured ones keep their colour. */
+[data-theme="dark"] .wk.voice { background: #1c1c20; }

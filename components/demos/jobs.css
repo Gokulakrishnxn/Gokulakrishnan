@@ -1,0 +1,41 @@
+.jb.hero { background: #0e1a33; border-radius: 12px; }
+.jb-map { inset: 0; }
+.jb-bar { position: absolute; left: 10px; right: 14px; top: 0; height: 60px; display: flex; align-items: center; gap: 2px; color: #fff; }
+.jb-bar button { padding: 7px 13px; border-radius: 9px; font-size: 15px; color: #a9b9d8; transition: background .2s, color .2s; }
+.jb-bar button:hover { color: #fff; }
+.jb-bar button[aria-pressed="true"] { background: rgba(255, 255, 255, .14); color: #fff; }
+.jb-legend { margin-left: auto; display: flex; align-items: center; gap: 2px; font-size: 11.500px; color: #a9b9d8; }
+.jb-legend i { width: 9px; height: 9px; border-radius: 2px; }
+.jb-legend i:first-of-type { margin-left: 5px; }
+.jb-legend i:last-of-type { margin-right: 5px; }
+.jb-tiles { position: absolute; left: 0; top: 60px; width: 550px; height: 247px; }
+.jb-tiles > div { position: absolute; border-radius: 3px; padding: 7px 9px; overflow: hidden; transition: background .5s, color .5s; line-height: 18px; }
+.jb-tiles > div:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.jb-tiles b { display: block; font-weight: 580; font-size: 14px; line-height: 17px; text-wrap: balance; }
+.jb-tiles span { font-size: 13px; opacity: .8; }
+.jb-tip { position: absolute; width: 184px; padding: 8px 11px; border-radius: 10px; background: #fff; color: #16233f; font-size: 13px; line-height: 17px; box-shadow: 0 10px 24px -6px rgba(0, 0, 0, .5); pointer-events: none; z-index: 5; }
+.jb.range { background: #dfe9fb; color: #16233f; }
+.jb-range { inset: 20px; display: grid; align-content: space-between; }
+.jb-range p { font-size: 15px; }
+.jb-range > i { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #b5cdf8, #1c479f); transform-origin: 0 50%; animation: jb-grow 6s infinite cubic-bezier(.3, 0, .1, 1); }
+@keyframes jb-grow { 0% { clip-path: inset(0 100% 0 0 round 6px); } 32%, 95% { clip-path: inset(0 0 0 0 round 6px); opacity: 1; } 100% { clip-path: inset(0 0 0 0 round 6px); opacity: 0; } }
+.jb-range div { display: flex; justify-content: space-between; font-size: 27px; letter-spacing: -.7px; }
+.jb-range b { font-weight: 640; }
+.jb.layers { background: #f1efe9; }
+.jb-layers { inset: 17px 20px 14px; display: grid; align-content: space-between; font-size: 14px; }
+.jb-layers > span { display: grid; grid-template-columns: 96px 1fr; align-items: center; }
+.jb-layers i { height: 10px; border-radius: 3px; background: #16233f; }
+.jb-layers i[data-o="0.5"] { background: linear-gradient(90deg, #16233f 50%, transparent 0), repeating-linear-gradient(135deg, #16233f 0 1.500px, transparent 1.500px 4.500px); box-shadow: inset 0 0 0 1px #16233f; }
+.jb-layers i[data-o="0"] { background: repeating-linear-gradient(135deg, #16233f 0 1.500px, transparent 1.500px 4.500px); box-shadow: inset 0 0 0 1px #16233f; }
+.jb-layers em { font-style: normal; font-size: 12px; color: #6b6a63; display: flex; align-items: center; gap: 5px; }
+.jb-layers em i { width: 14px; height: 9px; }
+.jb-layers em i + i, .jb-layers em i:nth-of-type(2) { margin-left: 9px; }
+
+/* Dark theme: pale tiles go dark, coloured ones keep their colour. */
+[data-theme="dark"] .jb.range { background: #17233f; color: #dfe9fb; }
+[data-theme="dark"] .jb-range > i { background: linear-gradient(90deg, #2c55a8, #a7c3f3); }
+[data-theme="dark"] .jb.layers { background: #1f1f1d; }
+[data-theme="dark"] .jb-layers i { background: #a7c3f3; }
+[data-theme="dark"] .jb-layers i[data-o="0.5"] { background: linear-gradient(90deg, #a7c3f3 50%, transparent 0), repeating-linear-gradient(135deg, #a7c3f3 0 1.5px, transparent 1.5px 4.5px); box-shadow: inset 0 0 0 1px #a7c3f3; }
+[data-theme="dark"] .jb-layers i[data-o="0"] { background: repeating-linear-gradient(135deg, #a7c3f3 0 1.5px, transparent 1.5px 4.5px); box-shadow: inset 0 0 0 1px #a7c3f3; }
+[data-theme="dark"] .jb-layers em { color: #a09f97; }

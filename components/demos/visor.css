@@ -1,0 +1,43 @@
+.vs.hero { background: radial-gradient(90% 130% at 78% 40%, #24507c, #0c2238 60%, #071625); color: #dcecfb; }
+.vs-steps { left: 28px; top: 36px; width: 214px; }
+.vs-steps div { display: flex; align-items: center; gap: 11px; height: 46px; position: relative; font-size: 16px; transition: color .3s; }
+.vs-steps div + div::before { content: ""; position: absolute; left: 5px; top: -14px; height: 28px; width: 1px; background: rgba(160, 210, 255, .26); }
+.vs-steps i { width: 11px; height: 11px; border-radius: 50%; background: #0f2a44; box-shadow: 0 0 0 1.5px #8ccbff; position: relative; z-index: 1; flex: none; transition: background .3s, box-shadow .3s; }
+.vs-steps b { margin-left: auto; font-weight: 400; font-size: 14px; color: #84a8c8; }
+.vs-steps [data-s="done"] i { background: #8ccbff; }
+.vs-steps [data-s="wait"] { color: #5e7f9d; }
+.vs-steps [data-s="wait"] i { box-shadow: 0 0 0 1.5px #3b5c7a; }
+.vs-steps [data-s="hold"] i { background: #ffb224; box-shadow: 0 0 0 5px rgba(255, 178, 36, .24); }
+.vs-steps [data-s="hold"] b { color: #ffb224; }
+.vs-steps [data-s="run"] i { animation: vs-pulse 1s infinite alternate; }
+@keyframes vs-pulse { to { background: #8ccbff; } }
+.vs-card { right: 26px; top: 66px; width: 262px; padding: 17px; border-radius: 17px; background: #fff; color: #14202c; box-shadow: 0 0 0 5px rgba(140, 203, 255, .16), 0 30px 50px -16px rgba(0, 0, 0, .7); opacity: 0; transform: translateX(26px) scale(.96); transition: all .5s cubic-bezier(.22, 1, .36, 1); }
+.vs-card[data-on] { opacity: 1; transform: none; }
+.vs-h { font-weight: 600; font-size: 16px; }
+.vs-card code { display: block; margin: 12px 0 15px; padding: 15px 13px; border-radius: 10px; background: #eef3f8; font: 500 18px/1.3 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: -.4px; white-space: nowrap; }
+.vs-card mark { background: #ffd8c9; color: #a5310f; padding: 2px 5px; border-radius: 5px; display: inline-block; }
+.vs-card mark[data-new] { background: #cdeed8; color: #146234; animation: vs-in .4s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes vs-in { from { transform: translateY(7px); opacity: 0; } }
+.vs-btns { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 7px; text-align: center; font-weight: 560; }
+.vs-btns span { padding: 9px 0; border-radius: 10px; background: #e8edf2; transition: scale .12s, background .12s; }
+.vs-btns span[data-down] { scale: .93; background: #d5dde5; }
+.vs-btns .go { background: #1d6fd1; color: #fff; }
+.vs-btns .go[data-down] { background: #1558a8; }
+.vs.cost { background: #d7e8f7; }
+.vs-cost { inset: 20px; display: grid; align-content: space-between; }
+.vs-cost strong { font-size: 32px; font-weight: 640; letter-spacing: -1px; display: flex; line-height: 1.2; }
+.vs-cost div { display: grid; gap: 7px; }
+.vs-cost div > span { display: grid; grid-template-columns: 62px 1fr; align-items: center; font-size: 14px; color: #3d5870; }
+.vs-cost div i { height: 8px; border-radius: 4px; background: #1d6fd1; transform-origin: 0 50%; transition: transform .9s cubic-bezier(.2, .9, .2, 1); }
+.vs.spans { background: #0c2238; }
+.vs-spans { left: 20px; right: 20px; top: 25px; bottom: 20px; }
+.vs-spans i { position: absolute; height: 12px; border-radius: 3px; background: #8ccbff; }
+.vs-spans i[data-d="0"] { background: #35608a; }
+.vs-spans i[data-d="2"] { background: #dff0ff; }
+.vs-spans u { position: absolute; left: 0; top: -9px; bottom: -4px; width: 1.5px; background: #ffb224; animation: vs-play 5s infinite linear; }
+@keyframes vs-play { to { left: 100%; } }
+
+/* Dark theme: pale tiles go dark, coloured ones keep their colour. */
+[data-theme="dark"] .vs.cost { background: #12283c; }
+[data-theme="dark"] .vs-cost div > span { color: #93b3cf; }
+[data-theme="dark"] .vs-cost div i { background: #5aa9f5; }

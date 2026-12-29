@@ -1,0 +1,48 @@
+.cp.hero { background: #ffd23f linear-gradient(150deg, #ffe07a, #ffc21c); }
+.cp-panel { left: 62px; top: 32px; width: 426px; height: 340px; border-radius: 16px; }
+.cp-tabs { display: flex; gap: 4px; padding: 11px 12px; border-bottom: .5px solid rgba(0, 0, 0, .1); font-size: 15px; }
+.cp-tabs span { padding: 5px 12px; border-radius: 9px; color: #6c6c70; }
+.cp-tabs span[data-on] { background: #1d1d1f; color: #fff; }
+.cp-tabs i { margin-left: 6px; opacity: .55; font-size: 13px; }
+.cp-list { transform: translateY(-52px); transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+.cp-list[data-has] { transform: none; }
+.cp-panel .cp-tabs { position: relative; z-index: 1; background: #fff; }
+.cp-row { display: flex; align-items: center; gap: 11px; height: 52px; padding: 0 16px; white-space: nowrap; border-bottom: .5px solid rgba(0, 0, 0, .08); transition: background .25s, opacity .3s; }
+.cp-row.fresh { opacity: 0; }
+.cp-list[data-has] .cp-row.fresh { opacity: 1; }
+.cp-row[data-hot] { background: #fff6d8; }
+.cp-row em { font: 560 12px/1 system-ui; padding: 5px 7px; border-radius: 6px; background: #efefed; color: #6c6c70; min-width: 50px; text-align: center; transition: background .3s, color .3s; }
+.cp-row em[data-k="warn"] { background: #ffe1cf; color: #ae4310; min-width: 62px; }
+.cp-row em[data-k="ok"] { background: #d9f3e1; color: #17703a; min-width: 62px; }
+.cp-row > span:not(.key) { overflow: hidden; flex: 1; }
+.cp-row s { color: #b9660f; text-decoration: none; display: inline-block; vertical-align: bottom; overflow: hidden; max-width: 260px; transition: max-width .55s cubic-bezier(.5, 0, .2, 1), opacity .4s; }
+.cp-row s[data-gone] { max-width: 0; opacity: 0; }
+.cp-row .mono { font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+.cp-img { width: 40px; height: 30px; border-radius: 5px; background: linear-gradient(#ffc48c, #f98f6f 55%, #3f6ea8 56%, #2b4f86); }
+.key.tiny { min-width: 34px; height: 28px; padding: 0 7px; font-size: 13px; border-radius: 7px; opacity: 0; transition: opacity .2s, transform .12s, box-shadow .12s; }
+.cp-row[data-hot] .key { opacity: 1; }
+.cp.sum { background: #1d1d1f; color: #fff; }
+.cp-sum { inset: 0; display: grid; place-content: center; justify-items: center; font: 500 27px/38px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: -.5px; }
+.cp-sum p + p { color: #ffd23f; opacity: 0; translate: 0 -10px; transition: all .4s cubic-bezier(.3, 1.4, .5, 1); }
+.cp-sum p[data-on] { opacity: 1; translate: 0; }
+.cp.danger { background: #ffe3da; }
+.cp-danger { inset: 0; display: grid; place-content: center; justify-items: center; gap: 11px; }
+.cp-danger code { font: 500 23px/1.3 ui-monospace, "SF Mono", Menlo, monospace; background: #fff; padding: 11px 19px; border-radius: 12px; box-shadow: 0 9px 20px -9px rgba(150, 40, 10, .4); letter-spacing: -.4px; }
+.cp-danger span { color: #a5310f; font-weight: 540; opacity: 0; transition: opacity .3s .15s; }
+.cp-danger[data-on] span { opacity: 1; }
+.cp-danger[data-on] code { animation: cp-shake .42s; box-shadow: 0 0 0 2px #e4502a, 0 9px 20px -9px rgba(150, 40, 10, .4); }
+@keyframes cp-shake { 20% { translate: -6px; } 45% { translate: 5px; } 70% { translate: -3px; } }
+.cp.clip { color: #1d1d1f; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.cp-clip { left: 55px; top: 25px; transform-origin: 50% 100%; }
+.cp-clip[data-hop] { animation: cp-hop .62s cubic-bezier(.3, .1, .3, 1); }
+@keyframes cp-hop { 22% { transform: scale(1.1, .82); } 52% { transform: translateY(-16px) scale(.95, 1.06) rotate(-7deg); } 80% { transform: scale(1.06, .93); } }
+.cp.keys { background: #cfe0ff; }
+.cp-keys { inset: 0; display: grid; place-content: center; gap: 11px; }
+.cp-keys .key { width: 78px; height: 52px; font-size: 20px; border-radius: 12px; }
+
+/* Dark theme: pale tiles go dark, coloured ones keep their colour. */
+[data-theme="dark"] .cp.clip { background: #1f1f1e; color: #ececea; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); }
+[data-theme="dark"] .cp.sum { background: #242427; }
+[data-theme="dark"] .cp.danger { background: #38180e; }
+[data-theme="dark"] .cp-danger code { background: #170b07; color: #ffe3da; }
+[data-theme="dark"] .cp-danger span { color: #ff9f80; }

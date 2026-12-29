@@ -1,0 +1,52 @@
+.bento-wrap { margin-top: 40px; }
+.bento { display: grid; gap: 8px; }
+.bento.a { grid-template-columns: 370fr 172fr; }
+.bento.b { grid-template-columns: 172fr 370fr; }
+.bento.c { grid-template-columns: repeat(3, 1fr); }
+.bento.d { grid-template-columns: 1fr 1fr; }
+.bento > .stage:first-child { grid-column: 1 / -1; }
+.bento .col { display: grid; gap: 8px; align-content: space-between; }
+
+.stage { position: relative; aspect-ratio: var(--w) / var(--h); container-type: inline-size; overflow: hidden; border-radius: 12px; background: var(--tile); isolation: isolate; user-select: none; -webkit-user-select: none; color: #1b1b1d; }
+.stage-in { position: absolute; left: 0; top: 0; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); transform-origin: 0 0; transform: scale(tan(atan2(100cqw, calc(var(--w) * 1px)))); font: 400 15px/1.35 -apple-system, "SF Pro Text", system-ui, "Segoe UI", sans-serif; letter-spacing: -.1px; font-variant-numeric: tabular-nums; }
+.stage-in > * { position: absolute; }
+.stage i { font-style: normal; }
+.stage:not([data-live]) * { animation-play-state: paused !important; }
+
+.cursor { left: 0; top: 0; z-index: 30; transition: translate .75s cubic-bezier(.45, .05, .2, 1), scale .14s, opacity .3s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .28)); transform-origin: 4px 3px; }
+.typed { white-space: pre-wrap; }
+.typed > span { opacity: 0; transition: opacity 0s; }
+.typed[data-on] > span { opacity: 1; }
+.roll { display: inline-flex; line-height: 1.2; }
+.roll-col { height: 1.2em; overflow: hidden; display: inline-block; }
+.roll-col > span { display: block; transition: transform .9s cubic-bezier(.2, .9, .2, 1); }
+.roll-col i { display: block; height: 1.2em; }
+.key { display: inline-grid; place-items: center; min-width: 46px; height: 46px; padding: 0 12px; border-radius: 10px; background: linear-gradient(#fff, #f3f3f2); color: #2b2b2e; font-size: 17px; font-weight: 500; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .14), 0 3px 0 #c9c9c6, 0 7px 12px -3px rgba(0, 0, 0, .22); transition: transform .12s, box-shadow .12s; }
+.key[data-down] { transform: translateY(3px); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .18), 0 0 0 #c9c9c6, 0 1px 3px rgba(0, 0, 0, .2); }
+.wave { display: inline-flex; align-items: center; gap: 3px; height: 24px; }
+.wave i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform: scaleY(.14); transition: transform .3s; }
+.wave[data-on] i { transform: scaleY(var(--p)); animation: wave .7s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: scaleY(calc(var(--p) * .22)); } to { transform: scaleY(var(--p)); } }
+.win { color: #1b1b1d; background: #fff; border-radius: 12px; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .16), 0 24px 50px -14px rgba(0, 0, 0, .36), 0 6px 14px -6px rgba(0, 0, 0, .16); overflow: hidden; }
+.lights { display: flex; gap: 7px; }
+.lights::before, .lights::after, .lights i { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.lights i { background: #febc2e; }
+.lights::after { background: #28c840; }
+.t { transition: all .5s cubic-bezier(.22, 1, .36, 1); }
+
+/* On a phone the grid is dealt again, so every tile stays big enough to read. */
+@media (max-width: 600px) {
+  .bento:is(.a, .b) { grid-template-columns: 1fr 1fr; }
+  .bento .col { display: contents; }
+  .bento.a .col:nth-child(2) > .stage, .bento.b .col:last-child > .stage { grid-column: 1 / -1; order: 1; }
+  .bento.d { grid-template-columns: 1fr; }
+  .bento.c { grid-template-columns: 1fr 1fr; }
+  /* Small tiles share a row: both take the taller one's height, with the shorter scene centred. */
+  .bento.a .col:last-child > .stage:first-child, .bento.b .col:nth-child(2) > .stage:first-child { aspect-ratio: auto; }
+  .bento.a .col:last-child > .stage:first-child > .stage-in, .bento.b .col:nth-child(2) > .stage:first-child > .stage-in { top: calc(50% - 50cqw * var(--h) / var(--w)); }
+  .bento.c > .stage:last-child { grid-column: 1 / -1; aspect-ratio: 2.05; }
+  .bento.c > .stage:last-child > .stage-in { left: 25.6cqw; transform: scale(tan(atan2(48.8cqw, calc(var(--w) * 1px)))); }
+}
+
+/* Dark theme: pale tiles go dark, coloured ones keep their colour. */
+[data-theme="dark"] .stage { color: #ececea; }
