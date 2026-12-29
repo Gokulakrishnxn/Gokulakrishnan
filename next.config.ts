@@ -8,6 +8,7 @@ const config: NextConfig = {
   redirects: async () => [
     { source: "/blog", destination: "/", permanent: true },
     { source: "/blog/:slug", destination: "/writing/:slug", permanent: true },
+    { source: "/projects/quarix", destination: "https://www.quarix.one/", permanent: false },
     { source: "/projects/:slug", destination: "/:slug", permanent: true },
     { source: "/knowledge", destination: "/dog-eared", permanent: false },
   ],
