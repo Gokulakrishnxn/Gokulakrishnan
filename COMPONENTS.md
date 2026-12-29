@@ -119,7 +119,7 @@ One line in a list. Used in Elsewhere, Building, Writing and Reading.
 
 `components/platforms.tsx`
 
-Where a product runs, on the right of its line: the words, then a small symbol. Web has a globe, iOS and macOS share the Apple mark, Android has its robot, Windows its four squares, CLI a prompt, and Open data a database. With three or more platforms only the symbols show, and the words appear when you point at them.
+Where a product runs, on the right of its line. iOS and macOS show only the Apple mark. The others show their word and a small symbol: a globe for Web, the robot for Android, four squares for Windows, a prompt for CLI and a database for Open data. With three or more platforms only the symbols show. Point at them to read the words.
 
 | Prop | What it is |
 | --- | --- |
