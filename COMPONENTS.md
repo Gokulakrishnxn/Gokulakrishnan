@@ -76,7 +76,7 @@ The GitHub graph has its own five greens, `--gh-0` to `--gh-4`. All of these are
 
 | Component | What it does | Main props |
 | --- | --- | --- |
-| `product-landing/product-landing` | The layout for Finlio, Kivo, Tidy and Jobs | `name`, `icon`, `lead`, `actions`, `note`, `stage`, `command`, `features`, `why` |
+| `product-landing/product-landing` | The layout for Finlio, Kivo, Tidy, Jobs and Quarix | `name`, `icon`, `lead`, `actions`, `note`, `stage`, `command`, `features`, `why` |
 | `product-landing/copy-command` | An install command with a copy button | |
 | `stageshow/stageshow` | The player for a demo. It moves a pretend cursor, clicks, presses keys and waits, following a script. It has a pause button, and shows a still picture for reduced motion | `initial`, `still`, `script`, `caption`, `width`, `height`, `background`, `cursorStart`, `pan` |
 | `stages/finlio-stage` | A sample portfolio, its morning brief and why it may have moved | |

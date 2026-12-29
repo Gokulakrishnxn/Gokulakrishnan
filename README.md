@@ -16,7 +16,7 @@ A one-column portfolio and blog with a lot of small details, built with Next.js 
 | `/` | About with inline logos and hover previews, a GitHub graph (7d, 30d, 90d, 1y), products, latest articles, the tech stack, experience and publications |
 | `/blog` | Every post, newest first, with an RSS feed at `/rss.xml` |
 | `/blog/…` | A post, with a paper-plane table of contents (a sidebar on desktop, a floating pill on phones) and emoji reactions |
-| `/projects/…` | A page for Finlio, Kivo, Tidy, Clipy and Jobs, each with an animated demo |
+| `/projects/…` | A page for Finlio, Kivo, Tidy, Clipy and Jobs, each with an animated demo, and a page for Quarix |
 | `/knowledge` | Links I learn from, by topic |
 | `/resume` | The résumé as a page, with View PDF and Download PDF buttons |
 | `/contact` | A short project-brief form. If no inbox is set up, it opens the visitor's mail app instead |
@@ -87,8 +87,6 @@ Then open http://localhost:3000.
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 
-> **Known problem:** `npm run build` stops with a type error at `app/page.tsx` line 211, where a product link may have no address (`href={item.href}`). `npm run dev` works. This branch is kept as it was, so the error is written down here and not fixed.
-
 ## Environment variables
 
 All of them are optional. Without them the site still works: counts show 0, the contact form falls back to the visitor's mail app, and the bunny's chat has no answers. Never commit the values.
@@ -155,5 +153,3 @@ The site is designed for Vercel:
 1. Import this repository into Vercel.
 2. Add the environment variables above.
 3. Deploy, then point the domain at the project.
-
-The build has to pass first; see the known problem above.
