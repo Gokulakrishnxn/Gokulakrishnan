@@ -23,7 +23,5 @@ export const landingSlugs: Project["slug"][] = ["finlio", "kivo", "tidy", "jobs"
 
 /** Where a project's name links to from the home page */
 export function projectHref(slug: Project["slug"]) {
-  if (slug === "clipy") return "/projects/clipy";
-  if (landingSlugs.includes(slug)) return `/projects/${slug}`;
-  return undefined;
+  return slug === "peteros" ? "/peteros" : `/projects/${slug}`;
 }
