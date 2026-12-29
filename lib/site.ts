@@ -10,6 +10,8 @@ export const site = {
   /** The Resume button: the page, and the PDF behind the small icon. */
   resume: "/resume",
   resumePdf: "/resume.pdf",
+  /** This site's ID in Umami. It is public: every page sends it along with the visit. */
+  umami: "90d05143-b121-486d-a017-803b94af9945",
 };
 
 /** Today in India, wherever the server or the visitor is. */
