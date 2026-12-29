@@ -110,6 +110,8 @@ The site runs without any settings. Only the view count needs them:
 
 Set them in Vercel, or in a file called `.env.local` on your computer. Never commit them. Only the live site adds to the count.
 
+Visits are also recorded in [Umami](https://umami.is), without cookies. That needs no setting: the site's ID is in `lib/site.ts`, and only the live address is counted.
+
 ## Folders
 
 ```

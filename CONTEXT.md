@@ -38,7 +38,8 @@ A personal site for Gokulakrishnan. One narrow column, short first-person lines 
 - **Email** opens a new message in the visitor's own mail app.
 - **The bunny** in the footer sleeps, reacts, works on a laptop and opens a chat on a double click. His answers are written by hand in `content/bunny.ts`. He is not connected to an AI model.
 - **View count:** it carries on from the old site's number. Only the published site adds to it. Local copies and previews only read it, and it hides when it can't be read.
-- **Knowledge base:** the 39 links came over from the old site with their icons. Icons are saved in this repo, so opening the page contacts no other site.
+- **Umami:** records every visit on the live site, without cookies, in the same Umami website the old site used. The footer number does not come from Umami, because reading it from code needs their paid plan. The two numbers differ: Umami counts every page load, the footer counts one per visitor per session, on the home page only.
+- **Knowledge base:** the 39 links came over from the old site with their icons. Icons are saved in this repo, so opening the page does not contact those sites.
 - **Product logos** are always in colour.
 
 ## Publishing
