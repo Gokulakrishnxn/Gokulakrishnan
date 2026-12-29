@@ -51,7 +51,7 @@ Dark colours live under `:root[data-theme="dark"]`, for screens only, so a print
 | Page | Components |
 | --- | --- |
 | Every page | `Reveal`, `ThemeSync` |
-| `/` | `Profile`, `LinkPreviews`, `Row`, `Heatmap`, `Work`, `Footer` with `Views` |
+| `/` | `Profile`, `LinkPreviews`, `Row`, `Platforms`, `Heatmap`, `Work`, `Footer` with `Views` |
 | `/finlio` and the other products | `FoldName`, a demo, `Section`, `Noted`, `Mark`, `Code`, `Parts`, `SectionPill`, `Footer` |
 | `/writing/…` | `FoldName`, `SectionPill`, `Footer` |
 | `/dog-eared` | `FoldName`, `Pages`, `SectionPill`, `Footer` |
@@ -114,6 +114,16 @@ One line in a list. Used in Elsewhere, Building, Writing and Reading.
 ```tsx
 <Row logo="/logos/kivo.svg" name="Kivo" desc="dictation that stays on your machine" href="/kivo" meta="macOS, iOS" />
 ```
+
+### `Platforms`
+
+`components/platforms.tsx`
+
+Where a product runs, on the right of its line: the words, then a small symbol. Web has a globe, iOS and macOS share the Apple mark, Android has its robot, Windows its four squares, CLI a prompt, and Open data a database. With three or more platforms only the symbols show, and the words appear when you point at them.
+
+| Prop | What it is |
+| --- | --- |
+| `on` | A list such as `["macOS", "iOS"]`. It comes from `platforms` in `content/projects.tsx` |
 
 ### `LinkPreviews`
 
