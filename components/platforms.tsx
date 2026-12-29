@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 /* Each symbol sits on a 24 by 24 grid. iOS and macOS share the Apple mark. */
 const line = { fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -16,15 +16,22 @@ const symbols = {
 
 export type Platform = keyof typeof symbols;
 
-/** Where a product runs: the words, then one symbol for each. With three or more there is only room for the symbols. */
+/**
+ * Where a product runs. The Apple mark stands alone, and the others come with their word. With three or more
+ * there is only room for symbols. Screen readers always get the words, and so does anyone who points at them.
+ */
 export function Platforms({ on }: { on: Platform[] }) {
   const shown = on.filter((name, i) => on.findIndex((other) => symbols[other] === symbols[name]) === i);
   const words = on.join(", ");
-  const many = on.length > 2;
   return (
-    <span className="platforms" title={many ? words : undefined}>
-      <span className={many ? "sr" : undefined}>{words}</span>
-      {shown.map((name) => <svg key={name} width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden>{symbols[name]}</svg>)}
+    <span className="platforms" title={words}>
+      <span className="sr">{words}</span>
+      {shown.map((name) => (
+        <Fragment key={name}>
+          {on.length < 3 && symbols[name] !== apple && <span aria-hidden>{name}</span>}
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden>{symbols[name]}</svg>
+        </Fragment>
+      ))}
     </span>
   );
 }
